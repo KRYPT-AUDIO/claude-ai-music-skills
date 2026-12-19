@@ -275,7 +275,7 @@ async def verify_streaming_urls(album_slug: str) -> str:
                 req = urllib.request.Request(
                     url, method=method,
                     headers={
-                        "User-Agent": "bitwize-music-mcp/1.0 (link checker)",
+                        "User-Agent": "krypt-music-mcp/1.0 (link checker)",
                     },
                 )
                 # URL scheme validated above (http/https only), so urlopen

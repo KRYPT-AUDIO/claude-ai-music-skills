@@ -56,7 +56,7 @@ python3 transcribe.py sample-album --dry-run       # Preview only
 **Features**:
 - Cross-platform OS detection (macOS, Linux, Windows)
 - Auto-detects AnthemScore installation
-- Config-aware (resolves album names via ~/.bitwize-music/config.yaml)
+- Config-aware (resolves album names via ~/.krypt-music/config.yaml)
 - Batch processing (all WAVs in directory)
 - Progress reporting
 - Graceful error handling with install instructions
@@ -120,9 +120,9 @@ python3 create_songbook.py /path/to/sheet-music/singles/ \
 # Full options
 python3 create_songbook.py /path/to/sheet-music/singles/ \
   --title "Sample Album Songbook" \
-  --artist "bitwize" \
+  --artist "krypt" \
   --cover /path/to/album.png \
-  --website "bitwizemusic.com" \
+  --website "example.com" \
   --page-size letter \
   --year 2025 \
   --section-headers
@@ -165,24 +165,24 @@ Example: `/path/to/sheet-music/songbook/Sample_Album_Songbook.pdf`
 ### Step 1: Transcribe
 ```bash
 python3 transcribe.py sample-album
-# Output: 10 PDFs + 10 XMLs in {audio_root}/artists/bitwize/albums/electronic/sample-album/sheet-music/source/
+# Output: 10 PDFs + 10 XMLs in {audio_root}/artists/krypt/albums/electronic/sample-album/sheet-music/source/
 ```
 
 ### Step 2: Polish (Optional)
 ```bash
 # Open XMLs in MuseScore, manually fix errors, add dynamics
-open -a "MuseScore 4" {audio_root}/artists/bitwize/albums/electronic/sample-album/sheet-music/source/*.xml
+open -a "MuseScore 4" {audio_root}/artists/krypt/albums/electronic/sample-album/sheet-music/source/*.xml
 ```
 
 ### Step 3: Clean Titles
 ```bash
-python3 prepare_singles.py {audio_root}/artists/bitwize/albums/electronic/sample-album/sheet-music/source/
+python3 prepare_singles.py {audio_root}/artists/krypt/albums/electronic/sample-album/sheet-music/source/
 # Updates XML titles, re-exports PDFs
 ```
 
 ### Step 4: Create Songbook
 ```bash
-python3 create_songbook.py {audio_root}/artists/bitwize/albums/electronic/sample-album/sheet-music/singles/ \
+python3 create_songbook.py {audio_root}/artists/krypt/albums/electronic/sample-album/sheet-music/singles/ \
   --title "Sample Album Songbook"
 # Output: Sample_Album_Songbook.pdf
 ```
@@ -191,7 +191,7 @@ python3 create_songbook.py {audio_root}/artists/bitwize/albums/electronic/sample
 
 ## Integration with Skill
 
-These scripts are called by the `/bitwize-music:sheet-music-publisher` skill, which:
+These scripts are called by the `/krypt-music:sheet-music-publisher` skill, which:
 1. Verifies software installation
 2. Guides user through track selection
 3. Runs transcribe.py
@@ -258,7 +258,7 @@ pip install pypdf reportlab pyyaml
 ### Album Name Not Resolved
 ```bash
 # Make sure config exists
-cat ~/.bitwize-music/config.yaml
+cat ~/.krypt-music/config.yaml
 
 # Verify paths
 # Check: paths.audio_root, artist.name

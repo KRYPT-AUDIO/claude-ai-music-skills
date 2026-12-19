@@ -6,7 +6,7 @@ model: haiku
 allowed-tools:
   - Read
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -137,7 +137,7 @@ The track file may not have this section yet.
 
 **Config missing:**
 ```
-Error: Config not found at ~/.bitwize-music/config.yaml
+Error: Config not found at ~/.krypt-music/config.yaml
 Run /configure to set up.
 ```
 

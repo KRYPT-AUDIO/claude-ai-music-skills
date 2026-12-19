@@ -594,7 +594,7 @@ def listen_config(tmp_path, monkeypatch):
 
     def configure(**generation):
         state = build_state({
-            "artist": {"name": "bitwize"},
+            "artist": {"name": "krypt"},
             "paths": {"content_root": str(tmp_path / "content")},
             "generation": generation,
         }, plugin_root=tmp_path)

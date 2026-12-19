@@ -1,4 +1,4 @@
-"""A saved Suno Voice on a track — the Voice row /bitwize-music:generate reads.
+"""A saved Suno Voice on a track — the Voice row /krypt-music:generate reads.
 
 A track sings in one of the user's Voices when the **Voice** row of its
 ``## Cover / Voice Setup`` block names it (``templates/track.md``, subsection

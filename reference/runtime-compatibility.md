@@ -15,23 +15,23 @@ Run these steps in order. Until step 2 succeeds, the only check outside
 the plugin is whether the config file exists. Do not list the workspace
 or read config, cache, override or album files in the shell.
 
-1. Check that `~/.bitwize-music/config.yaml` exists.
-   If it's missing, stop and suggest `$bitwize-music:configure`.
+1. Check that `~/.krypt-music/config.yaml` exists.
+   If it's missing, stop and suggest `$krypt-music:configure`.
 2. Call `get_config(require_current=True)`. If it requests `rebuild_state`,
    rebuild and retry once with the same flag. On any other error, failed
    rebuild or failed retry, stop before loading overrides or writing files.
-   Report the error. If MCP is unavailable, suggest `$bitwize-music:setup mcp`.
+   Report the error. If MCP is unavailable, suggest `$krypt-music:setup mcp`.
 3. Call `load_override("CLAUDE.md")`. Stop on error. If found, apply the
    instructions. Continue with the skill's usual checks and approvals.
 
-Run `$bitwize-music:session-start` for health checks, pending migrations
+Run `$krypt-music:session-start` for health checks, pending migrations
 and a full workspace report.
 
 ## Skill names and inputs
 
-In Claude Code, use `/bitwize-music:<skill>` in chat. In Codex, select the
+In Claude Code, use `/krypt-music:<skill>` in chat. In Codex, select the
 installed skill in the skill picker or use its advertised name in chat, such as
-`$bitwize-music:setup` or `$bitwize-music:configure edit`.
+`$krypt-music:setup` or `$krypt-music:configure edit`.
 
 Use the installed skill name in status reports, for example, “Use the
 `verify-sources` skill for this album.” When showing an invocation, use the
@@ -58,7 +58,7 @@ the requirements and interpreter paths for the active shell.
 
 ## Workspace configuration
 
-Both hosts use `~/.bitwize-music/config.yaml`, `~/.bitwize-music/venv`, and the
+Both hosts use `~/.krypt-music/config.yaml`, `~/.krypt-music/venv`, and the
 configured content, audio, documents, and overrides directories. Read the
 config before resolving workspace paths. Preserve existing settings and
 artist casing. Use the installed `configure` skill for changes.
@@ -74,7 +74,7 @@ If Suno is registered, show its name. Otherwise, link to
 [Suno's setup instructions](https://help.suno.com/en/articles/14551425).
 
 After installation, start a fresh Codex session and check the plugin's MCP
-connection. Rerun `$bitwize-music:setup` to verify dependencies, then run
-`$bitwize-music:configure` to set up the workspace.
+connection. Rerun `$krypt-music:setup` to verify dependencies, then run
+`$krypt-music:configure` to set up the workspace.
 
 See the official [Codex skill invocation guidance](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills).

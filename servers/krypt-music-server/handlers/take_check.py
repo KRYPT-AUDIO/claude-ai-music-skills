@@ -66,7 +66,7 @@ _SLIDERS = (
 )
 
 _CLIP_ID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
-# /bitwize-music:generate logs a take made from a score with "from a MIDI score".
+# /krypt-music:generate logs a take made from a score with "from a MIDI score".
 _SCORE_NOTE_RE = re.compile(r"\bMIDI score\b", re.IGNORECASE)
 _TAG_LINE_RE = re.compile(r"\[([^\]]*)\]")
 _INLINE_TAG_RE = re.compile(r"\[[^\]]*\]")
@@ -213,7 +213,7 @@ def _takes(text: str) -> tuple[list[dict[str, Any]], list[int]]:
     A take needs a clip id, so share links from before MCP generation are left
     out. So is a version of another take (an instrumental version): the lyric
     check has nothing to hold it against. The default mirrors
-    /bitwize-music:listen: the newest two takes while none is approved, the
+    /krypt-music:listen: the newest two takes while none is approved, the
     approved ones after that.
     """
     takes = [
@@ -303,7 +303,7 @@ async def get_take_check_plan(album_slug: str, track_slug: str) -> str:
         targets ({bpm: [low, high] or null, vocal_gender, exclude, duration_s}
         — what the track file asks for; duration_s is the track's Target
         Duration, else the album's, a range's midpoint), and enabled (config
-        generation.take_check, default true: whether /bitwize-music:generate
+        generation.take_check, default true: whether /krypt-music:generate
         runs the check on its own)
     """
     ctx, error = _load_track(album_slug, track_slug)
@@ -735,7 +735,7 @@ async def evaluate_take_check(
         ))
     if isinstance(settings, dict) and settings:
         # Held against the request the track file makes today, the same mapping
-        # /bitwize-music:generate sends, so a track edited since the take was made
+        # /krypt-music:generate sends, so a track edited since the take was made
         # shows as a difference, as its lyrics do.
         built = json.loads(await get_generation_request(ctx["album_slug"], ctx["track_slug"]))
         from_score = bool(logged and _SCORE_NOTE_RE.search(logged["notes"]))

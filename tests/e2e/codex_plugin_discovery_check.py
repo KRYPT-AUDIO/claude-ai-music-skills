@@ -36,10 +36,10 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
-EXPECTED_NAME = "bitwize-music"
-EXPECTED_MARKETPLACE = "bitwize-music"
+EXPECTED_NAME = "krypt-music"
+EXPECTED_MARKETPLACE = "krypt-music"
 EXPECTED_PLUGIN_ID = f"{EXPECTED_NAME}@{EXPECTED_MARKETPLACE}"
-EXPECTED_MCP_SERVER = "bitwize-music-mcp"
+EXPECTED_MCP_SERVER = "krypt-music-mcp"
 EXPECTED_TOOL = "health_check"
 
 # Windows has no SIGKILL. There, _signal_process_group maps SIGTERM to
@@ -574,7 +574,7 @@ def main() -> int:
         # app-server EOF, which otherwise turns a passing probe into
         # OSError: [Errno 39] Directory not empty.
         with tempfile.TemporaryDirectory(
-            prefix="bitwize-music-codex-",
+            prefix="krypt-music-codex-",
             ignore_cleanup_errors=True,
         ) as scratch:
             codex_home = Path(scratch) / "codex-home"
@@ -597,8 +597,8 @@ def main() -> int:
                     "initialize",
                     {
                         "clientInfo": {
-                            "name": "bitwize-music-codex-e2e",
-                            "title": "bitwize-music Codex E2E",
+                            "name": "krypt-music-codex-e2e",
+                            "title": "krypt-music Codex E2E",
                             "version": "1",
                         }
                     },

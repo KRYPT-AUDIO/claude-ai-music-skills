@@ -358,10 +358,10 @@ def parse_album_readme(path: Path) -> dict[str, Any]:
         # Try extracting from path (albums/{genre}/{album}/)
         result['genre'] = _extract_genre_from_path(path)
 
-    # The Suno workspace that holds this album's takes (set by /bitwize-music:generate).
+    # The Suno workspace that holds this album's takes (set by /krypt-music:generate).
     # None until a workspace has been recorded; the template ships an empty block.
     result['suno_workspace'] = _parse_suno_ref(fm.get('suno_workspace'))
-    # The Suno playlist of the album's approved takes (set by /bitwize-music:release-director).
+    # The Suno playlist of the album's approved takes (set by /krypt-music:release-director).
     result['suno_playlist'] = _parse_suno_ref(fm.get('suno_playlist'))
 
     # Album Details table fields

@@ -40,7 +40,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 # ---------------------------------------------------------------------------
 # Mock MCP SDK if not installed (same pattern as test_handlers_streaming.py)
@@ -510,7 +510,7 @@ class TestResetMastering:
 
 class TestCleanupLegacyVenvs:
     def test_dry_run_lists_stale_venv(self, tmp_path):
-        tools_root = tmp_path / ".bitwize-music"
+        tools_root = tmp_path / ".krypt-music"
         stale = tools_root / "mastering-env"
         stale.mkdir(parents=True)
         (stale / "pyvenv.cfg").write_bytes(b"\x00" * 256)
@@ -526,7 +526,7 @@ class TestCleanupLegacyVenvs:
         assert stale.exists()
 
     def test_no_legacy_dirs_all_not_found(self, tmp_path):
-        (tmp_path / ".bitwize-music").mkdir()
+        (tmp_path / ".krypt-music").mkdir()
 
         with patch("pathlib.Path.home", return_value=tmp_path):
             result = json.loads(_run(_maintenance_mod.cleanup_legacy_venvs(dry_run=True)))
@@ -536,7 +536,7 @@ class TestCleanupLegacyVenvs:
             assert result["results"][name]["status"] == "not_found"
 
     def test_actual_removal_deletes_all(self, tmp_path):
-        tools_root = tmp_path / ".bitwize-music"
+        tools_root = tmp_path / ".krypt-music"
         for name in ("mastering-env", "promotion-env", "cloud-env"):
             d = tools_root / name
             d.mkdir(parents=True)

@@ -10,7 +10,7 @@ allowed-tools:
   - Grep
   - WebSearch
   - WebFetch
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task

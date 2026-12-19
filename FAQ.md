@@ -26,18 +26,18 @@ Install from the marketplace, then run setup and configure:
 
 ```bash
 /plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
-/plugin install bitwize-music@bitwize-music
-/bitwize-music:setup
-/bitwize-music:configure
+/plugin install krypt-music@krypt-music
+/krypt-music:setup
+/krypt-music:configure
 ```
 
-New to the workflow? `/bitwize-music:tutorial` walks you through your first
+New to the workflow? `/krypt-music:tutorial` walks you through your first
 album end to end.
 
 ### How do I contribute?
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and PR workflow. Genre
-documentation is a great first contribution — `/bitwize-music:genre-creator`
+documentation is a great first contribution — `/krypt-music:genre-creator`
 scaffolds one for you.
 
 ## Costs & requirements
@@ -82,7 +82,7 @@ Two different things are going on here, and it's worth separating them:
 
 Documentary albums name real people and make factual claims. Every source
 gets captured as a clickable link and a human verifies it before generation
-is unblocked — `/bitwize-music:pre-generation-check` enforces the gate. I
+is unblocked — `/krypt-music:pre-generation-check` enforces the gate. I
 won't ship a workflow where an LLM's research goes straight to publication
 without a human signing off.
 
@@ -92,11 +92,11 @@ without a human signing off.
 
 Yes — with Suno's official MCP server, which launched as a beta in October 2026 and is now available on every Suno plan.
 Connect it once (`claude mcp add --transport http suno https://api.suno.com/mcp`,
-then `/mcp` to sign in) and `/bitwize-music:generate` runs the pre-generation
+then `/mcp` to sign in) and `/krypt-music:generate` runs the pre-generation
 gates, shows what it will cost, generates on your own Suno account and logs
-the takes. `/bitwize-music:listen` opens them in your browser, in iTerm2 panes
+the takes. `/krypt-music:listen` opens them in your browser, in iTerm2 panes
 beside the session on macOS, or plays them in the terminal, and
-`/bitwize-music:import-audio --from-suno` pulls the keeper's WAV and stems into
+`/krypt-music:import-audio --from-suno` pulls the keeper's WAV and stems into
 the album. Without the server, the clipboard flow works as it always has.
 Setup, costs and the fine print are in
 [reference/suno/mcp-api-mapping.md](reference/suno/mcp-api-mapping.md).

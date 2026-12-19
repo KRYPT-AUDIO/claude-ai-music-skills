@@ -34,7 +34,7 @@ safety — but atomicity is owned by the unique-tempfile design, not the lock.
 The autouse ``_isolate_state_cache`` fixture in ``tests/conftest.py`` only
 redirects the constants for *this* pytest process; fresh subprocesses inherit
 nothing, so each worker re-points the constants explicitly from an env var. The
-real ``~/.bitwize-music`` is never touched.
+real ``~/.krypt-music`` is never touched.
 
 read_state() contract (pinned from tools/state/indexer.py, do not invent one):
     * missing file            -> returns ``None``
@@ -88,7 +88,7 @@ SCHEMA_VERSION = "1.4.0"
 # Worker body. Kept as a module written to tmp (rather than ``-c``) so tracebacks
 # from a failing worker point at real line numbers. It re-points the indexer
 # constants from env BEFORE any write/read, so it can never touch the developer's
-# real ~/.bitwize-music cache.
+# real ~/.krypt-music cache.
 _WORKER_SRC = '''\
 import json
 import os

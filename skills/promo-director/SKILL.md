@@ -10,7 +10,7 @@ allowed-tools:
   - Read
   - Bash
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-download
   - mcp__suno__audio-listen
@@ -83,7 +83,7 @@ After installing, run this command again.
 
 **Check Python dependencies:**
 
-Call `get_python_command()` to verify the venv exists. If `venv_exists` is false, show the warning and suggest `/bitwize-music:setup`.
+Call `get_python_command()` to verify the venv exists. If `venv_exists` is false, show the warning and suggest `/krypt-music:setup`.
 
 ### 2. Album Detection
 
@@ -91,7 +91,7 @@ Call `get_python_command()` to verify the venv exists. If `venv_exists` is false
 
 Call `resolve_path("audio", album_slug)` — returns the full audio directory path including artist folder.
 
-Example result: `~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/`
+Example result: `~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/`
 
 **Verify contents:**
 - ✓ Mastered audio files (.wav, .mp3, .flac, .m4a)
@@ -104,7 +104,7 @@ Error: No album artwork found in {audio_root}/artists/{artist}/albums/{genre}/{a
 Expected: album.png or album.jpg
 
 Options:
-  1. Use /bitwize-music:import-art to place artwork
+  1. Use /krypt-music:import-art to place artwork
   2. Specify path manually: --artwork /path/to/art.png
 
 Which option?
@@ -114,7 +114,7 @@ Which option?
 
 **Check config defaults first:**
 
-Read `promotion` section from `~/.bitwize-music/config.yaml` for defaults:
+Read `promotion` section from `~/.krypt-music/config.yaml` for defaults:
 - `promotion.default_style` - Default visualization style
 - `promotion.duration` - Default clip duration
 - `promotion.include_sampler` - Whether to generate album sampler by default
@@ -245,8 +245,8 @@ Common issues:
 1. Review videos: Open promo_videos/ folder
 2. Test on phone: Transfer one video and verify quality
 3. Populate social copy: Fill in promo/ templates (twitter.md, instagram.md, etc.)
-4. [Optional] Upload to cloud: /bitwize-music:cloud-uploader {album}
-5. Ready for release workflow: /bitwize-music:release-director {album}
+4. [Optional] Upload to cloud: /krypt-music:cloud-uploader {album}
+5. Ready for release workflow: /krypt-music:release-director {album}
 ```
 
 
@@ -272,7 +272,7 @@ Only when the user asks for it: "a generated clip", "an AI video for track 3", "
 10. **Wait.** `visuals-wait(ids: <that id>, view: "summary")`, again while `status` is `processing`, twenty times at most; then give the user the `id` and stop: the clip is still being made, and they can ask for it later. A job that answers `unread` was skipped by a rate limit: wait its `retry_after_seconds` and ask again.
 11. **Let the user choose.** Give them each ready take's `suno_url` to watch. Never pick for them, and never save a take they have not chosen. If neither fits, say that another clip is a new price and a new go-ahead, and stop.
 12. **Save the chosen take.** `visuals-download(id: <its asset_id>)` answers with a `url`; call it again while it answers `processing`, six times at most. Then `save_promo_clip(album_slug, track_slug, link: <that url>, start_s: <request.song_start_s>, song_duration_s: <metadata.duration>)`, with `replace: true` only when the user said in step 1 to replace the earlier clip. It saves `<track>_suno.mp4` in `promo_videos/`. When the track has a mastered file as long as the take, the same passage of the master goes under the picture.
-13. **Report.** The path and the size. The audio: the master from `audio_start_s`, or Suno's own with `audio_note`. And from `account-usage`, the Visuals credits spent and left: if what was spent is not what was quoted, say so. `/bitwize-music:cloud-uploader` uploads the clip with the album's other promo videos.
+13. **Report.** The path and the size. The audio: the master from `audio_start_s`, or Suno's own with `audio_note`. And from `account-usage`, the Visuals credits spent and left: if what was spent is not what was quoted, say so. `/krypt-music:cloud-uploader` uploads the clip with the album's other promo videos.
 
 | What happened | Do |
 |---------------|-----|

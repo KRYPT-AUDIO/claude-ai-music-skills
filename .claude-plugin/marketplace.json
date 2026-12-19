@@ -1,11 +1,11 @@
 {
-  "name": "bitwize-music",
+  "name": "krypt-music",
   "owner": {
     "name": "KRYPT-AUDIO"
   },
   "plugins": [
     {
-      "name": "bitwize-music",
+      "name": "krypt-music",
       "description": "AI music generation workflow for Suno - album concepts, lyrics, prompts, mastering, release",
       "version": "0.108.0",
       "source": "./"

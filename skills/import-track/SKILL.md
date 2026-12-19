@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Bash
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -62,8 +62,8 @@ The target path is **ALWAYS**:
 ```
 
 Example with:
-- `content_root: ~/bitwize-music`
-- `artist: bitwize`
+- `content_root: ~/krypt-music`
+- `artist: krypt`
 - `genre: electronic` (found from album location)
 - `album: sample-album`
 - `track-number: 03`
@@ -71,7 +71,7 @@ Example with:
 
 Result:
 ```
-~/bitwize-music/artists/bitwize/albums/electronic/sample-album/tracks/03-t-day-beach.md
+~/krypt-music/artists/krypt/albums/electronic/sample-album/tracks/03-t-day-beach.md
 ```
 
 **Track numbering**:
@@ -102,7 +102,7 @@ Error: File not found: {source_file}
 
 **Config file missing:**
 ```
-Error: Config not found at ~/.bitwize-music/config.yaml
+Error: Config not found at ~/.krypt-music/config.yaml
 Run /configure to set up.
 ```
 
@@ -129,17 +129,17 @@ Overwrite? (The original was not moved)
 Config has:
 ```yaml
 paths:
-  content_root: ~/bitwize-music
+  content_root: ~/krypt-music
 artist:
-  name: bitwize
+  name: krypt
 ```
 
-Album found at: `~/bitwize-music/artists/bitwize/albums/electronic/sample-album/`
+Album found at: `~/krypt-music/artists/krypt/albums/electronic/sample-album/`
 
 Result:
 ```
 Moved: ~/Downloads/t-day-beach.md
-   To: ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/tracks/03-t-day-beach.md
+   To: ~/krypt-music/artists/krypt/albums/electronic/sample-album/tracks/03-t-day-beach.md
 ```
 
 ---
@@ -150,7 +150,7 @@ Moved: ~/Downloads/t-day-beach.md
 
 **Wrong:**
 ```bash
-cat ~/.bitwize-music/config.yaml
+cat ~/.krypt-music/config.yaml
 find . -name "README.md" -path "*albums/$album_name*"
 ```
 
@@ -168,13 +168,13 @@ resolve_path("tracks", album_slug) → returns full tracks directory path
 **Wrong destination:**
 ```
 {album_path}/01-track.md
-# Example: ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/01-track.md
+# Example: ~/krypt-music/artists/krypt/albums/electronic/sample-album/01-track.md
 ```
 
 **Correct destination:**
 ```
 {album_path}/tracks/01-track.md
-# Example: ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/tracks/01-track.md
+# Example: ~/krypt-music/artists/krypt/albums/electronic/sample-album/tracks/01-track.md
 ```
 
 **Why it matters:** Tracks always go in the `tracks/` subdirectory within the album folder.
@@ -203,7 +203,7 @@ mv track.md {album_path}/tracks/$track_num-track.md
 **Wrong:**
 ```bash
 # Guessing album is in electronic genre
-mv track.md ~/music-projects/artists/bitwize/albums/electronic/sample-album/tracks/
+mv track.md ~/music-projects/artists/krypt/albums/electronic/sample-album/tracks/
 ```
 
 **Right:**

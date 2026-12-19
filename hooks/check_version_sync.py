@@ -19,7 +19,7 @@ MANIFEST_FILES = {"plugin.json", "marketplace.json"}
 PLUGIN_DIRS = {".claude-plugin", ".codex-plugin"}
 # The Codex-equals-Claude version rule is this plugin's release policy, not a
 # general one; see the module docstring.
-CODEX_SYNC_PLUGIN_NAME = "bitwize-music"
+CODEX_SYNC_PLUGIN_NAME = "krypt-music"
 
 
 def _manifest_context(file_path: str):

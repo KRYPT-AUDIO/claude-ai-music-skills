@@ -1,4 +1,4 @@
-"""PostgreSQL database connection helper for bitwize-music tools."""
+"""PostgreSQL database connection helper for krypt-music tools."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from tools.shared.config import coerce_yaml_bool
 
 logger = logging.getLogger(__name__)
 
-CONFIG_PATH = Path.home() / ".bitwize-music" / "config.yaml"
+CONFIG_PATH = Path.home() / ".krypt-music" / "config.yaml"
 
 
 def check_db_deps() -> str | None:
@@ -26,7 +26,7 @@ def check_db_deps() -> str | None:
 
 
 def get_db_config() -> dict[str, Any] | None:
-    """Read database config from ~/.bitwize-music/config.yaml.
+    """Read database config from ~/.krypt-music/config.yaml.
 
     Returns:
         Database config dict with host/port/name/user/password,

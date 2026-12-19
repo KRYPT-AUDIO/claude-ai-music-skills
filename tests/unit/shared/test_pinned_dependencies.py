@@ -137,7 +137,7 @@ def test_pinned_mcp_exposes_a_supported_server_module() -> None:
     pytest.fail(  # pragma: no cover - only on a real regression
         f"No supported MCP server module is importable under {sys.executable}:\n"
         + "\n".join(failures)
-        + "\n\nservers/bitwize-music-server/server.py needs one of "
+        + "\n\nservers/krypt-music-server/server.py needs one of "
         f"{SUPPORTED_MCP_SERVER_MODULES} and exits 1 without them. Install "
         '`mcp[cli]>=1.28.1,<3`. See #537.'
     )
@@ -149,8 +149,8 @@ def test_pinned_mcp_exposes_a_supported_server_module() -> None:
 # shipped — rewriting history to satisfy a test would be worse than the drift it
 # prevents.
 MCP_INSTALL_ADVICE_FILES = [
-    "servers/bitwize-music-server/server.py",
-    "servers/bitwize-music-server/README.md",
+    "servers/krypt-music-server/server.py",
+    "servers/krypt-music-server/README.md",
 ]
 
 _MCP_CLI_SPEC = re.compile(r"mcp\[cli\]([<>=!~][^\"'\s`]*)")

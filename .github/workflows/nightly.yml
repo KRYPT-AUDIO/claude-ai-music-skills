@@ -205,14 +205,14 @@ jobs:
         cache: 'pip'
 
     # Simulates the documented user install (requirements.txt header):
-    #   python3 -m venv ~/.bitwize-music/venv && pip install -r requirements.txt
+    #   python3 -m venv ~/.krypt-music/venv && pip install -r requirements.txt
     # The venv path is computed with Path.home() so it agrees byte-for-byte
     # with run.py's venv discovery (on Windows, Path.home() uses USERPROFILE
     # and ignores HOME, so a shell $HOME would be ambiguous here).
     - name: Create user-style venv and install pinned requirements
       run: |
-        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.bitwize-music' / 'venv', with_pip=True)"
-        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.bitwize-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
+        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.krypt-music' / 'venv', with_pip=True)"
+        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.krypt-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
         "$VENV_PY" -m pip install --upgrade pip
         "$VENV_PY" -m pip install -r requirements.txt
 
@@ -228,7 +228,7 @@ jobs:
         CLAUDE_PLUGIN_ROOT: ${{ github.workspace }}
       run: |
         python tests/e2e/mcp_boot_check.py --timeout 120 --call-tool health_check --scenario state-workflow -- \
-          "$GITHUB_WORKSPACE/servers/bitwize-music-server/mcp-launch"
+          "$GITHUB_WORKSPACE/servers/krypt-music-server/mcp-launch"
 
     - name: Boot check via mcp-launch.cmd (Windows)
       if: runner.os == 'Windows'
@@ -236,7 +236,7 @@ jobs:
         CLAUDE_PLUGIN_ROOT: ${{ github.workspace }}
       run: |
         python tests/e2e/mcp_boot_check.py --timeout 240 --call-tool health_check --scenario state-workflow -- \
-          "$GITHUB_WORKSPACE/servers/bitwize-music-server/mcp-launch.cmd"
+          "$GITHUB_WORKSPACE/servers/krypt-music-server/mcp-launch.cmd"
 
   # Exercises the documented Windows support path ("Windows users: use WSL",
   # README) end-to-end: full pinned install + full suite inside a real WSL2
@@ -273,7 +273,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     env:
-      BITWIZE_INTEGRATION: "1"
+      KRYPT_INTEGRATION: "1"
 
     steps:
     - name: Checkout code

@@ -52,9 +52,9 @@ sudo apt install python3-pip -y
 
 ```bash
 # Create virtual environment
-mkdir -p ~/.bitwize-music
-python3 -m venv ~/.bitwize-music/venv
-source ~/.bitwize-music/venv/bin/activate
+mkdir -p ~/.krypt-music
+python3 -m venv ~/.krypt-music/venv
+source ~/.krypt-music/venv/bin/activate
 
 # Install Python packages
 pip install matchering pyloudnorm scipy numpy soundfile
@@ -97,19 +97,19 @@ WSL can access Windows files via `/mnt/c/`, `/mnt/d/`, etc.
 **Recommended setup**: Keep content in WSL filesystem for better performance.
 
 ```yaml
-# ~/.bitwize-music/config.yaml
+# ~/.krypt-music/config.yaml
 paths:
-  content_root: ~/bitwize-music           # WSL filesystem (fast)
-  audio_root: ~/bitwize-music/audio       # WSL filesystem
-  documents_root: ~/bitwize-music/documents
+  content_root: ~/krypt-music           # WSL filesystem (fast)
+  audio_root: ~/krypt-music/audio       # WSL filesystem
+  documents_root: ~/krypt-music/documents
 ```
 
 **Alternative**: Access Windows folders (slower but convenient):
 
 ```yaml
 paths:
-  content_root: /mnt/c/Users/YourName/Music/bitwize-music
-  audio_root: /mnt/c/Users/YourName/Music/bitwize-music/audio
+  content_root: /mnt/c/Users/YourName/Music/krypt-music
+  audio_root: /mnt/c/Users/YourName/Music/krypt-music/audio
 ```
 
 ### Path Translation
@@ -135,7 +135,7 @@ echo "test" | clip.exe
 # Then Ctrl+V in any Windows app to verify
 ```
 
-The `/bitwize-music:clipboard` skill auto-detects WSL and uses `clip.exe`.
+The `/krypt-music:clipboard` skill auto-detects WSL and uses `clip.exe`.
 
 ### Troubleshooting Clipboard
 
@@ -164,21 +164,21 @@ wsl --shutdown  # Run in PowerShell
 
 ```bash
 # Copy audio files to WSL
-cp /mnt/c/Users/Name/Downloads/*.wav ~/bitwize-music/audio/artist/album/
+cp /mnt/c/Users/Name/Downloads/*.wav ~/krypt-music/audio/artist/album/
 
 # Work on them in WSL
-source ~/.bitwize-music/venv/bin/activate
-python3 tools/mastering/master_tracks.py ~/bitwize-music/audio/artist/album/
+source ~/.krypt-music/venv/bin/activate
+python3 tools/mastering/master_tracks.py ~/krypt-music/audio/artist/album/
 ```
 
 ### Moving Mastered Files to Windows
 
 ```bash
 # Copy back to Windows when done
-cp ~/bitwize-music/audio/artist/album/mastered/*.wav /mnt/c/Users/Name/Music/
+cp ~/krypt-music/audio/artist/album/mastered/*.wav /mnt/c/Users/Name/Music/
 
 # Or use Windows Explorer to access WSL files:
-# Navigate to: \\wsl$\Ubuntu\home\username\bitwize-music\
+# Navigate to: \\wsl$\Ubuntu\home\username\krypt-music\
 ```
 
 ### Accessing WSL Files from Windows
@@ -288,11 +288,11 @@ wsl --shutdown
 
 - [ ] WSL2 installed with Ubuntu 22.04+
 - [ ] Python 3.8+ and pip installed
-- [ ] Virtual environment created at `~/.bitwize-music/venv/`
+- [ ] Virtual environment created at `~/.krypt-music/venv/`
 - [ ] Audio dependencies installed (matchering, pyloudnorm, etc.)
 - [ ] libsndfile1 installed for audio processing
 - [ ] ffmpeg installed for promo videos
-- [ ] Config file at `~/.bitwize-music/config.yaml` with WSL paths
+- [ ] Config file at `~/.krypt-music/config.yaml` with WSL paths
 - [ ] Clipboard working (`echo test | clip.exe`)
 - [ ] (Optional) Playwright + Chromium for document-hunter
 

@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Bash
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -95,7 +95,7 @@ Error: File not found: {source_file}
 
 **Config file missing:**
 ```
-Error: Config not found at ~/.bitwize-music/config.yaml
+Error: Config not found at ~/.krypt-music/config.yaml
 Run /configure to set up.
 ```
 
@@ -124,21 +124,21 @@ Continue anyway? (y/n)
 Config has:
 ```yaml
 paths:
-  content_root: ~/bitwize-music
-  audio_root: ~/bitwize-music/audio
+  content_root: ~/krypt-music
+  audio_root: ~/krypt-music/audio
 artist:
-  name: bitwize
+  name: krypt
 ```
 
-Album found at: `~/bitwize-music/artists/bitwize/albums/electronic/sample-album/`
+Album found at: `~/krypt-music/artists/krypt/albums/electronic/sample-album/`
 
 Result:
 ```
 Album art imported for: sample-album
 
 Copied to:
-1. ~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/album.png (for platforms)
-2. ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/album-art.jpg (for docs)
+1. ~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/album.png (for platforms)
+2. ~/krypt-music/artists/krypt/albums/electronic/sample-album/album-art.jpg (for docs)
 ```
 
 ---
@@ -149,7 +149,7 @@ Copied to:
 
 **Wrong:**
 ```bash
-cat ~/.bitwize-music/config.yaml
+cat ~/.krypt-music/config.yaml
 cp art.png ~/music-projects/audio/sample-album/
 ```
 

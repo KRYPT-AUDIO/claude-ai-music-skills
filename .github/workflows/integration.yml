@@ -38,13 +38,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: bitwize
-          POSTGRES_PASSWORD: bitwize
-          POSTGRES_DB: bitwize_test
+          POSTGRES_USER: krypt
+          POSTGRES_PASSWORD: krypt
+          POSTGRES_DB: krypt_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U bitwize -d bitwize_test"
+          --health-cmd "pg_isready -U krypt -d krypt_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -52,20 +52,20 @@ jobs:
     env:
       # The env gate: only with this set do the double-gated integration tests
       # actually run (otherwise they skip). Everything else feeds the fixtures.
-      BITWIZE_INTEGRATION: "1"
+      KRYPT_INTEGRATION: "1"
       PYTHONUTF8: "1"
       # Postgres (matches the service container above)
       PGHOST: localhost
       PGPORT: "5432"
-      PGDATABASE: bitwize_test
-      PGUSER: bitwize
-      PGPASSWORD: bitwize
+      PGDATABASE: krypt_test
+      PGUSER: krypt
+      PGPASSWORD: krypt
       # SeaweedFS S3 gateway (dummy creds — SeaweedFS with no identity config
       # accepts any signed request)
       S3_ENDPOINT_URL: http://localhost:8333
-      S3_ACCESS_KEY_ID: bitwizekey
-      S3_SECRET_ACCESS_KEY: bitwizesecret
-      S3_BUCKET: bitwize-integration
+      S3_ACCESS_KEY_ID: kryptkey
+      S3_SECRET_ACCESS_KEY: kryptsecret
+      S3_BUCKET: krypt-integration
       S3_REGION: us-east-1
 
     steps:
@@ -141,7 +141,7 @@ jobs:
     env:
       # The env gate: only with this set does the double-gated MuseScore test
       # actually run (otherwise it collect-and-skips like the normal suite).
-      BITWIZE_INTEGRATION: "1"
+      KRYPT_INTEGRATION: "1"
       PYTHONUTF8: "1"
       # Linux only: MuseScore is a Qt GUI app, so its CLI runs headless via the
       # offscreen platform plugin. Windows runners have an interactive session,
@@ -279,7 +279,7 @@ jobs:
       # actually run (otherwise it collect-and-skips like the normal suite).
       # afconvert is a built-in macOS system binary, so — unlike the
       # Postgres/MuseScore jobs — nothing installs it; only ffmpeg is added.
-      BITWIZE_INTEGRATION: "1"
+      KRYPT_INTEGRATION: "1"
       PYTHONUTF8: "1"
 
     steps:

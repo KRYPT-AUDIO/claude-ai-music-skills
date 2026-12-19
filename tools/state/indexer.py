@@ -3,7 +3,7 @@
 State cache indexer for claude-ai-music-skills.
 
 Scans all markdown files and produces a JSON state cache at
-~/.bitwize-music/cache/state.json. Markdown files remain the source
+~/.krypt-music/cache/state.json. Markdown files remain the source
 of truth; state is a cache that can always be rebuilt.
 
 Commands:
@@ -104,7 +104,7 @@ logger = logging.getLogger(__name__)
 CURRENT_VERSION = "1.5.0"
 
 # Cache location (constant, not configurable)
-CACHE_DIR = Path.home() / ".bitwize-music" / "cache"
+CACHE_DIR = Path.home() / ".krypt-music" / "cache"
 STATE_FILE = CACHE_DIR / "state.json"
 LOCK_FILE = CACHE_DIR / "state.lock"
 
@@ -243,7 +243,7 @@ MIGRATIONS: dict[str, tuple[Any, str]] = {
 
 
 def read_config() -> dict[str, Any] | None:
-    """Read ~/.bitwize-music/config.yaml.
+    """Read ~/.krypt-music/config.yaml.
 
     Returns:
         Parsed config dict ({} for an empty file), or None if missing,
@@ -407,21 +407,21 @@ def build_config_section(config: dict[str, Any]) -> dict[str, Any]:
             gen_config, 'require_source_path_for_documentary', True),
         'additional_genres': [str(g).lower().strip() for g in additional_genres_raw]
         if isinstance(additional_genres_raw, list) else [],
-        # How /bitwize-music:listen auditions Suno takes (reference/suno/mcp-api-mapping.md)
+        # How /krypt-music:listen auditions Suno takes (reference/suno/mcp-api-mapping.md)
         'listen_mode': _cfg_choice(
             gen_config, 'listen_mode', ('browser', 'terminal', 'iterm2_browser'), 'browser'),
         # The browser listen_mode `browser` opens song pages in: "default", an app
         # name or a path to one; empty means the system's default browser
         'listen_browser': _cfg_str(gen_config, 'listen_browser', '').strip(),
         'listen_confirm_download': _cfg_bool(gen_config, 'listen_confirm_download', True),
-        # The browser /bitwize-music:import-audio opens Suno Studio in: "default",
+        # The browser /krypt-music:import-audio opens Suno Studio in: "default",
         # an app name or a path to one; empty means the system's default browser
         'studio_browser': _cfg_str(gen_config, 'studio_browser', '').strip(),
         # Whether session start shows how to add Suno's MCP server when none is registered
         'suno_mcp_reminder': _cfg_bool(gen_config, 'suno_mcp_reminder', True),
-        # Whether /bitwize-music:generate files each album's takes in a Suno workspace of its own
+        # Whether /krypt-music:generate files each album's takes in a Suno workspace of its own
         'suno_workspaces': _cfg_bool(gen_config, 'suno_workspaces', True),
-        # Whether /bitwize-music:generate checks new takes with Suno's listening agent
+        # Whether /krypt-music:generate checks new takes with Suno's listening agent
         'take_check': _cfg_bool(gen_config, 'take_check', True),
         # Whether approving a take also likes it on suno.com
         'like_keeper': _cfg_bool(gen_config, 'like_keeper', True),
@@ -509,7 +509,7 @@ def scan_albums(
             )
             logger.warning(
                 "Album slug collision: '%s' — keeping %s, shadowing %s. "
-                "Rename one album (/bitwize-music:rename) or move the "
+                "Rename one album (/krypt-music:rename) or move the "
                 "directory, then rebuild the state cache.",
                 album_slug, kept['path'],
                 ', '.join(s['path'] for s in shadowed),
@@ -935,7 +935,7 @@ def incremental_update(
                 })
                 logger.warning(
                     "Album slug collision: '%s' — keeping %s, shadowing %s. "
-                    "Rename one album (/bitwize-music:rename) or move the "
+                    "Rename one album (/krypt-music:rename) or move the "
                     "directory, then rebuild the state cache.",
                     slug, kept['path'],
                     ', '.join(s['path'] for s in shadowed),
@@ -1679,7 +1679,7 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
     config = read_config()
     if config is None:
         logger.error("Config not found at %s", CONFIG_FILE)
-        logger.error("Run /bitwize-music:configure to set up.")
+        logger.error("Run /krypt-music:configure to set up.")
         return 1
 
     state = build_state(config)
@@ -1713,7 +1713,7 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
         print(f"  Collisions: {len(collisions)}")
         logger.warning(
             "%d album slug collision(s) detected — run 'show' for details; "
-            "rename with /bitwize-music:rename or move the directory",
+            "rename with /krypt-music:rename or move the directory",
             len(collisions),
         )
     print(f"  Saved to: {STATE_FILE}")
@@ -1748,7 +1748,7 @@ def cmd_update(args: argparse.Namespace) -> int:
     if collisions:
         logger.warning(
             "%d album slug collision(s) detected — run 'show' for details; "
-            "rename with /bitwize-music:rename or move the directory",
+            "rename with /krypt-music:rename or move the directory",
             len(collisions),
         )
     logger.info("State cache updated")
@@ -1934,7 +1934,7 @@ def cmd_show(args: argparse.Namespace) -> int:
             print(f"  {collision.get('slug', '?')}: keeping {kept.get('genre', '?')} ({kept.get('path', '?')})")
             for s in collision.get('shadowed', []):
                 print(f"    shadowed: {s.get('genre', '?')} ({s.get('path', '?')})")
-        print("  Fix: rename one album (/bitwize-music:rename) or move the directory, then rebuild.")
+        print("  Fix: rename one album (/krypt-music:rename) or move the directory, then rebuild.")
         print()
 
     # Ideas

@@ -11,7 +11,7 @@ regression in the CLI invocation, the argument order, the timeout handling, or
 the return-code check would fail here — none of which the mock-only unit tests
 can catch. This is the first time the export path runs against a real binary.
 
-Gated behind the ``integration`` marker AND ``BITWIZE_INTEGRATION`` so the
+Gated behind the ``integration`` marker AND ``KRYPT_INTEGRATION`` so the
 normal suite / 3-OS matrix collect-and-skip (no MuseScore present). Nothing at
 import time loads the product module or shells out — the ``prepare_singles``
 module is loaded inside a fixture, which only runs for a non-skipped test.
@@ -38,8 +38,8 @@ import pytest
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(
-        not os.getenv("BITWIZE_INTEGRATION"),
-        reason="integration services not available (set BITWIZE_INTEGRATION=1)",
+        not os.getenv("KRYPT_INTEGRATION"),
+        reason="integration services not available (set KRYPT_INTEGRATION=1)",
     ),
 ]
 

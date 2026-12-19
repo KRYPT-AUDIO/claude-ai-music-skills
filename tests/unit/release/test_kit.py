@@ -40,8 +40,8 @@ def _track(number: int = 1, **changes) -> TrackFacts:
 
 def _facts(**changes) -> AlbumFacts:
     base = AlbumFacts(
-        slug="paper-boats", title="Paper Boats", artist="bitwize",
-        legal_name="Jane Q. Writer", label="bitwize", copyright_holder="bitwize",
+        slug="paper-boats", title="Paper Boats", artist="krypt",
+        legal_name="Jane Q. Writer", label="krypt", copyright_holder="krypt",
         ai_disclosure=("Vocals", "Instrumental"), language="English",
         release_date="2000-02-01", genre="Folk", subgenre="Indie Folk",
         tags=("folk", "sea shanty"), description="Songs about small boats.",
@@ -58,12 +58,12 @@ def _fields(block) -> dict[str, str]:
 class TestDistroKid:
     def test_album_block(self):
         album = _fields(build_kit(_facts(), TODAY).distrokid[0])
-        assert album["Artist"] == "bitwize"
+        assert album["Artist"] == "krypt"
         assert album["Album title"] == "Paper Boats"
         assert album["Release date"] == "2000-02-01"
-        assert album["Record label"] == "bitwize"
-        assert album["© line"] == "© 2000 bitwize"
-        assert album["℗ line"] == "℗ 2000 bitwize"
+        assert album["Record label"] == "krypt"
+        assert album["© line"] == "© 2000 krypt"
+        assert album["℗ line"] == "℗ 2000 krypt"
         assert album["Primary genre"] == "Folk"
         assert album["Secondary genre"] == "Indie Folk"
         assert album["Language"] == "English"
@@ -117,10 +117,10 @@ class TestSoundCloud:
 
     def test_track_block(self):
         track = _fields(build_kit(_facts(), TODAY).soundcloud[1])
-        assert track["Main artist"] == "bitwize"
+        assert track["Main artist"] == "krypt"
         assert track["Composer"] == "Jane Q. Writer"
-        assert track["Publisher"] == "bitwize"
-        assert track["℗ line"] == "℗ 2000 bitwize"
+        assert track["Publisher"] == "krypt"
+        assert track["℗ line"] == "℗ 2000 krypt"
         assert "ISRC" not in track  # SoundCloud assigns none; shown only when held
 
     def test_no_description_no_field(self):
@@ -160,7 +160,7 @@ class TestChecks:
             "mastered/99-demo.wav matches no track: move it out before uploading"]
 
     @pytest.mark.parametrize("cover, size, message", [
-        ("", None, "No cover (album.png or album.jpg) beside mastered/: add it with /bitwize-music:import-art"),
+        ("", None, "No cover (album.png or album.jpg) beside mastered/: add it with /krypt-music:import-art"),
         ("/a/album.png", None, "The cover can't be read as an image"),
         ("/a/album.png", (3000, 2000), "The cover is 3000×2000: it must be square"),
     ])

@@ -6,7 +6,7 @@ model: sonnet
 effort: low
 allowed-tools:
   - Read
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-download
   - mcp__suno__audio-retrieve

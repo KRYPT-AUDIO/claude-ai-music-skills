@@ -1,7 +1,7 @@
 """Preset-isolation helpers shared by the mixing unit tests (#553).
 
 Resolving a stem's settings reads two user-override files out of the
-developer's real ``~/.bitwize-music`` config:
+developer's real ``~/.krypt-music`` config:
 ``{overrides}/mix-presets.yaml`` (``load_mix_presets``) and, through
 ``_resolve_master_click_thresholds``, ``{overrides}/mastering-presets.yaml``
 (``load_genre_presets``). A test that asserts what a *shipped* default is

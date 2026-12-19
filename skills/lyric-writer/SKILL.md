@@ -10,7 +10,7 @@ allowed-tools:
   - Write
   - Grep
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -22,7 +22,7 @@ In Codex, first follow the [direct-entry guide](../../reference/runtime-compatib
 ### Instrumental Guard
 
 When invoked with a track file path, **first check** the track's frontmatter for `instrumental: true` or the Track Details table for `**Instrumental** | Yes`. If the track is instrumental:
-- **STOP** and report: "This is an instrumental track — no lyrics needed. Use `/bitwize-music:suno-engineer` to create the Style Box directly."
+- **STOP** and report: "This is an instrumental track — no lyrics needed. Use `/krypt-music:suno-engineer` to create the Style Box directly."
 - Do NOT write lyrics for instrumental tracks.
 
 ### Vocal Track Workflow
@@ -516,7 +516,7 @@ As the lyric writer, you:
 5. **Apply phonetic fixes** - Replace risky words
 6. **Verify against sources** - If documentary track
 7. **Finalize lyrics** - Update Lyrics Box, Streaming Lyrics, Cross-References, and Motifs & Threads table (concept albums)
-8. **Hand off to Suno engineer** - Automatically invoke `/bitwize-music:suno-engineer` with the track file path to populate the Style Box and Suno Inputs section. Do not wait for the user to request this — it is the natural next step after lyrics are finalized.
+8. **Hand off to Suno engineer** - Automatically invoke `/krypt-music:suno-engineer` with the track file path to populate the Style Box and Suno Inputs section. Do not wait for the user to request this — it is the natural next step after lyrics are finalized.
 
 ---
 

@@ -17,7 +17,7 @@
 - [ ] I have read the [CONTRIBUTING.md](../CONTRIBUTING.md) guidelines
 - [ ] My commit message follows [Conventional Commits](https://conventionalcommits.org/)
 - [ ] I included the co-author line: `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>`
-- [ ] I have run `/bitwize-music:test` and all relevant tests pass
+- [ ] I have run `/krypt-music:test` and all relevant tests pass
 - [ ] I have updated CHANGELOG.md under "Unreleased" section
 
 ### Version Updates (if applicable)
@@ -40,7 +40,7 @@
 ### Testing
 
 **Required local testing (run before submitting):**
-- [ ] `/bitwize-music:test all` - All tests pass locally
+- [ ] `/krypt-music:test all` - All tests pass locally
 - [ ] Manual testing completed (describe below if applicable)
 
 **Automated CI checks (run automatically):**

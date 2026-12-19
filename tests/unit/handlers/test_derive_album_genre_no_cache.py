@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 for path in (PROJECT_ROOT, SERVER_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))

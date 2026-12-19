@@ -17,7 +17,7 @@ class TestCodexDirectEntry:
         manifest = (project_root / ".codex-plugin/plugin.json").read_text(encoding="utf-8")
         prompt = json.loads(manifest)["interface"]["defaultPrompt"][prompt_index]
 
-        assert f"$bitwize-music:{skill_name}" in prompt
+        assert f"$krypt-music:{skill_name}" in prompt
 
     @pytest.mark.parametrize(
         "skill_name",
@@ -48,7 +48,7 @@ class TestCodexDirectEntry:
         assert "](plugin-rules.md)" in section
         assert "](#resolve-the-installed-plugin-root)" in section
         before, check, after = section.partition("get_config(require_current=True)")
-        assert check and "~/.bitwize-music/config.yaml" in before
+        assert check and "~/.krypt-music/config.yaml" in before
         recovery, override, _ = after.partition('load_override("CLAUDE.md")')
         assert override and "rebuild_state" in recovery
         assert "stop" in recovery.lower() and "retry once" in recovery.lower()

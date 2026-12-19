@@ -54,7 +54,7 @@ Verify inline comments use "Examples:" or "Example:" format
 Use `tests/plugin/test_config.py::TestConfigDocs::test_example_settings_have_reference_entries`.
 It parses `config/config.example.yaml` and checks each declared leaf key against the Settings Reference table in `config/README.md`.
 
-### TEST: Config location consistently documented as ~/.bitwize-music
+### TEST: Config location consistently documented as ~/.krypt-music
 Search these files for config path references:
 - reference/plugin-rules.md
 - docs/configuration.md
@@ -62,7 +62,7 @@ Search these files for config path references:
 - skills/configure/SKILL.md
 - skills/tutorial/SKILL.md
 
-All should reference `~/.bitwize-music/config.yaml` or `~/.bitwize-music/`
+All should reference `~/.krypt-music/config.yaml` or `~/.krypt-music/`
 
 (README.md no longer documents the config path directly — it points readers to docs/configuration.md instead.)
 
@@ -374,12 +374,12 @@ This test was added after audio files were repeatedly moved to `{audio_root}/[al
 
 ### TEST: Session start procedure documented
 Read `skills/session-start/SKILL.md` (steps 1, 1.5, 1.6, 2, 3, 4, 4.5, 5, 6, 7, 8 — the full procedure moved there from CLAUDE.md in #664).
-Verify "## Step 2: Load Config" reads `~/.bitwize-music/config.yaml`.
+Verify "## Step 2: Load Config" reads `~/.krypt-music/config.yaml`.
 Verify "## Step 3: Load Overrides" reads `paths.overrides` from config.
 Verify "## Step 4: Load State" calls `get_ideas` for idea counts.
-Verify it mentions `/bitwize-music:configure` when config is missing (Step 1 and Step 2).
-Verify Step 7 mentions `/bitwize-music:album-ideas list` when ideas exist.
-Verify `reference/plugin-rules.md` "## Session start" tells a fresh session to follow `/bitwize-music:session-start`.
+Verify it mentions `/krypt-music:configure` when config is missing (Step 1 and Step 2).
+Verify Step 7 mentions `/krypt-music:album-ideas list` when ideas exist.
+Verify `reference/plugin-rules.md` "## Session start" tells a fresh session to follow `/krypt-music:session-start`.
 
 ### TEST: Session startup contextual tips system documented
 Read `skills/session-start/SKILL.md` "## Step 7: Show Contextual Tips".
@@ -388,7 +388,7 @@ Verify its condition → tip table covers:
 - Ideas exist but no albums → album-ideas tip
 - In-progress albums exist → resume tip
 - Overrides loaded → note it; Overrides missing → suggest creating them
-- Pending verifications → verification warning (with `/bitwize-music:verify-sources`)
+- Pending verifications → verification warning (with `/krypt-music:verify-sources`)
 
 (The old "If IDEAS.md has content" framing is gone — ideas are now sourced from the `get_ideas` MCP tool, not a direct IDEAS.md file check.)
 
@@ -402,12 +402,12 @@ Verify the final step, "## Step 8: Ask", ends with: "What would you like to work
 
 ### TEST: Contextual tips use correct skill commands
 Read `skills/session-start/SKILL.md` "## Step 7: Show Contextual Tips".
-Verify these skill references use correct `/bitwize-music:` prefix format:
-- `/bitwize-music:tutorial` (not /tutorial)
-- `/bitwize-music:album-ideas` (not /album-ideas)
-- `/bitwize-music:resume` (not /resume)
+Verify these skill references use correct `/krypt-music:` prefix format:
+- `/krypt-music:tutorial` (not /tutorial)
+- `/krypt-music:album-ideas` (not /album-ideas)
+- `/krypt-music:resume` (not /resume)
 
-Note: the rotating general tips also name `/bitwize-music:clipboard`, `/bitwize-music:generate`, `/bitwize-music:listen` and `/bitwize-music:mastering-engineer` with the full prefix; "the researcher skill" and pronunciation appear as prose, which is expected.
+Note: the rotating general tips also name `/krypt-music:clipboard`, `/krypt-music:generate`, `/krypt-music:listen` and `/krypt-music:mastering-engineer` with the full prefix; "the researcher skill" and pronunciation appear as prose, which is expected.
 
 ### TEST: Contextual tips reference overrides path variable
 Read `skills/session-start/SKILL.md` "## Step 3: Load Overrides".
@@ -465,9 +465,9 @@ Verify it has examples for:
 ### TEST: Suno pronunciation guide has cross-references (quick win #10)
 Read reference/suno/pronunciation-guide.md.
 Verify "## Related Skills" section exists with:
-- /bitwize-music:pronunciation-specialist reference
-- /bitwize-music:lyric-writer reference
-- /bitwize-music:lyric-reviewer reference
+- /krypt-music:pronunciation-specialist reference
+- /krypt-music:lyric-writer reference
+- /krypt-music:lyric-reviewer reference
 Verify "## See Also" section exists with:
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/best-practices.md reference
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/structure-tags.md reference
@@ -477,9 +477,9 @@ Verify "## See Also" section exists with:
 ### TEST: Suno best-practices has cross-references (quick win #10)
 Read reference/suno/best-practices.md.
 Verify "## Related Skills" section exists with:
-- /bitwize-music:suno-engineer reference
-- /bitwize-music:lyric-writer reference
-- /bitwize-music:lyric-reviewer reference
+- /krypt-music:suno-engineer reference
+- /krypt-music:lyric-writer reference
+- /krypt-music:lyric-reviewer reference
 Verify "## See Also" section exists with:
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/pronunciation-guide.md reference
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/structure-tags.md reference
@@ -496,9 +496,9 @@ Verify models.md has a "## Made before v6" section (songs, Voices, Custom Models
 ### TEST: Suno structure-tags has cross-references (quick win #10)
 Read reference/suno/structure-tags.md.
 Verify "## Related Skills" section exists with:
-- /bitwize-music:lyric-writer reference
-- /bitwize-music:suno-engineer reference
-- /bitwize-music:lyric-reviewer reference
+- /krypt-music:lyric-writer reference
+- /krypt-music:suno-engineer reference
+- /krypt-music:lyric-reviewer reference
 Verify "## See Also" section exists with:
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/best-practices.md reference
 - ${CLAUDE_PLUGIN_ROOT}/reference/suno/pronunciation-guide.md reference
@@ -508,8 +508,8 @@ Verify "## See Also" section exists with:
 ### TEST: Mastering workflow has cross-references (quick win #10)
 Read reference/mastering/mastering-workflow.md.
 Verify "## Related Skills" section exists with:
-- /bitwize-music:mastering-engineer reference
-- /bitwize-music:release-director reference
+- /krypt-music:mastering-engineer reference
+- /krypt-music:release-director reference
 Verify "## See Also" section exists with:
 - ${CLAUDE_PLUGIN_ROOT}/tools/mastering/ scripts listed
 - ${CLAUDE_PLUGIN_ROOT}/reference/workflows/release-procedures.md reference
@@ -736,7 +736,7 @@ Verify it includes:
 
 ### TEST: Shared venv path documented correctly
 Search for mastering venv references.
-All should point to `~/.bitwize-music/venv` (not per-folder venv).
+All should point to `~/.krypt-music/venv` (not per-folder venv).
 
 ### TEST: Target loudness documented
 Read reference/mastering/ (the plugin rules have no mastering section).
@@ -795,7 +795,7 @@ Read tools/sheet-music/transcribe.py.
 Verify it includes:
 1. `read_config()` function
 2. `resolve_album_path()` function
-3. Reads `~/.bitwize-music/config.yaml`
+3. Reads `~/.krypt-music/config.yaml`
 4. Extracts `paths.audio_root` and `artist.name`
 
 Read tools/sheet-music/create_songbook.py.
@@ -896,8 +896,8 @@ Run the validation script with the test interpreter:
 
 This checks:
 1. All skills have a SKILL.md file
-2. Every skill is referenced (`/bitwize-music:{name}`) in skills/help/SKILL.md — help must document every skill
-3. No router file names a skill that doesn't exist: the script scans `reference/plugin-rules.md` (both `/bitwize-music:{name}` mentions and the bare names after "→" in its routing list, skipping MCP tool names with underscores such as `list_skills`), `AGENTS.md` and `CLAUDE.md`, and reports a missing `reference/plugin-rules.md` as a failure. They are curated routers, not completeness lists, so not every skill must appear. `tests/unit/test_validate_help_completeness.py` and `tests/unit/hooks/test_session_rules.py::TestRulesFile::test_every_skill_it_routes_to_exists` enforce this in CI
+2. Every skill is referenced (`/krypt-music:{name}`) in skills/help/SKILL.md — help must document every skill
+3. No router file names a skill that doesn't exist: the script scans `reference/plugin-rules.md` (both `/krypt-music:{name}` mentions and the bare names after "→" in its routing list, skipping MCP tool names with underscores such as `list_skills`), `AGENTS.md` and `CLAUDE.md`, and reports a missing `reference/plugin-rules.md` as a failure. They are curated routers, not completeness lists, so not every skill must appear. `tests/unit/test_validate_help_completeness.py` and `tests/unit/hooks/test_session_rules.py::TestRulesFile::test_every_skill_it_routes_to_exists` enforce this in CI
 
 If this test fails:
 - Add missing skill to skills/help/SKILL.md (in appropriate category)
@@ -977,11 +977,11 @@ Prose and headings use "Suno" (brand casing). Config values, slugs, file names, 
 
 ### TEST: Consistent plugin name
 Plugin should be referred to as:
-- `bitwize-music` (in plugin.json name)
-- `bitwize-music@bitwize-music` (install command)
+- `krypt-music` (in plugin.json name)
+- `krypt-music@krypt-music` (install command)
 
 ### TEST: Consistent brand casing
-Verify current plugin references use `bitwize-music` (lowercase with a hyphen). A quotation of the earlier spelling in release history or in a test illustrates the correction.
+Verify current plugin references use `krypt-music` (lowercase with a hyphen). A quotation of the earlier spelling in release history or in a test illustrates the correction.
 
 ---
 
@@ -991,8 +991,8 @@ Scenario-based tests verifying correct instructions.
 
 ### TEST: Missing config recommends /configure
 Read `skills/session-start/SKILL.md`.
-Verify it mentions `/bitwize-music:configure` when config is missing (Step 1: "If config missing (`~/.bitwize-music/config.yaml` doesn't exist): suggest `/bitwize-music:configure`"; Step 2: "If missing, tell user to run `/bitwize-music:configure`."). (The old "as Option 1" numbered-options framing is gone — it's now a bulleted fallback under each relevant step.)
-Verify `reference/plugin-rules.md` "## Config and paths" says "No config yet: `/bitwize-music:configure`."
+Verify it mentions `/krypt-music:configure` when config is missing (Step 1: "If config missing (`~/.krypt-music/config.yaml` doesn't exist): suggest `/krypt-music:configure`"; Step 2: "If missing, tell user to run `/krypt-music:configure`."). (The old "as Option 1" numbered-options framing is gone — it's now a bulleted fallback under each relevant step.)
+Verify `reference/plugin-rules.md` "## Config and paths" says "No config yet: `/krypt-music:configure`."
 
 Read skills/tutorial/SKILL.md.
 Verify it mentions `/configure` when config missing.
@@ -1068,8 +1068,8 @@ README.md no longer has a "## Troubleshooting" section — it moved to `docs/tro
 ### TEST: README Install section has setup steps (quick win #3)
 README.md has neither "Getting Started Checklist" nor "Quick Start" — both were replaced by a single "## Install" section. Read README.md "## Install" and verify it includes:
 - The `/plugin marketplace add` and `/plugin install` commands
-- A mention of `/bitwize-music:setup` (detect environment, install dependencies)
-- A mention of `/bitwize-music:configure` (set artist name and workspace paths)
+- A mention of `/krypt-music:setup` (detect environment, install dependencies)
+- A mention of `/krypt-music:configure` (set artist name and workspace paths)
 
 (Drop the "must appear before Quick Start" ordering assertion — there is no separate Quick Start section to order against.)
 
@@ -1123,20 +1123,20 @@ End-to-end integration test that creates a test album and exercises the full wor
 
 Create one temporary directory for this run. Put the synthetic home, content,
 audio, documents, and input fixtures (`{fixture_dir}`) inside it. After
-writing the config in Phase 1, start `servers/bitwize-music-server/server.py`
+writing the config in Phase 1, start `servers/krypt-music-server/server.py`
 from the tested plugin as a stdio MCP server with the test interpreter.
 Set `HOME` and `USERPROFILE` for that process to the synthetic home and use
 that connection for every phase.
 
 Every album step calls a tool on that connection by name. Don't run other
 skills (`/new-album`, `/import-audio`, `/import-art`, `/validate-album`) and
-don't call this session's own bitwize-music tools: they read the real
-`~/.bitwize-music/config.yaml` and would write the test album into the real
+don't call this session's own krypt-music tools: they read the real
+`~/.krypt-music/config.yaml` and would write the test album into the real
 workspace, where cleanup can't reach it.
 
 #### Phase 1: Setup
 ```
-1. Write the synthetic artist and workspace paths to `.bitwize-music/config.yaml` under the temporary home before starting the server.
+1. Write the synthetic artist and workspace paths to `.krypt-music/config.yaml` under the temporary home before starting the server.
 2. On the dedicated connection, run rebuild_state() and get_config(). Compare the returned artist and all three resolved roots with the fixture config. Stop before creating an album if any differ.
 3. Call create_album_structure(album_slug="e2e-test-album", genre="electronic", documentary=False) on the fixture connection.
 4. Verify: {content_root}/artists/{artist}/albums/electronic/e2e-test-album/ exists
@@ -1259,7 +1259,7 @@ Glob: skills/validate-album/SKILL.md
 ### TEST: /validate-album reads config first
 Read skills/validate-album/SKILL.md.
 Verify it includes:
-1. Calls `get_config()` before looking up the album and stops if `~/.bitwize-music/config.yaml` is missing
+1. Calls `get_config()` before looking up the album and stops if `~/.krypt-music/config.yaml` is missing
 2. Extracts content_root, audio_root, and artist
 3. Checks audio path includes artist folder
 4. Reports actionable fix commands for issues

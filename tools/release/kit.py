@@ -259,7 +259,7 @@ def run_checks(f: AlbumFacts, today: date) -> tuple[Check, ...]:
 
 def _cover_checks(f: AlbumFacts) -> list[Check]:
     if not f.cover:
-        return [Check(FAIL, "No cover (album.png or album.jpg) beside mastered/: add it with /bitwize-music:import-art")]
+        return [Check(FAIL, "No cover (album.png or album.jpg) beside mastered/: add it with /krypt-music:import-art")]
     if f.cover_size is None:
         return [Check(FAIL, "The cover can't be read as an image")]
     width, height = f.cover_size

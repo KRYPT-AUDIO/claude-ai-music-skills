@@ -8,7 +8,7 @@ a live PostgreSQL server, asserting on the real returned JSON:
     db_update_tweet -> db_search_tweets -> db_get_tweet_stats ->
     db_delete_tweet -> (assert gone)
 
-Gated behind the ``integration`` marker AND ``BITWIZE_INTEGRATION`` so the
+Gated behind the ``integration`` marker AND ``KRYPT_INTEGRATION`` so the
 normal suite / 3-OS matrix collect-and-skip (no Postgres present).
 """
 
@@ -24,8 +24,8 @@ import pytest
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(
-        not os.getenv("BITWIZE_INTEGRATION"),
-        reason="integration services not available (set BITWIZE_INTEGRATION=1)",
+        not os.getenv("KRYPT_INTEGRATION"),
+        reason="integration services not available (set KRYPT_INTEGRATION=1)",
     ),
 ]
 

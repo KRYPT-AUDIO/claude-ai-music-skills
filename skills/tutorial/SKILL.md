@@ -12,7 +12,7 @@ allowed-tools:
   - Grep
   - Bash
   - AskUserQuestion
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -242,8 +242,8 @@ Option 1 - Interactive setup:
   Run /configure
 
 Option 2 - Manual setup:
-  mkdir -p ~/.bitwize-music
-  cp config/config.example.yaml ~/.bitwize-music/config.yaml
+  mkdir -p ~/.krypt-music
+  cp config/config.example.yaml ~/.krypt-music/config.yaml
   # Then edit the file with your settings
 
 Let me know when you're ready!
@@ -322,7 +322,7 @@ Want to continue there? Run:
 
 ## Remember
 
-- **Preserve exact casing** - If user says "bitwize", use "bitwize" not "Bitwize"
+- **Preserve exact casing** - If user says "krypt", use "krypt" not "Krypt"
 - The README tutorial is comprehensive but static
 - You make it interactive and context-aware
 - Meet users where they are - new album or mid-project

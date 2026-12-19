@@ -1,6 +1,6 @@
 # State Cache Schema (v1.5.0)
 
-The state cache at `~/.bitwize-music/cache/state.json` is a JSON file built from markdown source files. It is a **disposable cache** — markdown files remain the source of truth and state can always be rebuilt with `python3 tools/state/indexer.py rebuild`.
+The state cache at `~/.krypt-music/cache/state.json` is a JSON file built from markdown source files. It is a **disposable cache** — markdown files remain the source of truth and state can always be rebuilt with `python3 tools/state/indexer.py rebuild`.
 
 ---
 
@@ -23,7 +23,7 @@ The state cache at `~/.bitwize-music/cache/state.json` is a JSON file built from
 
 ## `config` Object
 
-Snapshot of resolved paths and artist info from `~/.bitwize-music/config.yaml`.
+Snapshot of resolved paths and artist info from `~/.krypt-music/config.yaml`.
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -57,8 +57,8 @@ Map of album slug (string) → album data object.
 | `track_count` | integer | Total number of tracks |
 | `tracks_completed` | integer | Number of tracks whose status is `Final` (Generated tracks still await a keeper, so they don't count). Derived from the track files |
 | `streaming_urls` | object | Map of platform → URL (only non-empty entries from frontmatter `streaming:` block) |
-| `suno_workspace` | object\|null | `{id, name}` of the Suno workspace holding the album's takes, from the frontmatter `suno_workspace:` block; null until `/bitwize-music:generate` records one |
-| `suno_playlist` | object\|null | `{id, name}` of the Suno playlist of the album's approved takes, from the frontmatter `suno_playlist:` block; null until `/bitwize-music:release-director` records one |
+| `suno_workspace` | object\|null | `{id, name}` of the Suno workspace holding the album's takes, from the frontmatter `suno_workspace:` block; null until `/krypt-music:generate` records one |
+| `suno_playlist` | object\|null | `{id, name}` of the Suno playlist of the album's approved takes, from the frontmatter `suno_playlist:` block; null until `/krypt-music:release-director` records one |
 | `readme_mtime` | float | Last modification time of album README.md |
 | `tracks` | object | Map of track slug → track data |
 
@@ -119,7 +119,7 @@ Added in 1.3.0 (issue #392). Always present; a list of collision records, empty 
 | `kept` | object | The winning album: `{genre, path}` — this is the entry visible in `albums` |
 | `shadowed` | array | The hidden album(s): `[{genre, path}, ...]`, sorted by genre |
 
-**Fix**: rename one album with `/bitwize-music:rename`, or move the directory, then rebuild the state cache. Collisions are surfaced by `health_check`, `find_album`, `list_albums`, `rebuild_state`, and the indexer CLI (`rebuild`/`update`/`show`).
+**Fix**: rename one album with `/krypt-music:rename`, or move the directory, then rebuild the state cache. Collisions are surfaced by `health_check`, `find_album`, `list_albums`, `rebuild_state`, and the indexer CLI (`rebuild`/`update`/`show`).
 
 ---
 

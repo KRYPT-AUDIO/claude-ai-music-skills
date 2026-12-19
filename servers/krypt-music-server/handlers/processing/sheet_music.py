@@ -548,7 +548,7 @@ async def publish_sheet_music(
     except SystemExit:
         return _safe_json({
             "error": "Cloud credentials not configured.",
-            "suggestion": "Configure cloud.r2 or cloud.s3 credentials in ~/.bitwize-music/config.yaml",
+            "suggestion": "Configure cloud.r2 or cloud.s3 credentials in ~/.krypt-music/config.yaml",
         })
 
     try:
@@ -556,7 +556,7 @@ async def publish_sheet_music(
     except SystemExit:
         return _safe_json({
             "error": "Bucket name not configured.",
-            "suggestion": "Set cloud.r2.bucket or cloud.s3.bucket in ~/.bitwize-music/config.yaml",
+            "suggestion": "Set cloud.r2.bucket or cloud.s3.bucket in ~/.krypt-music/config.yaml",
         })
 
     public_read = coerce_yaml_bool(

@@ -14,7 +14,7 @@ from the installed plugin and use it for plugin paths and MCP checks.
 
 ## Your Task
 
-Guide the user through installing bitwize-music plugin dependencies based on their Python environment and requested components.
+Guide the user through installing krypt-music plugin dependencies based on their Python environment and requested components.
 
 ---
 
@@ -57,18 +57,18 @@ uname -s
 
 **CRITICAL:** Always check the venv, not system Python!
 
-In PowerShell, set `$venvPython = "$env:USERPROFILE\.bitwize-music\venv\Scripts\python.exe"`.
+In PowerShell, set `$venvPython = "$env:USERPROFILE\.krypt-music\venv\Scripts\python.exe"`.
 Use `Test-Path $venvPython` and invoke the checks below with `& $venvPython -c`.
 Pass the requirements path as a separate quoted argument to the version check.
 
 ```bash
 # Set venv path (macOS/Linux/WSL uses bin/python3; native Windows uses Scripts/python.exe)
-VENV_PYTHON=~/.bitwize-music/venv/bin/python3
-[ -f "$VENV_PYTHON" ] || VENV_PYTHON=~/.bitwize-music/venv/Scripts/python.exe
+VENV_PYTHON=~/.krypt-music/venv/bin/python3
+[ -f "$VENV_PYTHON" ] || VENV_PYTHON=~/.krypt-music/venv/Scripts/python.exe
 
 # Check if venv exists
 if [ -f "$VENV_PYTHON" ]; then
-    echo "✅ Venv exists at ~/.bitwize-music/venv"
+    echo "✅ Venv exists at ~/.krypt-music/venv"
 
     # Check each component in the venv
     # 2.x serves MCPServer from mcp.server.mcpserver, 1.x serves FastMCP from
@@ -102,7 +102,7 @@ else:
     print('✅ All package versions match requirements.txt')
 " "${CLAUDE_PLUGIN_ROOT}/requirements.txt" 2>&1
 else
-    echo "❌ Venv not found at ~/.bitwize-music/venv"
+    echo "❌ Venv not found at ~/.krypt-music/venv"
 fi
 ```
 
@@ -118,11 +118,11 @@ show the quoted absolute path to the installed `requirements.txt` after `-r`.
 **macOS, Linux, and WSL**
 
 ```bash
-if [ ! -x "$HOME/.bitwize-music/venv/bin/python3" ]; then
-    python3 -m venv "$HOME/.bitwize-music/venv"
+if [ ! -x "$HOME/.krypt-music/venv/bin/python3" ]; then
+    python3 -m venv "$HOME/.krypt-music/venv"
 fi
-"$HOME/.bitwize-music/venv/bin/python3" -m pip install -r "${CLAUDE_PLUGIN_ROOT}/requirements.txt"
-"$HOME/.bitwize-music/venv/bin/python3" -m playwright install chromium
+"$HOME/.krypt-music/venv/bin/python3" -m pip install -r "${CLAUDE_PLUGIN_ROOT}/requirements.txt"
+"$HOME/.krypt-music/venv/bin/python3" -m playwright install chromium
 ```
 
 **Windows PowerShell**
@@ -133,7 +133,7 @@ packages as they are.
 
 ```powershell
 & {
-    $venvPath = "$env:USERPROFILE\.bitwize-music\venv"
+    $venvPath = "$env:USERPROFILE\.krypt-music\venv"
     $venvPython = "$venvPath\Scripts\python.exe"
     $requirements = "$env:CLAUDE_PLUGIN_ROOT\requirements.txt"
 
@@ -170,15 +170,15 @@ SciPy version. Verify that 3.11 is installed before moving the old venv.
 & {
     py -3.11 --version
     if (-not $?) { throw 'Install Python 3.11 before rebuilding the plugin venv.' }
-    Rename-Item -LiteralPath "$env:USERPROFILE\.bitwize-music\venv" -NewName 'venv.before-rebuild' -ErrorAction Stop
+    Rename-Item -LiteralPath "$env:USERPROFILE\.krypt-music\venv" -NewName 'venv.before-rebuild' -ErrorAction Stop
 }
 ```
 
 Choose an unused backup name if `venv.before-rebuild` already exists. Rerun the
 installation block with `py -3.11` to create the replacement venv.
 
-The plugin automatically detects the venv in `~/.bitwize-music/venv` or
-`%USERPROFILE%\.bitwize-music\venv` on native Windows.
+The plugin automatically detects the venv in `~/.krypt-music/venv` or
+`%USERPROFILE%\.krypt-music\venv` on native Windows.
 
 ---
 
@@ -186,8 +186,8 @@ The plugin automatically detects the venv in `~/.bitwize-music/venv` or
 
 Neither is needed for the plugin to work. Mention them once, after the required components are sorted.
 
-The **Suno MCP server** connects `/bitwize-music:generate`,
-`/bitwize-music:listen`, and `/bitwize-music:import-audio --from-suno` to the
+The **Suno MCP server** connects `/krypt-music:generate`,
+`/krypt-music:listen`, and `/krypt-music:import-audio --from-suno` to the
 user's Suno account. In Claude Code, read the `suno` section of `health_check()`
 when available. If a server is configured, show its name and scope. To add
 a missing server, show this command.
@@ -198,7 +198,7 @@ claude mcp add --transport http suno https://api.suno.com/mcp
 
 Then open `/mcp` in Claude Code and sign in. `--scope user` on the command makes it available in every project, not only this one. The plugin does not ship this server; without it those skills fall back to the clipboard flow, and session start shows these instructions until it is added (`generation.suno_mcp_reminder: false` in the config hides them).
 
-**Audio player** — lets `/bitwize-music:listen` play audio in the terminal. Any one of `mpv` (recommended), `ffplay` (part of ffmpeg) or macOS's built-in `afplay`:
+**Audio player** — lets `/krypt-music:listen` play audio in the terminal. Any one of `mpv` (recommended), `ffplay` (part of ffmpeg) or macOS's built-in `afplay`:
 
 ```bash
 command -v mpv ffplay afplay   # shows which are installed
@@ -230,7 +230,7 @@ the MCP connection separately using the host's connection status from Step 4.
 If the SDK imports but the server is unavailable, ask the user to reconnect
 in a fresh session.
 
-In Claude Code, run `/bitwize-music:configure` to set up workspace paths.
+In Claude Code, run `/krypt-music:configure` to set up workspace paths.
 
 ---
 
@@ -239,7 +239,7 @@ In Claude Code, run `/bitwize-music:configure` to set up workspace paths.
 Use clear sections with checkboxes for status:
 
 ```markdown
-## bitwize-music Setup
+## krypt-music Setup
 
 ### Environment
 - Python: 3.12.3

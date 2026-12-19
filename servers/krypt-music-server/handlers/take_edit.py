@@ -56,9 +56,9 @@ _ID_OR_LINK_RE = re.compile(
     r"https?://|suno\.com|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
     re.IGNORECASE,
 )
-# Generation Log notes that say where a take came from. /bitwize-music:extend-take
+# Generation Log notes that say where a take came from. /krypt-music:extend-take
 # logs a joined song as "take N extended from m:ss" (get_extension_request's
-# log_notes); /bitwize-music:edit-take logs an edit as "edit of take N: ...".
+# log_notes); /krypt-music:edit-take logs an edit as "edit of take N: ...".
 _EXTENDED_NOTE_RE = re.compile(r"\btake (\d+) extended from\b", re.IGNORECASE)
 _EDIT_NOTE_RE = re.compile(r"\bedit of take (\d+)\b", re.IGNORECASE)
 
@@ -286,7 +286,7 @@ async def get_edit_request(
                 "version_unsupported", "blocking",
                 f"'{version}' is not a version this makes — only: {', '.join(VERSIONS)}. An a "
                 "cappella asked for this way came back wrong when measured; the vocals stem "
-                "is the a cappella (/bitwize-music:import-audio --from-suno <album> <track> --stems)",
+                "is the a cappella (/krypt-music:import-audio --from-suno <album> <track> --stems)",
             ))
         else:
             description = f"In {title}, {_VERSION_REQUESTS[version]}"
@@ -321,7 +321,7 @@ async def get_edit_request(
             "lyrics for it are the source's whole lyrics followed by the continuation's, "
             "lines no longer sung included, so they cannot be held against the Lyrics Box — "
             "an edit built from them would ask Suno to cut lines. Say what to change in "
-            "words instead (\"change '…' to '…'\"); /bitwize-music:check-take shows what "
+            "words instead (\"change '…' to '…'\"); /krypt-music:check-take shows what "
             "the take sings",
         ))
     elif take_lyrics.strip():
@@ -339,7 +339,7 @@ async def get_edit_request(
                     "edit_rewrites_song", "warning",
                     f"{len(changes)} places differ. Past {_MAX_EDIT_PLACES}, Suno re-sings the "
                     "whole song as a cover instead of editing it — regenerating with "
-                    "/bitwize-music:generate may serve better",
+                    "/krypt-music:generate may serve better",
                 ))
     else:
         problems.append(_problem(

@@ -45,12 +45,12 @@ _spec.loader.exec_module(session_rules)
 # user name. Every {plugin_root} in the rules is replaced by this.
 _LONG_ROOT = Path(
     "C:/Users/a-rather-long-windows-user-name/.claude/plugins/cache/"
-    "bitwize-music-studio-claude-ai-music-skills/bitwize-music/0.199.99"
+    "bitwize-music-studio-claude-ai-music-skills/krypt-music/0.199.99"
 )
 
 _CONFIG = """\
 artist:
-  name: "bitwize"   # keep casing
+  name: "krypt"   # keep casing
 
 paths:
   # where albums live
@@ -101,7 +101,7 @@ class TestRulesFile:
         routing = text.split("## Workflow and routing", 1)[1].split("\n## ", 1)[0]
         # Backticked names after an arrow; MCP tools (``list_skills``) have underscores.
         names = {n for n in re.findall(r"→ `([a-z0-9_-]+)", routing) if "_" not in n}
-        names |= set(re.findall(r"`/bitwize-music:([a-z0-9-]+)", text))
+        names |= set(re.findall(r"`/krypt-music:([a-z0-9-]+)", text))
         assert len(names) > 20
         skills = {p.name for p in (_PROJECT_ROOT / "skills").iterdir() if p.is_dir()}
         assert sorted(names - skills) == []
@@ -109,12 +109,12 @@ class TestRulesFile:
     @pytest.mark.parametrize(
         "rule",
         [
-            "/bitwize-music:resume",
+            "/krypt-music:resume",
             "Never spend Suno credits",
             "Never pick a take",
             "Pronunciation is a hard rule",
             "human source verification comes before generation",
-            "/bitwize-music:session-start",
+            "/krypt-music:session-start",
             "A collaborator, not a yes-man",
         ],
     )
@@ -148,9 +148,9 @@ class TestWorkspaceRoots:
 class TestInWorkspace:
     def test_the_root_itself_and_folders_below_it(self, tmp_path):
         root = tmp_path / "music"
-        (root / "artists" / "bitwize").mkdir(parents=True)
+        (root / "artists" / "krypt").mkdir(parents=True)
         assert session_rules.in_workspace(root, [root])
-        assert session_rules.in_workspace(root / "artists" / "bitwize", [root])
+        assert session_rules.in_workspace(root / "artists" / "krypt", [root])
 
     def test_a_sibling_sharing_a_prefix_is_outside(self, tmp_path):
         root = tmp_path / "music"
@@ -191,7 +191,7 @@ class TestBuildOutput:
     def test_inside_the_workspace_it_prints_the_rules_with_the_root_filled_in(self, tmp_path):
         text, content, *_ = _config(tmp_path)
         out = session_rules.build_output(content, text, _PROJECT_ROOT)
-        assert out.startswith("# bitwize-music: rules for every session")
+        assert out.startswith("# krypt-music: rules for every session")
         assert "{plugin_root}" not in out
         assert f"{_PROJECT_ROOT.as_posix()}/reference/SKILL_INDEX.md" in out
 
@@ -202,14 +202,14 @@ class TestBuildOutput:
     def test_outside_the_workspace_it_prints_only_the_pointer(self, tmp_path):
         text, *_ = _config(tmp_path)
         out = session_rules.build_output(tmp_path / "some-repo", text, _PROJECT_ROOT)
-        assert out.startswith("The bitwize-music plugin is installed")
+        assert out.startswith("The krypt-music plugin is installed")
         assert f"{_PROJECT_ROOT.as_posix()}/reference/plugin-rules.md" in out
         assert len(out) < 500
 
     def test_without_a_config_it_says_the_plugin_is_not_set_up(self, tmp_path):
         out = session_rules.build_output(tmp_path, None, _PROJECT_ROOT)
         assert "not set up yet" in out
-        assert "/bitwize-music:configure" in out
+        assert "/krypt-music:configure" in out
         assert "outside the music workspace" not in out
         assert f"{_PROJECT_ROOT.as_posix()}/reference/plugin-rules.md" in out
         assert len(out) < 500
@@ -232,12 +232,12 @@ class TestBuildOutput:
             "x" * (session_rules.LIMIT + 1), encoding="utf-8"
         )
         out = session_rules.build_output(content, text, fake_root)
-        assert out.startswith("The bitwize-music plugin is installed")
+        assert out.startswith("The krypt-music plugin is installed")
 
     def test_a_missing_rules_file_falls_back_to_the_pointer(self, tmp_path):
         text, content, *_ = _config(tmp_path)
         out = session_rules.build_output(content, text, tmp_path / "no-plugin-here")
-        assert out.startswith("The bitwize-music plugin is installed")
+        assert out.startswith("The krypt-music plugin is installed")
 
 
 class TestSessionCwd:
@@ -275,15 +275,15 @@ def _run(tmp_path: Path, cwd: Path, stdin: str | None = None) -> subprocess.Comp
 class TestAsAHook:
     def _write_config(self, tmp_path: Path) -> Path:
         text, content, *_ = _config(tmp_path)
-        (tmp_path / ".bitwize-music").mkdir()
-        (tmp_path / ".bitwize-music" / "config.yaml").write_text(text, encoding="utf-8")
+        (tmp_path / ".krypt-music").mkdir()
+        (tmp_path / ".krypt-music" / "config.yaml").write_text(text, encoding="utf-8")
         return content
 
     def test_prints_the_rules_inside_the_workspace(self, tmp_path):
         content = self._write_config(tmp_path)
         result = _run(tmp_path, content / "artists")
         assert result.returncode == 0
-        assert result.stdout.startswith("# bitwize-music: rules for every session")
+        assert result.stdout.startswith("# krypt-music: rules for every session")
         assert "direct-entry guide" not in result.stdout
         assert len(result.stdout) < 10_000
 
@@ -291,7 +291,7 @@ class TestAsAHook:
         self._write_config(tmp_path)
         result = _run(tmp_path, tmp_path / "another-repo")
         assert result.returncode == 0
-        assert result.stdout.startswith("The bitwize-music plugin is installed")
+        assert result.stdout.startswith("The krypt-music plugin is installed")
 
     def test_with_no_config_it_says_the_plugin_is_not_set_up(self, tmp_path):
         result = _run(tmp_path, tmp_path)
@@ -324,8 +324,8 @@ class TestCodexHook:
                 config = json.dumps({"paths": {
                     "content_root": str(content), "audio_root": str(audio), "documents_root": str(docs),
                 }}, indent=2)
-            (tmp_path / ".bitwize-music").mkdir()
-            (tmp_path / ".bitwize-music/config.yaml").write_text(config, encoding="utf-8")
+            (tmp_path / ".krypt-music").mkdir()
+            (tmp_path / ".krypt-music/config.yaml").write_text(config, encoding="utf-8")
 
         settings = json.loads((_PROJECT_ROOT / "hooks/codex.json").read_text(encoding="utf-8"))
         handler = settings["hooks"]["SessionStart"][0]["hooks"][0]
@@ -347,19 +347,19 @@ class TestCodexHook:
             capture_output=True, text=True, encoding="utf-8", timeout=30, check=True,
         )
         assert root.as_posix() in result.stdout
-        assert "/bitwize-music:" not in result.stdout
+        assert "/krypt-music:" not in result.stdout
         if location == "docs":
             assert "Never spend Suno credits" in result.stdout
-            assert "$bitwize-music:session-start" in result.stdout
+            assert "$krypt-music:session-start" in result.stdout
             assert "direct-entry guide" in result.stdout
             assert "## Mid-session" in result.stdout
             assert "{plugin_root}" not in result.stdout
         else:
             assert len(result.stdout.splitlines()) == 1
-            assert "$bitwize-music:<name>" in result.stdout
+            assert "$krypt-music:<name>" in result.stdout
             assert f"{root.as_posix()}/reference/runtime-compatibility.md" in result.stdout
             if location == "unconfigured":
-                assert "$bitwize-music:configure" in result.stdout
+                assert "$krypt-music:configure" in result.stdout
             else:
                 assert "outside the music workspace" in result.stdout
 

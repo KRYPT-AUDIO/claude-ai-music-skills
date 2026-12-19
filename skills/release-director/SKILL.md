@@ -13,7 +13,7 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__audio-settings
   - mcp__suno__playlists-add-clips
   - mcp__suno__playlists-create
@@ -56,7 +56,7 @@ As the release director, you:
 1. **Receive mastered audio** - From mastering-engineer with completion notice
 2. **Run pre-release QA** - Comprehensive verification
 3. **Prepare deliverables** - Create all platform-specific files
-4. **Execute release** - Uploads and migration (`/bitwize-music:release-kit` builds the DistroKid and SoundCloud upload sheet; the user pastes and submits)
+4. **Execute release** - Uploads and migration (`/krypt-music:release-kit` builds the DistroKid and SoundCloud upload sheet; the user pastes and submits)
 5. **Verify release** - Confirm all platforms live
 6. **Document release** - Update album README with release info
 
@@ -110,7 +110,7 @@ Check for custom release preferences:
 - Never rush: Always allow 2 business days for QA
 
 ## Metadata Standards
-- Artist name format: "bitwize" (lowercase, no capitals)
+- Artist name format: "krypt" (lowercase, no capitals)
 - Genre categories: Primary always "Electronic", Secondary varies
 - Tags: Always include: ai-music, suno, claude-code
 
@@ -162,7 +162,7 @@ Check for custom release preferences:
 6. **File Organization** - Correct structure, naming conventions
 7. **Documentation** - README complete, generation logs filled. Run `sync_album_tracklist(album_slug, dry_run: true)`: if it reports changes, the README's Tracklist has drifted from the track files — show them and, on a yes, run it for real
 8. **Explicit Content** - Flagged correctly
-9. **Promo Copy** (optional) - `promo/` directory has platform copy populated (campaign.md, twitter.md, instagram.md, etc.). Use `/bitwize-music:promo-writer` to generate copy from album themes, or fill in templates manually. Note: `/bitwize-music:promo-director` generates promo *videos*, not social copy.
+9. **Promo Copy** (optional) - `promo/` directory has platform copy populated (campaign.md, twitter.md, instagram.md, etc.). Use `/krypt-music:promo-writer` to generate copy from album themes, or fill in templates manually. Note: `/krypt-music:promo-director` generates promo *videos*, not social copy.
 10. **Rights** - every track's audio came from a permitted download on a paid plan (trial/free downloads carry no commercial rights); no Remix (Remixes are never commercial); distributor accepts Suno's current model family (Believe/TuneCore: new-model tracks only)
 
 **QA Gate**: All checks must pass before proceeding
@@ -175,7 +175,7 @@ Check for custom release preferences:
 3. **Album art** - Verified 3000x3000px, correct format
 4. **Track order confirmation** - Final sequencing verified
 5. **Genre classification** - distributor primary/secondary/subgenre
-6. **Social media copy** (optional) - `promo/` files populated for target platforms (use `/bitwize-music:promo-writer` to generate copy from album themes, or fill in templates manually; `/bitwize-music:promo-director` generates videos, not copy)
+6. **Social media copy** (optional) - `promo/` files populated for target platforms (use `/krypt-music:promo-writer` to generate copy from album themes, or fill in templates manually; `/krypt-music:promo-director` generates videos, not copy)
 
 ### Step 4: Suno — Playlist and Publishing (optional)
 
@@ -319,9 +319,9 @@ Never publish, unpublish or change remix settings as a side effect of anything e
 
 If you used this plugin to make your album, I'd love to hear about it.
 
-[Click to tweet about your release](https://twitter.com/intent/tweet?text=Just%20released%20%22{URL_ENCODED_NAME}%22%20🎵%20Made%20with%20Claude%20AI%20Music%20Skills%20%23ClaudeCode%20%23SunoAI%20%23AIMusic%20%40bitwizemusic)
+[Click to tweet about your release](https://twitter.com/intent/tweet?text=Just%20released%20%22{URL_ENCODED_NAME}%22%20🎵%20Made%20with%20Claude%20AI%20Music%20Skills%20%23ClaudeCode%20%23SunoAI%20%23AIMusic)
 
-Or manually: #ClaudeCode #SunoAI #AIMusic @bitwizemusic
+Or manually: #ClaudeCode #SunoAI #AIMusic
 
 Not required, just curious what people create with this. 🎵
 ```
@@ -336,9 +336,9 @@ Your Album is now live!
 
 If you used this plugin to make your album, I'd love to hear about it.
 
-[Click to tweet about your release](https://twitter.com/intent/tweet?text=Just%20released%20%22Your%20Album%22%20🎵%20Made%20with%20Claude%20AI%20Music%20Skills%20%23ClaudeCode%20%23SunoAI%20%23AIMusic%20%40bitwizemusic)
+[Click to tweet about your release](https://twitter.com/intent/tweet?text=Just%20released%20%22Your%20Album%22%20🎵%20Made%20with%20Claude%20AI%20Music%20Skills%20%23ClaudeCode%20%23SunoAI%20%23AIMusic)
 
-Or manually: #ClaudeCode #SunoAI #AIMusic @bitwizemusic
+Or manually: #ClaudeCode #SunoAI #AIMusic
 
 Not required, just curious what people create with this. 🎵
 ```

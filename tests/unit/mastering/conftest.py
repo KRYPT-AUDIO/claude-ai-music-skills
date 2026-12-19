@@ -4,7 +4,7 @@ Mirrors `tests/unit/mixing/conftest.py` (#553): every test in this package
 is about what the shipped mastering presets do, or about how a user
 override changes them, so none of them should be reading the overrides
 the developer running the suite happens to have installed at
-`~/.bitwize-music/overrides/mastering-presets.yaml` (#556). The autouse
+`~/.krypt-music/overrides/mastering-presets.yaml` (#556). The autouse
 fixture below resolves presets from the shipped files; tests that want an
 override install one explicitly (which runs later and therefore wins).
 """

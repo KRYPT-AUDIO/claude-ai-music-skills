@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MCP server for bitwize-music plugin.
+MCP server for krypt-music plugin.
 
 Provides structured access to albums, tracks, sessions, config, paths,
 and track content without shelling out to Python or reading files manually.
@@ -8,7 +8,7 @@ and track content without shelling out to Python or reading files manually.
 Transport: stdio
 
 Usage:
-    python3 servers/bitwize-music-server/server.py
+    python3 servers/krypt-music-server/server.py
 
 Tool handlers are organized into modules under ``handlers/``:
 
@@ -115,7 +115,7 @@ if _MCPServer is None:
     print("ERROR: MCP SDK not installed", file=sys.stderr)
     print("=" * 70, file=sys.stderr)
     print("", file=sys.stderr)
-    print("The bitwize-music MCP server requires the MCP SDK.", file=sys.stderr)
+    print("The krypt-music MCP server requires the MCP SDK.", file=sys.stderr)
     print("", file=sys.stderr)
     print("Install with ONE of these methods:", file=sys.stderr)
     print("", file=sys.stderr)
@@ -127,11 +127,11 @@ if _MCPServer is None:
     print("", file=sys.stderr)
     print("  3. Virtual environment:", file=sys.stderr)
     if sys.platform == "win32":
-        _venv_create_hint = r'py -3 -m venv "%USERPROFILE%\.bitwize-music\venv"'
-        _venv_python_hint = r"%USERPROFILE%\.bitwize-music\venv\Scripts\python.exe"
+        _venv_create_hint = r'py -3 -m venv "%USERPROFILE%\.krypt-music\venv"'
+        _venv_python_hint = r"%USERPROFILE%\.krypt-music\venv\Scripts\python.exe"
     else:
-        _venv_create_hint = "python3 -m venv ~/.bitwize-music/venv"
-        _venv_python_hint = "$HOME/.bitwize-music/venv/bin/python3"
+        _venv_create_hint = "python3 -m venv ~/.krypt-music/venv"
+        _venv_python_hint = "$HOME/.krypt-music/venv/bin/python3"
     print(f"     {_venv_create_hint}", file=sys.stderr)
     print(
         f'     "{_venv_python_hint}" -m pip install "mcp[cli]>=1.28.1,<3" pyyaml',
@@ -169,7 +169,7 @@ from tools.state.parsers import parse_album_readme, parse_track_file  # noqa: F4
 _server_kwargs = (
     {"version": _read_plugin_version(PLUGIN_ROOT) or ""} if _MCP_ACCEPTS_VERSION else {}
 )
-mcp = _MCPServer("bitwize-music-mcp", **_server_kwargs)
+mcp = _MCPServer("krypt-music-mcp", **_server_kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +212,7 @@ class StateCache:
                 return {"error": (
                     f"Config at {CONFIG_FILE} exists but could not be read or "
                     f"parsed as a YAML mapping of settings — fix the file "
-                    f"(see /bitwize-music:configure)"
+                    f"(see /krypt-music:configure)"
                 )}
             logger.error("Config not found at %s", CONFIG_FILE)
             return {"error": f"Config not found at {CONFIG_FILE}"}
@@ -842,7 +842,7 @@ def main() -> None:
     if config:
         configure_file_logging(config)
 
-    logger.info("Starting bitwize-music-state MCP server")
+    logger.info("Starting krypt-music-state MCP server")
     mcp.run(transport="stdio")
 
 

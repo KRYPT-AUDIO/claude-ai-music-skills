@@ -101,7 +101,7 @@ async def generate_promo_videos(
     if not artwork:
         return _safe_json({
             "error": "No album artwork found in audio directory.",
-            "suggestion": "Place album.png in the audio directory or use /bitwize-music:import-art.",
+            "suggestion": "Place album.png in the audio directory or use /krypt-music:import-art.",
             "looked_for": artwork_patterns,
         })
 
@@ -114,7 +114,7 @@ async def generate_promo_videos(
     # Get artist from state
     state = _shared.cache.get_state()
     config_data = state.get("config", {})
-    artist = config_data.get("artist_name", "bitwize")
+    artist = config_data.get("artist_name", "krypt")
 
     font_path = find_font()
 
@@ -307,7 +307,7 @@ async def generate_album_sampler(
     # Get artist from state
     state = _shared.cache.get_state()
     config_data = state.get("config", {})
-    artist = config_data.get("artist_name", "bitwize")
+    artist = config_data.get("artist_name", "krypt")
 
     # Pre-resolve titles from state cache (proper titles from markdown metadata)
     titles: dict[str, str] = {}

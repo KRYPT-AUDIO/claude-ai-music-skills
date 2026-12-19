@@ -16,7 +16,7 @@ cp /path/to/plugin/config/overrides.example/suno-preferences.md ~/music-projects
 nano ~/music-projects/overrides/pronunciation-guide.md
 
 # 4. Verify config points to your overrides
-# In ~/.bitwize-music/config.yaml:
+# In ~/.krypt-music/config.yaml:
 # paths:
 #   overrides: "~/music-projects/overrides"
 ```
@@ -59,7 +59,7 @@ See [override-index.md](override-index.md) for detailed descriptions of each ove
 
 ### Loading Process
 
-1. At session start, Claude reads `~/.bitwize-music/config.yaml`
+1. At session start, Claude reads `~/.krypt-music/config.yaml`
 2. Gets `paths.overrides` (defaults to `{content_root}/overrides`)
 3. Checks for each override file
 4. If found: loads and merges with base behavior
@@ -86,7 +86,7 @@ Base guide (`/reference/suno/pronunciation-guide.md`):
 
 Your override (`{overrides}/pronunciation-guide.md`):
 ```markdown
-| bitwize | bitwize | bit-wize | Artist name |
+| krypt | krypt | bit-wize | Artist name |
 ```
 
 Result: Both entries are available. Your custom pronunciations take precedence if there's a conflict.
@@ -154,7 +154,7 @@ Default location (recommended):
 
 Custom location (set in config):
 ```yaml
-# ~/.bitwize-music/config.yaml
+# ~/.krypt-music/config.yaml
 paths:
   content_root: "~/music-projects"
   overrides: "~/my-custom-overrides"  # Different location

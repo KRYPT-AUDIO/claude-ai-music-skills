@@ -13,7 +13,7 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -211,11 +211,11 @@ Fill the track's `### Generation Settings` table (Advanced Mode → More Options
 | **Variety** | **Off**, always, when the Style Box was engineered. Normal (the default on v6/v6-mini; v6.1's is unpublished) lets Suno rewrite the box. State the reason in Production Notes if you ever raise it. |
 | **Max Mode** | **On** for tracks over ~2:00, any Cover, any Voice (Suno's recommendation; 20 credits instead of 10). Off for short ideas and sketches. Untested on `v6-wild` and `v6.1-wild` — log the result if you try it. |
 | **Vocal Gender** | From the track's vocal description; `—` when a Voice or Custom Model supplies the voice. |
-| **Duration** | `Auto` unless the track or album sets a Target Duration. Custom hard-cuts at the value, so the lyric load must fit. Range: 0:10–6:00 on suno.com's slider; 0:15–6:00 through Suno's MCP server (`/bitwize-music:generate` sends anything shorter as 0:15). |
+| **Duration** | `Auto` unless the track or album sets a Target Duration. Custom hard-cuts at the value, so the lyric load must fit. Range: 0:10–6:00 on suno.com's slider; 0:15–6:00 through Suno's MCP server (`/krypt-music:generate` sends anything shorter as 0:15). |
 | **Weirdness / Style Influence** | 50 / 50 unless a genre range in `creative-sliders.md` says otherwise. Style Influence at 50 discards half the prompt's authority — raise it before blaming the prompt. |
 | **Audio Influence** | Only with attached audio (Cover / Voice): ~0.70–0.85 for a Voice; see the Cover / Voice Setup block. |
 
-**Generating through the Suno MCP** (`/bitwize-music:generate`): this table stays the source of truth. Model, Variety, Max Mode, Vocal Gender, Duration and the two sliders are sent as set. Variety goes as a number (Off 0 … Max 4), and Off is sent even when the row is blank — left out, Suno would apply the model's own default, Normal on v6 and v6-mini. A `Custom: <name>` model is not offered there and has to be generated on suno.com. See `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md`.
+**Generating through the Suno MCP** (`/krypt-music:generate`): this table stays the source of truth. Model, Variety, Max Mode, Vocal Gender, Duration and the two sliders are sent as set. Variety goes as a number (Off 0 … Max 4), and Off is sent even when the row is blank — left out, Suno would apply the model's own default, Normal on v6 and v6-mini. A `Custom: <name>` model is not offered there and has to be generated on suno.com. See `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md`.
 
 Never put artist names in the Style Box: v6 rewrites them and shows "Artist name '…' replaced" — the Artist Names gate still blocks.
 
@@ -274,7 +274,7 @@ Combine up to 3 genres for unique sound:
 **Fix**: Confirm Variety is **Off** and Max Mode **On** before touching Audio Influence — with Variety above Off the melody and structure drift; only then raise Audio Influence
 
 ### Narrow Stereo Image
-**Fix**: Two independent testers report v6 renders narrower than expected. Rather than prompting for width, hand it to `/bitwize-music:mix-engineer`, whose per-stem chains carry stereo-width moves
+**Fix**: Two independent testers report v6 renders narrower than expected. Rather than prompting for width, hand it to `/krypt-music:mix-engineer`, whose per-stem chains carry stereo-width moves
 
 ---
 
@@ -350,9 +350,9 @@ As the Suno engineer, you:
 8. **Add Performance Cues** - Append a brief cue phrase (a word or two) to each structure tag in the Lyrics Box (`[Verse 1 - cold regal]`, `[Bridge - raw breaking]`) so the emotional arc plays out section-by-section, per `${CLAUDE_PLUGIN_ROOT}/reference/suno/structure-tags.md` § Performance Cues — do this by default, not only when a track "seems to need it"
 9. **Choose model and settings** - Fill the Generation Settings table per § Generation Settings: model from the catalog, Variety Off, Max Mode by length/cover/Voice, Duration Auto unless a target is set
 10. **Build style prompt** - Assemble final prompt (vocals FIRST), populate Exclude Styles if needed, then review the descriptor mix — collapse synonym-piles so every term adds distinct info (a focused ~10 is fine; trim only real bloat; see § Style Prompt above)
-11. **Generate** - Hand off to `/bitwize-music:generate` (Suno MCP server), or generate on suno.com with `/bitwize-music:clipboard`. On `v6-wild`, budget two or three generations before judging: its output length is unpredictable (~50 s to ~7 min observed on similar prompts) and the brief does not control it
+11. **Generate** - Hand off to `/krypt-music:generate` (Suno MCP server), or generate on suno.com with `/krypt-music:clipboard`. On `v6-wild`, budget two or three generations before judging: its output length is unpredictable (~50 s to ~7 min observed on similar prompts) and the brief does not control it
 12. **Iterate if needed** - Refine based on output quality, one change per pass — see § Common Issues & Fixes
-13. **Log results** - `/bitwize-music:generate` logs its takes itself; for a suno.com generation, document it in the Generation Log. The rating is the user's, after listening
+13. **Log results** - `/krypt-music:generate` logs its takes itself; for a suno.com generation, document it in the Generation Log. The rating is the user's, after listening
 
 ---
 

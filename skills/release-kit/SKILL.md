@@ -6,7 +6,7 @@ model: sonnet
 effort: low
 allowed-tools:
   - Read
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -59,11 +59,11 @@ Offer the fix for each item, and rebuild after any change:
 
 | Check | Fix |
 |---|---|
-| no mastered WAV, stray WAV | `/bitwize-music:mastering-engineer`; move strays out of `mastered/` |
-| cover missing or too small | `/bitwize-music:import-art` |
-| `artist.legal_name`, `release.ai_disclosure` | `/bitwize-music:configure`, or edit `~/.bitwize-music/config.yaml`. The AI answer is the user's own statement: ask, never pick |
+| no mastered WAV, stray WAV | `/krypt-music:mastering-engineer`; move strays out of `mastered/` |
+| cover missing or too small | `/krypt-music:import-art` |
+| `artist.legal_name`, `release.ai_disclosure` | `/krypt-music:configure`, or edit `~/.krypt-music/config.yaml`. The AI answer is the user's own statement: ask, never pick |
 | release date | the album README's `release_date` |
-| titles, explicit flags, Streaming Lyrics | the track files (`/bitwize-music:lyric-writer` for lyrics) |
+| titles, explicit flags, Streaming Lyrics | the track files (`/krypt-music:lyric-writer` for lyrics) |
 | an ISRC or UPC that isn't one | the track's `isrc:` or the album README's `upc:`: copy the code from the distributor, or delete the line and DistroKid assigns one |
 
 ## Remember

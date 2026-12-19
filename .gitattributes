@@ -4,4 +4,4 @@
 # repo out on Windows and runs it inside WSL2 (#628).
 *.sh text eol=lf
 hooks/pre-commit text eol=lf
-servers/bitwize-music-server/mcp-launch text eol=lf
+servers/krypt-music-server/mcp-launch text eol=lf

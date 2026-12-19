@@ -58,7 +58,7 @@ class PlaybackError(Exception):
 
 
 def cache_dir() -> Path:
-    """The plugin cache directory (~/.bitwize-music/cache).
+    """The plugin cache directory (~/.krypt-music/cache).
 
     Read through the indexer module on every call, so anything that redirects
     the state cache (the test suite does) redirects playback state with it.

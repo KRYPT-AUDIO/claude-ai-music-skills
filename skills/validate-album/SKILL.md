@@ -9,7 +9,7 @@ allowed-tools:
   - Bash
   - Glob
   - Grep
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 # Album Validator Agent
@@ -27,7 +27,7 @@ Validate that an album has all required files in the correct locations, catching
 1. Call `get_config()` — returns paths (`content_root`, `audio_root`, `documents_root`) and `artist.name`
    - If config missing, STOP and report:
      ```
-     [FAIL] Config file missing: ~/.bitwize-music/config.yaml
+     [FAIL] Config file missing: ~/.krypt-music/config.yaml
             Run /configure to set up the plugin.
      ```
 
@@ -187,13 +187,13 @@ ALBUM VALIDATION: sample-album
 CONFIG
 ──────
 [PASS] Config file exists
-[PASS] content_root: ~/bitwize-music
-[PASS] audio_root: ~/bitwize-music/audio
-[PASS] artist: bitwize
+[PASS] content_root: ~/krypt-music
+[PASS] audio_root: ~/krypt-music/audio
+[PASS] artist: krypt
 
 ALBUM STRUCTURE
 ───────────────
-[PASS] Album directory: ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/
+[PASS] Album directory: ~/krypt-music/artists/krypt/albums/electronic/sample-album/
 [PASS] README.md exists
 [PASS] tracks/ directory exists
 [PASS] 5 track files found
@@ -201,9 +201,9 @@ ALBUM STRUCTURE
 AUDIO FILES
 ───────────
 [FAIL] Audio directory in wrong location
-       → Expected: ~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/
-       → Found at: ~/bitwize-music/audio/sample-album/
-       → Fix: mv ~/bitwize-music/audio/sample-album/ ~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/
+       → Expected: ~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/
+       → Found at: ~/krypt-music/audio/sample-album/
+       → Fix: mv ~/krypt-music/audio/sample-album/ ~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/
 
 ALBUM ART
 ─────────
@@ -221,7 +221,7 @@ SUMMARY: 8 passed, 1 failed, 1 warning, 1 skipped
 
 ISSUES TO FIX:
 1. Move audio folder to include artist:
-   mv ~/bitwize-music/audio/sample-album/ ~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/
+   mv ~/krypt-music/audio/sample-album/ ~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/
 ```
 
 ---

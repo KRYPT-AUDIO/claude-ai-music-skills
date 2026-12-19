@@ -249,7 +249,7 @@ class TestOsascript:
 
     def test_a_profile_that_has_not_loaded_is_still_recognisable(self, run):
         run["returncode"] = 1
-        run["stderr"] = "277:333: execution error: iTerm got an error: No profile named bitwize-music player X (1)"
+        run["stderr"] = "277:333: execution error: iTerm got an error: No profile named krypt-music player X (1)"
         with pytest.raises(iterm.ItermError, match="No profile named"):
             _REAL_OSASCRIPT("the script")
 
@@ -348,7 +348,7 @@ class TestOpenInPanes:
             f"https://suno.com/embed/{CLIP_A}", f"https://suno.com/embed/{CLIP_B}",
         ]
         assert all(p["Custom Command"] == "Browser" for p in profiles)
-        assert all(p["Name"].startswith("bitwize-music player ") for p in profiles)
+        assert all(p["Name"].startswith("krypt-music player ") for p in profiles)
         assert len({p["Name"] for p in profiles}) == 2
         assert len({p["Guid"] for p in profiles}) == 2
 
@@ -384,8 +384,8 @@ class TestOpenInPanes:
 
     def test_waits_for_iterm_to_load_the_new_profile(self, rig):
         rig.split_errors = [
-            "execution error: iTerm got an error: No profile named bitwize-music player X (1)",
-            "execution error: iTerm got an error: No profile named bitwize-music player X (1)",
+            "execution error: iTerm got an error: No profile named krypt-music player X (1)",
+            "execution error: iTerm got an error: No profile named krypt-music player X (1)",
         ]
         result = iterm.open_in_panes([SONG_A])
         assert len(rig.of("split")) == 3
@@ -675,7 +675,7 @@ class TestEachSessionKeepsItsOwnPanes:
     def test_without_a_session_id_the_shared_files_are_used(self, rig, monkeypatch):
         monkeypatch.delenv("ITERM_SESSION_ID")
         assert iterm.panes_path().name == "listen-panes.json"
-        assert iterm.profiles_path().name == "bitwize-music-listen.json"
+        assert iterm.profiles_path().name == "krypt-music-listen.json"
         assert iterm.lyrics_path().name == "listen-lyrics.txt"
 
 

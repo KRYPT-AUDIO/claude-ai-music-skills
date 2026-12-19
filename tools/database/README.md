@@ -27,7 +27,7 @@ db_init
 
 ### 3. Configure credentials
 
-Add a `database:` section to `~/.bitwize-music/config.yaml`:
+Add a `database:` section to `~/.krypt-music/config.yaml`:
 
 ```yaml
 database:

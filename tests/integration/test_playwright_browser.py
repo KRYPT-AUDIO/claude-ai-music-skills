@@ -13,7 +13,7 @@ differ per platform, and `pip install playwright` does not install a browser —
 nothing about whether a browser is usable here.
 
 Gated like the other integration tests: the `integration` marker plus
-BITWIZE_INTEGRATION, so the normal suite and the 3-OS matrix collect-and-skip.
+KRYPT_INTEGRATION, so the normal suite and the 3-OS matrix collect-and-skip.
 Chromium is ~150MB, which is why this lives in nightly rather than on every PR.
 
 No network is touched — the page is a `data:` URL, so this tests the browser,
@@ -26,17 +26,17 @@ import os
 
 import pytest
 
-BITWIZE_INTEGRATION = os.getenv("BITWIZE_INTEGRATION")
+KRYPT_INTEGRATION = os.getenv("KRYPT_INTEGRATION")
 
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(
-        not BITWIZE_INTEGRATION,
-        reason="integration services not available (set BITWIZE_INTEGRATION=1)",
+        not KRYPT_INTEGRATION,
+        reason="integration services not available (set KRYPT_INTEGRATION=1)",
     ),
 ]
 
-MARKER = "bitwize-playwright-smoke"
+MARKER = "krypt-playwright-smoke"
 # Self-contained page: no network, so a failure means the browser, not the net.
 DATA_URL = f"data:text/html,<html><body><h1 id='m'>{MARKER}</h1></body></html>"
 

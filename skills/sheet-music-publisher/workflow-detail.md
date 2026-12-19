@@ -82,7 +82,7 @@ If user wants to create a songbook, call `get_python_command()` to verify the ve
 ```
 Songbook dependencies missing. Install with:
 
-  ~/.bitwize-music/venv/bin/pip install pypdf reportlab
+  ~/.krypt-music/venv/bin/pip install pypdf reportlab
 
 These are only needed for songbook creation (optional).
 ```
@@ -250,7 +250,7 @@ create_songbook(album_slug, title="{album_title} Songbook", page_size="letter")
 ```
 
 **Detect page size from config:**
-- Read `~/.bitwize-music/config.yaml` → `sheet_music.page_size`
+- Read `~/.krypt-music/config.yaml` → `sheet_music.page_size`
 - Default: `letter`
 
 **Detect cover art:**
@@ -351,7 +351,7 @@ Check:
   2. Audio files in correct location?
   3. Files are .wav format (not .mp3)?
 
-Use /bitwize-music:import-audio to move files if needed.
+Use /krypt-music:import-audio to move files if needed.
 ```
 
 ### Python Dependencies Missing
@@ -475,7 +475,7 @@ Generate → Master → [Sheet Music] → Release
 
 **Always read config first:**
 ```bash
-cat ~/.bitwize-music/config.yaml
+cat ~/.krypt-music/config.yaml
 ```
 
 **Extract values:**

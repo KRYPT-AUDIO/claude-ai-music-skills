@@ -71,7 +71,7 @@ except ImportError:
 # Import modules
 import tools.state.indexer as indexer
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 
 def _import_server():
@@ -395,7 +395,7 @@ EXPLICIT_WORDS_OVERRIDE = """\
 def content_dir(tmp_path):
     """Create a fully populated content directory with config, album, and tracks."""
     # Config
-    config_dir = tmp_path / ".bitwize-music"
+    config_dir = tmp_path / ".krypt-music"
     config_dir.mkdir()
     cache_dir = config_dir / "cache"
     cache_dir.mkdir()

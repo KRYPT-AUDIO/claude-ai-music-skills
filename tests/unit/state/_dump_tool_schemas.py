@@ -30,7 +30,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 
 for _path in (str(SERVER_DIR), str(PROJECT_ROOT)):
     if _path not in sys.path:

@@ -11,7 +11,7 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-midi
 requirements:
@@ -194,7 +194,7 @@ For a track whose keeper was generated through Suno's MCP server, Suno can trans
 
 Refusals carry a `reason`: `plan_required` (the plan lacks Studio), `quota_exhausted` (out of credits), `not_ready` (the song is still generating).
 
-The saved file can go back to Suno as a score, edited or not: `/bitwize-music:generate <album> <track> --midi` plays it (see that skill, § From a MIDI Score).
+The saved file can go back to Suno as a score, edited or not: `/krypt-music:generate <album> <track> --midi` plays it (see that skill, § From a MIDI Score).
 
 ## Remember
 

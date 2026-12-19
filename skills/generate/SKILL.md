@@ -9,7 +9,7 @@ prerequisites:
 allowed-tools:
   - Read
   - Edit
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-upgrade
   - mcp__suno__account-usage
   - mcp__suno__audio-covers-create
@@ -90,7 +90,7 @@ Call `get_generation_request(album_slug, track_slug)`. It reads what kind of req
 | `found: false` | Report the error and stop |
 | `supported: false` | List the blocking problems and stop. For `custom_model_unsupported` or `cover_source_not_on_suno`, show the **Fallback** |
 | `tool` is not `audio-create` | Find that tool and load its definition as in Step 3. `features` lacks `generate.cover` (a cover) or `speech` (spoken word) → say the plan does not include it and stop |
-| `voice` is set | `voices-list(query: <voice.name>)`; nothing found → once more with `collection: "loved"`. One match, or one whose name is exactly the Voice's → add its `id` to the request as `voice_id`. Several otherwise → ask which. None, or `features` lacks `voices` → name the Voice, say it was not found on the Suno account, point to `/bitwize-music:suno-voice` (it lists their Voices, and gives Suno's link to make a new one when they ask), and stop |
+| `voice` is set | `voices-list(query: <voice.name>)`; nothing found → once more with `collection: "loved"`. One match, or one whose name is exactly the Voice's → add its `id` to the request as `voice_id`. Several otherwise → ask which. None, or `features` lacks `voices` → name the Voice, say it was not found on the Suno account, point to `/krypt-music:suno-voice` (it lists their Voices, and gives Suno's link to make a new one when they ask), and stop |
 | `track_status` is `Final` | Say the track already has an approved take and ask whether to regenerate. Stop unless the answer is yes |
 | `request.model` is not in `allowed_models` | Say the plan does not include that model and stop |
 | A key in `needs_grant` while `features` lacks `controls.advanced` | Remove that key from the request and remember to say so in the summary. A dotted name such as `controls.weirdness` is a key inside `controls`; `controls.variety` is never listed and stays |
@@ -193,11 +193,11 @@ GENERATED — [NN] [Title]
 
 Leave the workspace line out when none was used; drop the parenthesis when the workspace already existed.
 
-Then continue straight into `/bitwize-music:listen` for those two rows, in the way chosen in Step 5. If that was the terminal, the download credits were approved there — do not ask again.
+Then continue straight into `/krypt-music:listen` for those two rows, in the way chosen in Step 5. If that was the terminal, the download credits were approved there — do not ask again.
 
 Skip the hand-off when the user passed `--no-listen` or answered "generate only".
 
-**Take check.** Once the takes are open, run `/bitwize-music:check-take <album> <track>` for those two rows and show its report. It asks Suno's listening agent whether each take sings the lyrics as written and matches the tempo, voice and exclusions, and reads back the model, Variety, Max Mode and exclusions Suno made each take with; it is free and takes about a minute, so the user reads it while listening. Skip it when the user passed `--no-check` or its plan says `enabled: false` (`generation.take_check: false`). Then ask which take to keep. The report informs that choice; it never makes it.
+**Take check.** Once the takes are open, run `/krypt-music:check-take <album> <track>` for those two rows and show its report. It asks Suno's listening agent whether each take sings the lyrics as written and matches the tempo, voice and exclusions, and reads back the model, Variety, Max Mode and exclusions Suno made each take with; it is free and takes about a minute, so the user reads it while listening. Skip it when the user passed `--no-check` or its plan says `enabled: false` (`generation.take_check: false`). Then ask which take to keep. The report informs that choice; it never makes it.
 
 ## Approving a Take
 
@@ -207,13 +207,13 @@ Approval is the user's call and is not part of generating. When they name the ke
 2. `update_track_field(album_slug, track_slug, "suno-link", "<that take's URL>")`
 3. `update_track_field(album_slug, track_slug, "status", "Final")`
 4. If the listen plan's `like_keeper` is true and the take has a `clip_id`, call `audio-like(id: <clip_id>)` so the keeper shows as liked on suno.com. If a different take of this track carried the ✓ before, clear its like with `audio-unlike`. Never dislike a rejected take: a dislike is a rating only the user gives, it feeds Suno's taste profile, and it deletes nothing.
-5. Offer `/bitwize-music:import-audio --from-suno <album> <track>`. It is free for a take that was played in the terminal.
+5. Offer `/krypt-music:import-audio --from-suno <album> <track>`. It is free for a take that was played in the terminal.
 
-When they reject both takes, add the reason to the Notes of those rows, then follow the Regeneration Workflow in `${CLAUDE_PLUGIN_ROOT}/reference/workflows/status-tracking.md`: a style problem goes to `/bitwize-music:suno-engineer`, a lyrics problem to `/bitwize-music:lyric-writer`, and plain bad luck is another `/generate`.
+When they reject both takes, add the reason to the Notes of those rows, then follow the Regeneration Workflow in `${CLAUDE_PLUGIN_ROOT}/reference/workflows/status-tracking.md`: a style problem goes to `/krypt-music:suno-engineer`, a lyrics problem to `/krypt-music:lyric-writer`, and plain bad luck is another `/generate`.
 
 ## Album Mode
 
-`/bitwize-music:generate <album>` with no track generates every track that is ready, after one go-ahead.
+`/krypt-music:generate <album>` with no track generates every track that is ready, after one go-ahead.
 
 1. Check the Suno server as in Step 3, then call `get_album_generation_plan(album_slug)`.
 2. `generate` is empty → say why and stop: list the `blocked` tracks with their reasons and the `skipped` ones.
@@ -238,7 +238,7 @@ When they reject both takes, add the reason to the Notes of those rows, then fol
 
    Name Max Mode on each track that asks for it: Suno wants Max Mode only at the user's request, and a yes to a list that names it is that request. Name each track's `kind` when it is a cover or spoken word. Wait for an explicit yes.
 5. On a yes, take the tracks in `generate` one after another: Step 4 (`get_generation_request`, with its Voice lookup), Step 6 (one call to the track's `tool` with the track's own idempotency key, then `audio-wait`) and Step 7 (`log_generation`, status `Generated`). A MIDI score is never part of Album Mode. Start a track only when the one before is logged. At a `402` stop the batch and report what was done; any other failure on one track is reported and the batch carries on.
-6. Report every track's takes and the credits spent (balance before − balance after). Then run `/bitwize-music:check-take` for each generated track unless `--no-check`, and offer `/bitwize-music:listen <album> <track>` track by track.
+6. Report every track's takes and the credits spent (balance before − balance after). Then run `/krypt-music:check-take` for each generated track unless `--no-check`, and offer `/krypt-music:listen <album> <track>` track by track.
 
 ## Covers, Voices and Spoken Tracks
 
@@ -252,12 +252,12 @@ The track file says which kind it is; Steps 2 to 8 apply to all of them. Two tak
 
 `--midi [file]` has Suno play a melody the user wrote. A score goes out on `v6.1-wild`, the model Suno's MCP server picks first for one (it also plays on `v6-wild` and `v6.1`), with a description built from the Style Box; Suno takes no lyrics, exclusions, sliders or duration with it.
 
-1. `get_midi_score_plan(album_slug, track_slug, midi_path)`. With no file named it uses the track's own `.mid` under `sheet-music/source/` (`/bitwize-music:sheet-music-publisher` § MIDI From Suno saves one there). `supported: false` → show the problem and stop. The gates in Step 2 still run, with one difference: Lyrics Reviewed, Pronunciation Resolved, Homograph Check, Lyric Length and Performance Cues check words that a score does not send, so when they are the only gates failing, say so and carry on — a melody can be sketched before its lyrics exist. Every other gate blocks as usual.
+1. `get_midi_score_plan(album_slug, track_slug, midi_path)`. With no file named it uses the track's own `.mid` under `sheet-music/source/` (`/krypt-music:sheet-music-publisher` § MIDI From Suno saves one there). `supported: false` → show the problem and stop. The gates in Step 2 still run, with one difference: Lyrics Reviewed, Pronunciation Resolved, Homograph Check, Lyric Length and Performance Cues check words that a score does not send, so when they are the only gates failing, say so and carry on — a melody can be sketched before its lyrics exist. Every other gate blocks as usual.
 2. Say what will come back before anything is uploaded. `sketch: false` (an instrumental track): the takes are the track. `sketch: true` (a vocal track): the takes are instrumental sketches of the melody, and the track's lyrics are sung over the chosen sketch in a second step that costs another 10 credits.
 3. Upload the file, which is free: `midi-upload-create`; then send the file to its `upload_url` as a multipart form, every `upload_fields` entry first and the file last as `file` — `curl -sS -o /dev/null -w '%{http_code}' -F 'key=…' -F 'policy=…' … -F 'file=@<midi.path>' '<upload_url>'`, where `204` is success; then `midi-upload-complete(id: <midi_upload_id>)`. The address and fields are credentials for this one upload: do not show them.
 4. `get_generation_request(album_slug, track_slug, midi_upload_id: <that id>)` returns `kind: midi`. Carry on from Step 4b: summary with its **Not sent** lines, go-ahead, one `audio-create`, the log, listening. The song stays `queued` until Suno's copyright check on the score passes.
 
-For a vocal track, when the user has chosen a sketch: put its song address in **Source audio** of the track's Cover / Voice Setup block (add the block from `templates/track.md` if the track has none) and run `/bitwize-music:generate` again. That covers the sketch with the Style Box and Lyrics Box. Do not mark a sketch ✓ — it is not the track.
+For a vocal track, when the user has chosen a sketch: put its song address in **Source audio** of the track's Cover / Voice Setup block (add the block from `templates/track.md` if the track has none) and run `/krypt-music:generate` again. That covers the sketch with the Style Box and Lyrics Box. Do not mark a sketch ✓ — it is not the track.
 
 ## Fallback
 
@@ -271,7 +271,7 @@ To connect Suno (one time):
   then run /mcp and sign in
 
 Or generate it on suno.com now:
-  /bitwize-music:clipboard suno [album] [track]
+  /krypt-music:clipboard suno [album] [track]
 ```
 
 ## Remember

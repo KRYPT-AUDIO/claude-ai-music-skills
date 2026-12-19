@@ -160,17 +160,17 @@ def _check_cloud_enabled() -> str | None:
     except (ImportError, OSError, KeyError) as exc:
         logger.warning("Config load failed: %s", exc)
         return (
-            "Could not load config. Ensure ~/.bitwize-music/config.yaml exists."
+            "Could not load config. Ensure ~/.krypt-music/config.yaml exists."
         )
     if not config:
-        return "Config not found. Run /bitwize-music:configure first."
+        return "Config not found. Run /krypt-music:configure first."
     cloud_config = config.get("cloud", {})
     if not coerce_yaml_bool(
         cloud_config.get("enabled", False), default=False, context="cloud.enabled"
     ):
         return (
             "Cloud uploads not enabled. "
-            "Set cloud.enabled: true in ~/.bitwize-music/config.yaml. "
+            "Set cloud.enabled: true in ~/.krypt-music/config.yaml. "
             "See config/README.md for setup instructions."
         )
     return None

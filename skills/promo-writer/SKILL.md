@@ -12,7 +12,7 @@ allowed-tools:
   - Write
   - Glob
   - Grep
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 # Promo Writer Skill
@@ -252,9 +252,9 @@ After all platforms are written:
 Files written to: {album_path}/promo/
 
 Next steps:
-  1. Review and polish: /bitwize-music:promo-reviewer <album-name>
+  1. Review and polish: /krypt-music:promo-reviewer <album-name>
   2. Replace [Streaming Link] placeholders with actual URLs when available
-  3. When ready to release: /bitwize-music:release-director <album-name>
+  3. When ready to release: /krypt-music:release-director <album-name>
 ```
 
 ---

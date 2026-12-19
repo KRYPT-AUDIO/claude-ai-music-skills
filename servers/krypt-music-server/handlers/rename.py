@@ -151,7 +151,7 @@ async def rename_album(old_slug: str, new_slug: str, new_title: str = "") -> str
                 f"Album slug '{normalized_new}' already exists under genre "
                 f"'{existing.parent.name}': {existing}. Album slugs are unique "
                 f"across all genres — choose a different name, or rename the "
-                f"existing album with /bitwize-music:rename."
+                f"existing album with /krypt-music:rename."
             ),
         })
 

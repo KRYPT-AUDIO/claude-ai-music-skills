@@ -7,7 +7,7 @@ effort: medium
 allowed-tools:
   - Read
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-download
   - mcp__suno__audio-retrieve
@@ -58,7 +58,7 @@ Examples:
 1. Call `resolve_path("audio", album_slug)` — returns the full audio directory path
 2. The resolved path uses the mirrored structure: `{audio_root}/artists/{artist}/albums/{genre}/{album}/`
 
-Example result: `~/bitwize-music/audio/artists/bitwize/albums/hip-hop/sample-album/`
+Example result: `~/krypt-music/audio/artists/krypt/albums/hip-hop/sample-album/`
 
 **CRITICAL**: Always use `resolve_path` — never construct paths manually.
 
@@ -135,7 +135,7 @@ Extracted stems: {source_file}
 
 Pulls a track's approved take from Suno through the Suno MCP server: the WAV, and with `--stems` the 12 stems, with no browser and no Downloads folder. Once the account's download credits run out, a Premier account can take the WAV from Suno Studio in the browser instead (step C2).
 
-Costs, limits and the tool notes are in `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md`. In short: the first download of a song uses one Suno download credit; every later download of it, in any format, and of its stems, is free. A take that was played in the terminal with `/bitwize-music:listen` has already used its credit.
+Costs, limits and the tool notes are in `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md`. In short: the first download of a song uses one Suno download credit; every later download of it, in any format, and of its stems, is free. A take that was played in the terminal with `/krypt-music:listen` has already used its credit.
 
 ### A. Find the keeper
 
@@ -144,13 +144,13 @@ Call `get_suno_import_plan(album_slug, track_slug)`.
 | `problems` code | Meaning | Do |
 |-----------------|---------|-----|
 | *(none)* | `clip_id` is the keeper | Continue |
-| `no_keeper` | No take is approved yet | Ask the user to pick one first (`/bitwize-music:listen`), then stop |
+| `no_keeper` | No take is approved yet | Ask the user to pick one first (`/krypt-music:listen`), then stop |
 | `keeper_ambiguous` | Several takes are marked ✓ and no Suno Link is set | Ask which one, set the Suno Link, then call the plan again |
 | `legacy_link` | The Suno Link is a share link from before MCP generation | Explain that it carries no clip id; the file has to be downloaded on suno.com and imported with the file form of this skill. Stop |
 
 If `wav.existing` is set, a file is already imported for this track. Say which file and ask before replacing it.
 
-**`--version instrumental`** imports the track's instrumental version instead of its keeper (`/bitwize-music:edit-take <album> <track> instrumental` makes one). Call `get_suno_import_plan(album_slug, track_slug, version: "instrumental")`: `clip_id` is the version row marked ✓ and `wav.path` is `versions/<track>-instrumental.wav`, a folder the mastering tools never read. `no_version_takes` → none has been made; `no_version_keeper` → ask the user to mark the one to keep; `version_keeper_ambiguous` → ask which. Then steps B, C and E; a version has no stems, so skip D. To release an instrumental, give it a track of its own.
+**`--version instrumental`** imports the track's instrumental version instead of its keeper (`/krypt-music:edit-take <album> <track> instrumental` makes one). Call `get_suno_import_plan(album_slug, track_slug, version: "instrumental")`: `clip_id` is the version row marked ✓ and `wav.path` is `versions/<track>-instrumental.wav`, a folder the mastering tools never read. `no_version_takes` → none has been made; `no_version_keeper` → ask the user to mark the one to keep; `version_keeper_ambiguous` → ask which. Then steps B, C and E; a version has no stems, so skip D. To release an instrumental, give it a track of its own.
 
 ### B. Check the Suno server
 
@@ -226,7 +226,7 @@ On a Premier plan the WAV can come from Suno Studio, in a real browser, instead 
 6. If the plan has a `workspace`, file the stems in it so they do not pile up in My Songs: `workspaces-update-clips(id: <workspace.id>, add: [every stem's audio_id, both takes])` — 24 ids, under that tool's limit of 50. Check `skipped`. Filing is free.
 7. Call `update_track_field(album_slug, track_slug, "stems", "Yes")`.
 
-Import all 12 files, including parts the song does not have: Suno returns those as near-silent stems, and `/bitwize-music:mix-engineer` skips them on its own.
+Import all 12 files, including parts the song does not have: Suno returns those as near-silent stems, and `/krypt-music:mix-engineer` skips them on its own.
 
 Without a workspace the split leaves 24 stem songs loose in the user's Suno library. Mention it once.
 
@@ -237,7 +237,7 @@ Imported from Suno: [NN] [Title]
    WAV: {wav.path}
  Stems: {stems.dir} (12 files, take 1) — 24 stem songs filed in workspace "{workspace.name}"
  Spent: 1 download credit, 50 song credits
-  Next: /bitwize-music:mix-engineer [album]
+  Next: /krypt-music:mix-engineer [album]
 ```
 
 Leave out the lines that do not apply. After step C2, the Spent line reads `Spent: no download credit (downloaded in Suno Studio)`.
@@ -251,7 +251,7 @@ Error: File not found: {source_file}
 
 **Config file missing:**
 ```
-Error: Config not found at ~/.bitwize-music/config.yaml
+Error: Config not found at ~/.krypt-music/config.yaml
 Run /configure to set up.
 ```
 
@@ -296,15 +296,15 @@ If WAV isn't available, this MP3 will work but mastering quality may be limited.
 Config has:
 ```yaml
 paths:
-  audio_root: ~/bitwize-music/audio
+  audio_root: ~/krypt-music/audio
 artist:
-  name: bitwize
+  name: krypt
 ```
 
 Result:
 ```
 Moved: ~/Downloads/03-t-day-beach.wav
-   To: ~/bitwize-music/audio/artists/bitwize/albums/hip-hop/sample-album/03-t-day-beach.wav
+   To: ~/krypt-music/audio/artists/krypt/albums/hip-hop/sample-album/03-t-day-beach.wav
 ```
 
 ### Import from Suno example
@@ -316,10 +316,10 @@ Moved: ~/Downloads/03-t-day-beach.wav
 Result:
 ```
 Imported from Suno: 03 T-Day Beach
-   WAV: ~/bitwize-music/audio/artists/bitwize/albums/hip-hop/sample-album/03-t-day-beach.wav
- Stems: ~/bitwize-music/audio/artists/bitwize/albums/hip-hop/sample-album/stems/03-t-day-beach/ (12 files, take 1)
+   WAV: ~/krypt-music/audio/artists/krypt/albums/hip-hop/sample-album/03-t-day-beach.wav
+ Stems: ~/krypt-music/audio/artists/krypt/albums/hip-hop/sample-album/stems/03-t-day-beach/ (12 files, take 1)
  Spent: 50 song credits
-  Next: /bitwize-music:mix-engineer sample-album
+  Next: /krypt-music:mix-engineer sample-album
 ```
 
 ### Stems import example
@@ -331,7 +331,7 @@ Imported from Suno: 03 T-Day Beach
 Result:
 ```
 Extracted stems: ~/Downloads/stems.zip
-       To: ~/bitwize-music/audio/artists/bitwize/albums/hip-hop/sample-album/stems/01-first-taste/
+       To: ~/krypt-music/audio/artists/krypt/albums/hip-hop/sample-album/stems/01-first-taste/
     Files: 5 stem files extracted
   Updated: 01-first-taste stems → Yes
 ```
@@ -344,8 +344,8 @@ Extracted stems: ~/Downloads/stems.zip
 
 **Wrong:**
 ```bash
-cat ~/.bitwize-music/config.yaml
-mv file.wav ~/music-projects/audio/artists/bitwize/albums/electronic/sample-album/
+cat ~/.krypt-music/config.yaml
+mv file.wav ~/music-projects/audio/artists/krypt/albums/electronic/sample-album/
 ```
 
 **Right:**

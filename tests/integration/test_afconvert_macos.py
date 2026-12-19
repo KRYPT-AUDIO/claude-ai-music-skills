@@ -16,7 +16,7 @@ ffmpeg-decode-after-afconvert handoff would fail HERE — and nowhere else.
 
 Triple-gated so the normal suite and the 3-OS matrix collect-and-skip cleanly:
 
-  * ``pytest.mark.integration`` + ``skipif(not BITWIZE_INTEGRATION)`` — the same
+  * ``pytest.mark.integration`` + ``skipif(not KRYPT_INTEGRATION)`` — the same
     double gate every integration module carries (only the CI integration job
     sets the env var); plus
   * ``skipif(shutil.which("afconvert") is None)`` — afconvert is a macOS-only
@@ -49,8 +49,8 @@ import pytest
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(
-        not os.getenv("BITWIZE_INTEGRATION"),
-        reason="integration services not available (set BITWIZE_INTEGRATION=1)",
+        not os.getenv("KRYPT_INTEGRATION"),
+        reason="integration services not available (set KRYPT_INTEGRATION=1)",
     ),
     pytest.mark.skipif(
         shutil.which("afconvert") is None,

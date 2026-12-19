@@ -20,15 +20,15 @@ class TestCodexPluginManifest:
         with manifest_path.open(encoding="utf-8") as f:
             manifest = json.load(f)
 
-        assert manifest["name"] == "bitwize-music"
+        assert manifest["name"] == "krypt-music"
         assert manifest["version"]
         assert manifest["description"]
         assert manifest["skills"] == "./skills/"
         servers = manifest["mcpServers"]
         assert isinstance(servers, dict)
-        server = servers["bitwize-music-mcp"]
+        server = servers["krypt-music-mcp"]
         assert server["type"] == "stdio"
-        assert server["command"] == "./servers/bitwize-music-server/mcp-launch"
+        assert server["command"] == "./servers/krypt-music-server/mcp-launch"
         assert server["cwd"] == "."
 
     def test_manifest_identity_and_version_match_claude_manifest(self, project_root):
@@ -75,22 +75,22 @@ class TestCodexPluginManifest:
         with (project_root / ".mcp.json").open(encoding="utf-8") as f:
             config = json.load(f)
 
-        server = config["mcpServers"]["bitwize-music-mcp"]
+        server = config["mcpServers"]["krypt-music-mcp"]
         assert server["type"] == "stdio"
         command = server["command"]
         assert command == (
-            "${CLAUDE_PLUGIN_ROOT}/servers/bitwize-music-server/mcp-launch"
+            "${CLAUDE_PLUGIN_ROOT}/servers/krypt-music-server/mcp-launch"
         )
         assert "cwd" not in server
-        launcher = project_root / "servers" / "bitwize-music-server" / "mcp-launch"
+        launcher = project_root / "servers" / "krypt-music-server" / "mcp-launch"
         assert launcher.is_file()
 
     def test_codex_mcp_config_uses_plugin_relative_launcher(self, project_root):
         with (project_root / ".codex-plugin" / "plugin.json").open(encoding="utf-8") as f:
-            server = json.load(f)["mcpServers"]["bitwize-music-mcp"]
+            server = json.load(f)["mcpServers"]["krypt-music-mcp"]
 
         command = server["command"]
-        assert command == "./servers/bitwize-music-server/mcp-launch"
+        assert command == "./servers/krypt-music-server/mcp-launch"
         assert server["cwd"] == "."
         assert "${" not in command
         launcher = project_root / command.removeprefix("./")
@@ -131,7 +131,7 @@ class TestCodexPluginManifest:
         writing masters, and a retry can start a second run on the same album.
         """
         with (project_root / ".codex-plugin" / "plugin.json").open(encoding="utf-8") as f:
-            server = json.load(f)["mcpServers"]["bitwize-music-mcp"]
+            server = json.load(f)["mcpServers"]["krypt-music-mcp"]
 
         assert server.get("tool_timeout_sec", 0) >= 4 * 60 * 60
 

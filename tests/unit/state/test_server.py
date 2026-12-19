@@ -38,7 +38,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # module so the import succeeds regardless.
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 # Check if the real MCP SDK is available; if not, create a minimal mock.
 _mcp_was_mocked = False
@@ -1152,7 +1152,7 @@ class TestFindAlbum:
         assert warning["visible"]["genre"] == "electronic"
         assert warning["shadowed"][0]["genre"] == "rock"
         assert "rock" in warning["shadowed"][0]["path"]
-        assert "/bitwize-music:rename" in warning["message"]
+        assert "/krypt-music:rename" in warning["message"]
         assert "rebuild_state" in warning["message"]
 
     def test_collision_warning_on_fuzzy_match(self):
@@ -1247,7 +1247,7 @@ class TestListAlbums:
             result = json.loads(_run(server.list_albums()))
         assert result["collisions"][0]["slug"] == "test-album"
         assert "test-album" in result["warning"]
-        assert "/bitwize-music:rename" in result["warning"]
+        assert "/krypt-music:rename" in result["warning"]
 
     def test_no_collisions_keys_when_clean(self):
         """Empty album_collisions adds neither collisions nor warning."""
@@ -1458,7 +1458,7 @@ class TestRebuildStateTool:
         assert result["success"] is True
         assert result["collision_count"] == 1
         assert result["collisions"][0]["slug"] == "test-album"
-        assert "/bitwize-music:rename" in result["warning"]
+        assert "/krypt-music:rename" in result["warning"]
 
     def test_collision_count_zero_when_clean(self):
         """Empty album_collisions reports zero without a details list."""
@@ -7954,7 +7954,7 @@ class TestCheckVenvHealth:
     def test_no_venv_returns_no_venv(self, tmp_path):
         """Missing venv returns no_venv status."""
         fake_home = tmp_path / "fakehome"
-        (fake_home / ".bitwize-music").mkdir(parents=True)
+        (fake_home / ".krypt-music").mkdir(parents=True)
         # No venv interpreter created under fake_home
 
         with patch.object(Path, "home", return_value=fake_home):
@@ -8071,7 +8071,7 @@ class TestCheckSkillRegistration:
 
         # Cache directory
         cache_dir = (tmp_path / "fakehome" / ".claude" / "plugins" / "cache"
-                     / "bitwize-music" / "bitwize-music" / cached_version)
+                     / "krypt-music" / "krypt-music" / cached_version)
         cache_skills_dir = cache_dir / "skills"
         cache_skills_dir.mkdir(parents=True)
         for name in cached_skills:
@@ -8197,7 +8197,7 @@ class TestCheckSkillRegistration:
         plugins = home / ".claude" / "plugins"
         plugins.mkdir(parents=True, exist_ok=True)
         (plugins / "known_marketplaces.json").write_text(json.dumps({
-            "bitwize-music": {"source": source, "installLocation": source.get("path", "")},
+            "krypt-music": {"source": source, "installLocation": source.get("path", "")},
         }))
 
     def test_a_directory_marketplace_at_the_plugin_root_is_ok(self, tmp_path):
@@ -8242,7 +8242,7 @@ class TestCheckSkillRegistration:
             result = _health_mod._check_skill_registration()
         assert result["status"] == "stale"
 
-    @pytest.mark.parametrize("content", ["not json", "[]", '{"bitwize-music": "directory"}', '{"bitwize-music": {"source": null}}'])
+    @pytest.mark.parametrize("content", ["not json", "[]", '{"krypt-music": "directory"}', '{"krypt-music": {"source": null}}'])
     def test_an_unreadable_marketplace_file_falls_back_to_the_comparison(self, tmp_path, content):
         plugin_root = self._setup_skills(tmp_path, ["generate", "resume"], ["resume"])
         plugins = tmp_path / "fakehome" / ".claude" / "plugins"
@@ -8302,7 +8302,7 @@ class TestHealthCheck:
         assert skill_check["status"] == "info"
         assert result["collisions"]["status"] == ("collision" if collisions else "ok")
         if collisions:
-            assert "$bitwize-music:rename" in result["collisions"]["fix"]
+            assert "$krypt-music:rename" in result["collisions"]["fix"]
 
     def test_codex_missing_source_skills_fails(self, tmp_path):
         with patch.object(_shared_mod, "PLUGIN_ROOT", tmp_path), \
@@ -8349,7 +8349,7 @@ class TestHealthCheck:
         (skill_dir / "SKILL.md").write_text("---\nname: test-skill\n---\n")
 
         cache_dir = (tmp_path / "fakehome" / ".claude" / "plugins" / "cache"
-                     / "bitwize-music" / "bitwize-music" / "1.0.0")
+                     / "krypt-music" / "krypt-music" / "1.0.0")
         cache_skills_dir = cache_dir / "skills" / "test-skill"
         cache_skills_dir.mkdir(parents=True)
         (cache_skills_dir / "SKILL.md").write_text("---\nname: test-skill\n---\n")
@@ -8400,7 +8400,7 @@ class TestHealthCheck:
             (d / "SKILL.md").write_text(f"---\nname: {name}\n---\n")
 
         cache_dir = (tmp_path / "fakehome" / ".claude" / "plugins" / "cache"
-                     / "bitwize-music" / "bitwize-music" / "1.0.0")
+                     / "krypt-music" / "krypt-music" / "1.0.0")
         cache_skill = cache_dir / "skills" / "existing"
         cache_skill.mkdir(parents=True)
         (cache_skill / "SKILL.md").write_text("---\nname: existing\n---\n")
@@ -8435,7 +8435,7 @@ class TestHealthCheck:
         skills_dir.mkdir(parents=True)
 
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
         # No venv
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
@@ -8454,7 +8454,7 @@ class TestHealthCheck:
         skills_dir.mkdir(parents=True)
 
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
              patch.object(Path, "home", return_value=fakehome), \
@@ -8471,7 +8471,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
              patch.object(Path, "home", return_value=fakehome), \
@@ -8495,7 +8495,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
         servers = [{"name": "music-api", "scope": "user", "url": "https://api.suno.com/mcp"}]
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
@@ -8520,7 +8520,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
         state = _fresh_state()
         state.setdefault("config", {})["generation"] = {"suno_mcp_reminder": False}
 
@@ -8538,8 +8538,8 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
-        monkeypatch.setattr(_health_mod.indexer, "CONFIG_FILE", fakehome / ".bitwize-music" / "config.yaml")
+        (fakehome / ".krypt-music").mkdir(parents=True)
+        monkeypatch.setattr(_health_mod.indexer, "CONFIG_FILE", fakehome / ".krypt-music" / "config.yaml")
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
              patch.object(Path, "home", return_value=fakehome), \
@@ -8556,7 +8556,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
 
         state = _fresh_state()
         state["album_collisions"] = []
@@ -8575,7 +8575,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
 
         state = _fresh_state()
         assert "album_collisions" not in state
@@ -8591,7 +8591,7 @@ class TestHealthCheck:
         plugin_root = tmp_path / "plugin"
         (plugin_root / "skills").mkdir(parents=True)
         fakehome = tmp_path / "fakehome"
-        (fakehome / ".bitwize-music").mkdir(parents=True)
+        (fakehome / ".krypt-music").mkdir(parents=True)
 
         with patch.object(_shared_mod, "PLUGIN_ROOT", plugin_root), \
              patch.object(Path, "home", return_value=fakehome), \
@@ -8601,7 +8601,7 @@ class TestHealthCheck:
 
         assert result["collisions"]["status"] == "collision"
         assert result["collisions"]["collisions"][0]["slug"] == "test-album"
-        assert "/bitwize-music:rename" in result["collisions"]["fix"]
+        assert "/krypt-music:rename" in result["collisions"]["fix"]
         collisions_check = next(
             c for c in result["checks"] if c["name"] == "collisions")
         assert collisions_check["status"] == "warn"
@@ -8616,7 +8616,7 @@ class TestHealthCheck:
         (skill_dir / "SKILL.md").write_text("---\nname: test-skill\n---\n")
 
         cache_dir = (tmp_path / "fakehome" / ".claude" / "plugins" / "cache"
-                     / "bitwize-music" / "bitwize-music" / "1.0.0")
+                     / "krypt-music" / "krypt-music" / "1.0.0")
         cache_skills_dir = cache_dir / "skills" / "test-skill"
         cache_skills_dir.mkdir(parents=True)
         (cache_skills_dir / "SKILL.md").write_text("---\nname: test-skill\n---\n")
@@ -15777,12 +15777,12 @@ class TestGetConfigEdgeCases:
     def test_config_with_partial_keys(self):
         """Config present but only has some keys — should still return it."""
         state = _fresh_state()
-        state["config"] = {"artist_name": "bitwize"}  # missing paths
+        state["config"] = {"artist_name": "krypt"}  # missing paths
         mock_cache = MockStateCache(state)
         with patch.object(_shared_mod, "cache", mock_cache):
             result = json.loads(_run(server.get_config()))
         assert "config" in result
-        assert result["config"]["artist_name"] == "bitwize"
+        assert result["config"]["artist_name"] == "krypt"
         # Missing keys just aren't present — no crash
         assert "content_root" not in result["config"]
 
@@ -16586,7 +16586,7 @@ class TestDiagnose:
         state = build_state(config, plugin_root=tmp_path)
 
         # State cache file (at patched home)
-        cache_dir = tmp_path / ".bitwize-music" / "cache"
+        cache_dir = tmp_path / ".krypt-music" / "cache"
         cache_dir.mkdir(parents=True)
         (cache_dir / "state.json").write_text(json.dumps(state), encoding="utf-8")
 
@@ -16700,7 +16700,7 @@ class TestDiagnose:
     def test_database_check_logs_in_with_the_configured_user(self, tmp_path, monkeypatch):
         """The login comes from config.yaml: the cache keeps only enabled, host and name."""
         database = {"enabled": True, "host": "db.example", "port": 6543, "name": "music",
-                    "user": "bitwize", "password": "not-a-real-password"}
+                    "user": "krypt", "password": "not-a-real-password"}
         mock_cache = self._make_healthy_env(tmp_path, database=database)
         assert "user" not in mock_cache.get_state()["config"]["database"]
         calls = []
@@ -16718,7 +16718,7 @@ class TestDiagnose:
         check = self._check(mock_cache, tmp_path, "database")
         assert check == {"name": "database", "status": "ok", "detail": "Connected successfully"}
         assert calls == [{"host": "db.example", "port": 6543, "dbname": "music",
-                          "user": "bitwize", "password": "not-a-real-password",
+                          "user": "krypt", "password": "not-a-real-password",
                           "connect_timeout": 5}]
 
     def test_overall_status_worst_of_all(self, tmp_path):

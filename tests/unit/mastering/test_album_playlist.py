@@ -25,7 +25,7 @@ import soundfile as sf
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 if str(SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(SERVER_DIR))
 
@@ -95,15 +95,15 @@ def _resolve_to(audio_dir: Path):
 class TestRenderM3u8:
     def test_each_track_with_its_length_and_title_in_order(self):
         text = render_m3u8("Paper Boats", [
-            PlaylistEntry("mastered/01-harbor.wav", 214, "bitwize - Harbor"),
-            PlaylistEntry("mastered/02-tide.wav", 187, "bitwize - Tide"),
+            PlaylistEntry("mastered/01-harbor.wav", 214, "krypt - Harbor"),
+            PlaylistEntry("mastered/02-tide.wav", 187, "krypt - Tide"),
         ])
         assert text == (
             "#EXTM3U\n"
             "#PLAYLIST:Paper Boats\n"
-            "#EXTINF:214,bitwize - Harbor\n"
+            "#EXTINF:214,krypt - Harbor\n"
             "mastered/01-harbor.wav\n"
-            "#EXTINF:187,bitwize - Tide\n"
+            "#EXTINF:187,krypt - Tide\n"
             "mastered/02-tide.wav\n"
         )
 
@@ -148,7 +148,7 @@ class TestWriteAlbumPlaylist:
         (mastered / "notes.txt").write_text("not audio", encoding="utf-8")
         _install_album(monkeypatch, "paper-boats", name="Paper Boats",
                        titles={"01-harbor": "Harbor", "02-tide": "Tide"})
-        _artist(monkeypatch, "bitwize")
+        _artist(monkeypatch, "krypt")
 
         result = album_stages_mod.write_album_playlist("paper-boats", tmp_path)
 
@@ -157,9 +157,9 @@ class TestWriteAlbumPlaylist:
         assert target.read_text(encoding="utf-8") == (
             "#EXTM3U\n"
             "#PLAYLIST:Paper Boats\n"
-            "#EXTINF:1,bitwize - Harbor\n"
+            "#EXTINF:1,krypt - Harbor\n"
             "mastered/01-harbor.wav\n"
-            "#EXTINF:3,bitwize - Tide\n"
+            "#EXTINF:3,krypt - Tide\n"
             "mastered/02-tide.wav\n"
         )
 

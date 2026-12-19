@@ -55,7 +55,7 @@ logger = logging.getLogger(__name__)
 _BUILTIN_PRESETS_FILE = Path(__file__).parent / "mix-presets.yaml"
 
 # User override location
-_CONFIG_PATH = Path.home() / ".bitwize-music" / "config.yaml"
+_CONFIG_PATH = Path.home() / ".krypt-music" / "config.yaml"
 
 # Stem names in processing order
 STEM_NAMES = (

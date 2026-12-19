@@ -10,11 +10,11 @@ compaction.
 The plugin is usually installed at user scope, so this hook runs in *every*
 session on the machine, in every repository. It therefore prints the full rules
 (``reference/plugin-rules.md``) only when the session's working directory is
-inside the music workspace named in ``~/.bitwize-music/config.yaml``
+inside the music workspace named in ``~/.krypt-music/config.yaml``
 (``content_root``, ``audio_root`` or ``documents_root``). Anywhere else it
 prints a one-line pointer to the rules file instead, and when there is no
 config (or it names no workspace) a one-line note that the plugin is not set
-up yet, pointing to ``/bitwize-music:configure``.
+up yet, pointing to ``/krypt-music:configure``.
 
 Claude Code keeps SessionStart output whole only below 10,000 characters;
 anything longer is replaced by a 2 KB preview and a file path. The rules are
@@ -45,23 +45,23 @@ from pathlib import Path
 LIMIT = 9000
 
 RULES_RELPATH = "reference/plugin-rules.md"
-CONFIG_PATH = Path.home() / ".bitwize-music" / "config.yaml"
+CONFIG_PATH = Path.home() / ".krypt-music" / "config.yaml"
 ROOT_KEYS = ("content_root", "audio_root", "documents_root")
 
 POINTER = (
-    "The bitwize-music plugin is installed (AI music: albums, lyrics, Suno, "
+    "The krypt-music plugin is installed (AI music: albums, lyrics, Suno, "
     "mastering, release). This session is outside the music workspace set in "
-    "~/.bitwize-music/config.yaml, so the plugin's rules are not loaded. Before "
+    "~/.krypt-music/config.yaml, so the plugin's rules are not loaded. Before "
     "doing any music work here, read {rules} and follow it."
 )
 
 # No config, or a config that names no workspace folder: the plugin was
 # installed but never set up, so there is no workspace to be outside of.
 SETUP_POINTER = (
-    "The bitwize-music plugin is installed (AI music: albums, lyrics, Suno, "
-    "mastering, release) but not set up yet: ~/.bitwize-music/config.yaml is "
+    "The krypt-music plugin is installed (AI music: albums, lyrics, Suno, "
+    "mastering, release) but not set up yet: ~/.krypt-music/config.yaml is "
     "missing or names no workspace folder. If the user wants music work, suggest "
-    "/bitwize-music:configure (and /bitwize-music:setup for dependencies), and "
+    "/krypt-music:configure (and /krypt-music:setup for dependencies), and "
     "read {rules} first."
 )
 
@@ -191,8 +191,8 @@ def build_output(cwd: Path, config_text: str | None, root: Path, *, codex: bool 
         roots = workspace_roots(config_text) if config_text is not None else []
     except ValueError:
         return (
-            "The bitwize-music hook could not determine the workspace from "
-            f"~/.bitwize-music/config.yaml. Before music work, read {rules_path.as_posix()}."
+            "The krypt-music hook could not determine the workspace from "
+            f"~/.krypt-music/config.yaml. Before music work, read {rules_path.as_posix()}."
         )
     if not roots:
         return SETUP_POINTER.format(rules=rules_path.as_posix())
@@ -224,11 +224,11 @@ def main() -> int:
         root = Path(__file__).resolve().parent.parent if codex else plugin_root()
         output = build_output(session_cwd(stdin_text), config_text, root, codex=codex)
         if codex:
-            output = output.replace("/bitwize-music:", "$bitwize-music:")
+            output = output.replace("/krypt-music:", "$krypt-music:")
             # A pointer leads to the shared file, whose examples use Claude syntax.
             if "\n" not in output:
                 output += (
-                    " For music work, use $bitwize-music:<name> for skill calls and "
+                    " For music work, use $krypt-music:<name> for skill calls and "
                     f"see {root.as_posix()}/reference/runtime-compatibility.md for plugin paths."
                 )
         sys.stdout.write(output)

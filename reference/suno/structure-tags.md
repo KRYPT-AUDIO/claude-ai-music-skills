@@ -269,17 +269,17 @@ Two data points worth knowing: a launch-day test found v6's own description of a
 
 ## Related Skills
 
-- **`/bitwize-music:lyric-writer`** - Lyric writing with automatic section tagging
+- **`/krypt-music:lyric-writer`** - Lyric writing with automatic section tagging
   - Automatically adds section tags to lyrics
   - Uses tags from this reference guide
   - Ensures proper song structure
 
-- **`/bitwize-music:suno-engineer`** - Technical Suno prompting (v6.1 and the v6 family)
+- **`/krypt-music:suno-engineer`** - Technical Suno prompting (v6.1 and the v6 family)
   - Applies section tags correctly in lyrics boxes
   - Optimizes tag placement for generation results
   - Uses this guide as reference for tag selection
 
-- **`/bitwize-music:lyric-reviewer`** - Pre-generation QC
+- **`/krypt-music:lyric-reviewer`** - Pre-generation QC
   - Verifies section tags are present and correct
   - Checks for proper song structure
   - Ensures tags follow Suno best practices

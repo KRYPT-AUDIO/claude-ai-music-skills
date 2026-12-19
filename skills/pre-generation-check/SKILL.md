@@ -11,7 +11,7 @@ allowed-tools:
   - Read
   - Glob
   - Grep
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -62,7 +62,7 @@ The MCP tool behind this skill reports 8 blocking gates plus 3 advisories (Style
 ### Gate 1: Sources Verified
 - **Check**: Track's `Sources Verified` field is `Verified` (with or without a date, ✅ or bold allowed) or `N/A`
 - **Fail if**: anything else — `Pending`, `❌ Pending`, `Not verified`, `TBD`, `Verified, 2 still pending`
-- **Fix**: Run `/bitwize-music:verify-sources [album]` to walk through human source verification for pending tracks.
+- **Fix**: Run `/krypt-music:verify-sources [album]` to walk through human source verification for pending tracks.
 - **Severity**: BLOCKING — Never generate with unverified sources
 - **Skip if**: Track is not source-based (N/A is acceptable)
 
@@ -70,14 +70,14 @@ The MCP tool behind this skill reports 8 blocking gates plus 3 advisories (Style
 - **Check**: Lyrics Box is populated with actual lyrics (not template placeholders)
 - **Check**: No `[TODO]`, `[PLACEHOLDER]`, or template markers in lyrics
 - **Fail if**: Empty lyrics box or contains template text
-- **Fix**: Run `/bitwize-music:lyric-writer [track]` to write or complete the lyrics.
+- **Fix**: Run `/krypt-music:lyric-writer [track]` to write or complete the lyrics.
 - **Severity**: BLOCKING
 
 ### Gate 3: Pronunciation Resolved
 - **Check**: All entries in Pronunciation Notes table have phonetic spellings applied in the Lyrics Box
 - **Check**: No unresolved homographs (live, read, lead, wind, tear, bass, etc.)
 - **Fail if**: Pronunciation table entry not applied in lyrics, or homograph without phonetic fix
-- **Fix**: Run `/bitwize-music:pronunciation-specialist [track]` to scan and resolve pronunciation risks.
+- **Fix**: Run `/krypt-music:pronunciation-specialist [track]` to scan and resolve pronunciation risks.
 - **Severity**: BLOCKING — Suno cannot infer pronunciation from context
 
 ### Gate 4: Explicit Flag Set
@@ -93,14 +93,14 @@ The MCP tool behind this skill reports 8 blocking gates plus 3 advisories (Style
 - **Advisory (WARN, non-blocking)**: Style Box descriptor count — flags genuine bloat (>12 descriptors; trim duplicative synonym-piles). A focused ~10-descriptor box is fine — 4-7 is a starting heuristic, not a Suno rule.
 - **Advisory (WARN, non-blocking)**: Performance Cues — flags ≥2 structure tags with no per-section cues (`[Verse 1 - cold regal]`); bare tags are a common cause of flat, generic output
 - **Advisory (WARN, non-blocking)**: Generation Settings — the track's `### Generation Settings` table must record a catalog model (`v6.1`, `v6.1-wild`, `v6`, `v6-wild`, `v6-mini`, `Custom: <name>`) and **Variety Off**; at any higher Variety Suno rewrites the Style Box, so the descriptor checks above are meaningless. A PASS detail also notes when Max Mode is Off on a track targeting 2:30 or longer (Suno recommends it over two minutes; 2× credits). SKIP when the section is missing — add it from `templates/track.md`.
-- **Fix**: Style Box is created by suno-engineer, which is normally auto-invoked by lyric-writer. Run `/bitwize-music:suno-engineer [track]` to create the missing Style Box.
+- **Fix**: Style Box is created by suno-engineer, which is normally auto-invoked by lyric-writer. Run `/krypt-music:suno-engineer [track]` to create the missing Style Box.
 - **Severity**: BLOCKING
 
 ### Gate 6: Artist Names Cleared
 - **Check**: Style prompt does not contain real artist/band names
 - **Reference**: `${CLAUDE_PLUGIN_ROOT}/reference/suno/artist-blocklist.md`
 - **Fail if**: Any blocked artist name found in style prompt
-- **Fix**: Run `/bitwize-music:suno-engineer [track]` to regenerate the Style Box without artist names, or manually edit the Style Box to replace artist names with genre/style descriptors.
+- **Fix**: Run `/krypt-music:suno-engineer [track]` to regenerate the Style Box without artist names, or manually edit the Style Box to replace artist names with genre/style descriptors.
 - **Severity**: BLOCKING — Suno filters/blocks artist names
 
 ---

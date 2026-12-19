@@ -119,10 +119,10 @@ async def reset_mastering(
 async def cleanup_legacy_venvs(
     dry_run: bool = True,
 ) -> str:
-    """Detect and remove stale per-tool virtual environments from ~/.bitwize-music/.
+    """Detect and remove stale per-tool virtual environments from ~/.krypt-music/.
 
     Prior to 0.40.0, each tool had its own venv (mastering-env, promotion-env,
-    cloud-env). These are now consolidated into a single ~/.bitwize-music/venv/.
+    cloud-env). These are now consolidated into a single ~/.krypt-music/venv/.
 
     Default is dry_run=True: reports what would be removed.
     Set dry_run=False to actually delete the stale directories.
@@ -133,7 +133,7 @@ async def cleanup_legacy_venvs(
     Returns:
         JSON with per-directory status (found/not_found) and sizes
     """
-    tools_root = Path.home() / ".bitwize-music"
+    tools_root = Path.home() / ".krypt-music"
     results: dict[str, dict[str, Any]] = {}
 
     for dirname in _LEGACY_VENV_DIRS:
@@ -173,7 +173,7 @@ async def cleanup_legacy_venvs(
         "dry_run": dry_run,
         "stale_venvs_found": len(found),
         "results": results,
-        "note": "All tools now use ~/.bitwize-music/venv/ (unified venv).",
+        "note": "All tools now use ~/.krypt-music/venv/ (unified venv).",
     })
 
 

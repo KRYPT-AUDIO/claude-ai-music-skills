@@ -62,13 +62,13 @@ def _parse_requirements(path: Path) -> dict[str, str]:
 
 
 def _find_plugin_cache_dir() -> Path | None:
-    """Locate the Claude Code plugin cache directory for bitwize-music.
+    """Locate the Claude Code plugin cache directory for krypt-music.
 
-    Scans ``~/.claude/plugins/cache/bitwize-music/`` for versioned
+    Scans ``~/.claude/plugins/cache/krypt-music/`` for versioned
     subdirectories and returns the one with the highest version number.
     Returns ``None`` if no cache directory exists.
     """
-    cache_base = Path.home() / ".claude" / "plugins" / "cache" / "bitwize-music"
+    cache_base = Path.home() / ".claude" / "plugins" / "cache" / "krypt-music"
     if not cache_base.is_dir():
         return None
 
@@ -127,7 +127,7 @@ def _check_suno_mcp(runtime: Literal["claude", "codex"]) -> dict[str, Any]:
 
 
 def _directory_marketplace_root() -> Path | None:
-    """The folder Claude Code loads bitwize-music from directly, if it does.
+    """The folder Claude Code loads krypt-music from directly, if it does.
 
     A marketplace added from a local folder (``claude plugin marketplace add
     <path>``) is recorded in ``~/.claude/plugins/known_marketplaces.json`` with
@@ -140,7 +140,7 @@ def _directory_marketplace_root() -> Path | None:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return None
-    entry = data.get("bitwize-music") if isinstance(data, dict) else None
+    entry = data.get("krypt-music") if isinstance(data, dict) else None
     source = entry.get("source") if isinstance(entry, dict) else None
     if not isinstance(source, dict) or source.get("source") != "directory":
         return None
@@ -199,7 +199,7 @@ def _check_skill_registration(runtime: Literal["claude", "codex"] = "claude") ->
             "missing": [],
             "ghost": [],
             "message": (
-                f"Claude Code loads bitwize-music straight from {local_root}, so its "
+                f"Claude Code loads krypt-music straight from {local_root}, so its "
                 "skills are the ones in that folder; a restart picks up new ones."
             ),
         }
@@ -209,10 +209,10 @@ def _check_skill_registration(runtime: Literal["claude", "codex"] = "claude") ->
     if cache_dir is None:
         return {
             "status": "no_cache",
-            "message": "No Claude Code plugin cache found for bitwize-music",
+            "message": "No Claude Code plugin cache found for krypt-music",
             "source_count": len(source_skills),
             "fix_message": (
-                "Install or update the plugin: claude plugin update bitwize-music "
+                "Install or update the plugin: claude plugin update krypt-music "
                 "— or use --plugin-dir for local development"
             ),
         }
@@ -251,7 +251,7 @@ def _check_skill_registration(runtime: Literal["claude", "codex"] = "claude") ->
 
     if status == "stale":
         result["fix_message"] = (
-            "Plugin cache is stale — run: claude plugin update bitwize-music "
+            "Plugin cache is stale — run: claude plugin update krypt-music "
             "— or use --plugin-dir for local development"
         )
 
@@ -352,7 +352,7 @@ async def check_venv_health() -> str:
     if not venv_python_path.exists():
         return _safe_json({
             "status": "no_venv",
-            "message": "Venv not found at ~/.bitwize-music/venv",
+            "message": "Venv not found at ~/.krypt-music/venv",
         })
 
     assert _shared.PLUGIN_ROOT is not None
@@ -439,7 +439,7 @@ async def health_check(runtime: Literal["claude", "codex"] = "claude") -> str:
                         "fix": venv_raw.get("fix_command")})
     elif venv_status == "no_venv":
         checks.append({"name": "venv", "status": "fail",
-                        "detail": "Venv not found at ~/.bitwize-music/venv"})
+                        "detail": "Venv not found at ~/.krypt-music/venv"})
     else:
         checks.append({"name": "venv", "status": "fail",
                         "detail": venv_raw.get("message", venv_status)})
@@ -476,7 +476,7 @@ async def health_check(runtime: Literal["claude", "codex"] = "claude") -> str:
     album_collisions = state.get("album_collisions", [])
     if album_collisions:
         slugs = ", ".join(c.get("slug", "?") for c in album_collisions)
-        rename = "$bitwize-music:rename" if runtime == "codex" else "/bitwize-music:rename"
+        rename = "$krypt-music:rename" if runtime == "codex" else "/krypt-music:rename"
         fix = (f"Rename one album with {rename} or move its "
                "directory, then run rebuild_state.")
         collisions_raw: dict[str, Any] = {
@@ -558,7 +558,7 @@ def _check_config() -> dict[str, Any]:
 
 def _check_state_cache() -> dict[str, Any]:
     """Check state cache file integrity."""
-    cache_path = Path.home() / ".bitwize-music" / "cache" / "state.json"
+    cache_path = Path.home() / ".krypt-music" / "cache" / "state.json"
 
     if not cache_path.exists():
         return {"name": "state_cache", "status": "warn",

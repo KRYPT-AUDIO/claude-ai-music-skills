@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No test reads the developer's real ~/.bitwize-music/config.yaml.
+"""No test reads the developer's real ~/.krypt-music/config.yaml.
 
 CI has no config, so every test is written for that. A developer's real config
 (a mastering preset in their overrides folder, or the file merely existing)
@@ -25,9 +25,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
-REAL_CONFIG = Path.home() / ".bitwize-music" / "config.yaml"
-REAL_STATE = Path.home() / ".bitwize-music" / "cache" / "state.json"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
+REAL_CONFIG = Path.home() / ".krypt-music" / "config.yaml"
+REAL_STATE = Path.home() / ".krypt-music" / "cache" / "state.json"
 
 # Mock MCP SDK if not installed (same pattern as test_handlers_generation.py)
 try:

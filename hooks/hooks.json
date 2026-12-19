@@ -1,5 +1,5 @@
 {
-  "description": "bitwize-music plugin hooks: session rules and quality enforcement",
+  "description": "krypt-music plugin hooks: session rules and quality enforcement",
   "hooks": {
     "PostToolUse": [
       {

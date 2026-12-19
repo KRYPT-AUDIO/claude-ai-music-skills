@@ -1,6 +1,6 @@
 # Terminology Glossary
 
-Comprehensive reference for terms used in the bitwize-music plugin. Alphabetized within categories.
+Comprehensive reference for terms used in the krypt-music plugin. Alphabetized within categories.
 
 ---
 
@@ -8,14 +8,14 @@ Comprehensive reference for terms used in the bitwize-music plugin. Alphabetized
 
 | Term | Definition | Example |
 |------|------------|---------|
-| **Audio Root** | Directory where mastered audio files are stored. Mirrors the content structure with artist and genre folders. | `~/bitwize-music/audio/artists/bitwize/albums/electronic/sample-album/` |
-| **Config File** | The YAML configuration file that stores all paths and artist settings. Always located at `~/.bitwize-music/config.yaml`. | `paths.content_root: ~/bitwize-music` |
-| **Content Root** | Directory where albums, artists, research files, and markdown content live. Has genre-based folder structure. | `~/bitwize-music/artists/bitwize/albums/electronic/sample-album/` |
-| **Documents Root** | Directory for PDFs and primary source documents too large for git. Mirrors content root structure. | `~/bitwize-music/documents/artists/bitwize/albums/electronic/sample-album/` |
+| **Audio Root** | Directory where mastered audio files are stored. Mirrors the content structure with artist and genre folders. | `~/krypt-music/audio/artists/krypt/albums/electronic/sample-album/` |
+| **Config File** | The YAML configuration file that stores all paths and artist settings. Always located at `~/.krypt-music/config.yaml`. | `paths.content_root: ~/krypt-music` |
+| **Content Root** | Directory where albums, artists, research files, and markdown content live. Has genre-based folder structure. | `~/krypt-music/artists/krypt/albums/electronic/sample-album/` |
+| **Documents Root** | Directory for PDFs and primary source documents too large for git. Mirrors content root structure. | `~/krypt-music/documents/artists/krypt/albums/electronic/sample-album/` |
 | **Override** | User-created file that customizes plugin behavior without modifying plugin files. Survives plugin updates. | `{overrides}/CLAUDE.md`, `{overrides}/pronunciation-guide.md` |
-| **Plugin Root** | Directory where the plugin code lives. Contains skills, templates, reference docs, and tools. | `~/.claude/plugins/bitwize-music` |
-| **Skill** | A slash command that invokes specialized functionality. Each skill has its own SKILL.md documentation. | `/bitwize-music:lyric-writer`, `/bitwize-music:researcher` |
-| **Tools Root** | Directory for shared tools, virtual environments, and cache. Always at `~/.bitwize-music`. | `~/.bitwize-music/venv/` |
+| **Plugin Root** | Directory where the plugin code lives. Contains skills, templates, reference docs, and tools. | `~/.claude/plugins/krypt-music` |
+| **Skill** | A slash command that invokes specialized functionality. Each skill has its own SKILL.md documentation. | `/krypt-music:lyric-writer`, `/krypt-music:researcher` |
+| **Tools Root** | Directory for shared tools, virtual environments, and cache. Always at `~/.krypt-music`. | `~/.krypt-music/venv/` |
 
 ---
 
@@ -90,13 +90,13 @@ Comprehensive reference for terms used in the bitwize-music plugin. Alphabetized
 | Term | Definition | Example |
 |------|------------|---------|
 | **Citation** | Reference to a source with clickable URL. Required for all claims in true-story albums. | `[PBS Documentary](https://pbs.org/...)` |
-| **Document Hunter** | Skill for automated browser-based document search from free public archives using Playwright. | `/bitwize-music:document-hunter "SEC filing Tesla 2020"` |
+| **Document Hunter** | Skill for automated browser-based document search from free public archives using Playwright. | `/krypt-music:document-hunter "SEC filing Tesla 2020"` |
 | **Primary Source** | Direct evidence: court documents, official statements, subject's own words. Highest reliability. | Indictment, tweet from subject, press release |
 | **RESEARCH.md** | File in album directory containing detailed research notes and findings for true-story albums. | `{album}/RESEARCH.md` |
 | **Secondary Source** | Reporting about primary sources: journalism, analysis, Wikipedia summaries. Lower reliability. | News article, book about the event |
 | **Source Hierarchy** | Priority order for source trustworthiness: Court documents > Government > Journalism > News > Wikipedia. | Court docs carry more weight than news |
 | **SOURCES.md** | File in album directory listing all sources with URLs and verification status for true-story albums. | `{album}/SOURCES.md` |
-| **Specialized Researcher** | Domain-specific research skills for deep investigation: legal, gov, tech, journalism, security, financial, historical, biographical, primary-source, verifier. | `/bitwize-music:researchers-legal` |
+| **Specialized Researcher** | Domain-specific research skills for deep investigation: legal, gov, tech, journalism, security, financial, historical, biographical, primary-source, verifier. | `/krypt-music:researchers-legal` |
 | **Verification Status** | Whether a source has been confirmed by human review: Pending or Verified (with date). | `Status: Verified (2025-01-15)` |
 
 ---
@@ -148,13 +148,13 @@ Variables used in documentation that resolve from config:
 
 | Variable | Source | Example |
 |----------|--------|---------|
-| `{audio_root}` | `paths.audio_root` | `~/bitwize-music/audio` |
-| `{content_root}` | `paths.content_root` | `~/bitwize-music` |
-| `{documents_root}` | `paths.documents_root` | `~/bitwize-music/documents` |
-| `{overrides}` | `paths.overrides` | `~/bitwize-music/overrides` |
-| `{plugin_root}` | Location of plugin repo | `~/.claude/plugins/bitwize-music` |
-| `{tools_root}` | Always `~/.bitwize-music` | `~/.bitwize-music` |
-| `[artist]` | `artist.name` | `bitwize` |
+| `{audio_root}` | `paths.audio_root` | `~/krypt-music/audio` |
+| `{content_root}` | `paths.content_root` | `~/krypt-music` |
+| `{documents_root}` | `paths.documents_root` | `~/krypt-music/documents` |
+| `{overrides}` | `paths.overrides` | `~/krypt-music/overrides` |
+| `{plugin_root}` | Location of plugin repo | `~/.claude/plugins/krypt-music` |
+| `{tools_root}` | Always `~/.krypt-music` | `~/.krypt-music` |
+| `[artist]` | `artist.name` | `krypt` |
 | `[genre]` | Album's genre category | `electronic`, `rock`, `hip-hop` |
 | `[album]` | Album directory name | `sample-album`, `my-album` |
 

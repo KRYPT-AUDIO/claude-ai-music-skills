@@ -1,16 +1,16 @@
 # Skill Glossary
 
-Common terminology and frequently confused terms in the bitwize-music plugin.
+Common terminology and frequently confused terms in the krypt-music plugin.
 
 ---
 
 ## Core Concepts
 
 ### Skill
-A slash command that invokes specialized functionality. Skills are invoked with `/bitwize-music:skill-name`. Each skill has its own SKILL.md documentation in `${CLAUDE_PLUGIN_ROOT}/skills/[skill-name]/`.
+A slash command that invokes specialized functionality. Skills are invoked with `/krypt-music:skill-name`. Each skill has its own SKILL.md documentation in `${CLAUDE_PLUGIN_ROOT}/skills/[skill-name]/`.
 
 ### Content Root
-The directory where albums, artists, and research files live. Set in `paths.content_root`. Example: `~/music-projects/artists/bitwize/albums/...`
+The directory where albums, artists, and research files live. Set in `paths.content_root`. Example: `~/music-projects/artists/krypt/albums/...`
 
 ### Audio Root
 The directory where mastered audio files are stored. Set in `paths.audio_root`. Mirrors the content structure: `{audio_root}/artists/{artist}/albums/{genre}/{album}/`.
@@ -136,9 +136,9 @@ Variables used in documentation that resolve from config:
 | `{content_root}` | `paths.content_root` | `~/music-projects` |
 | `{audio_root}` | `paths.audio_root` | `~/music-projects/audio` |
 | `{documents_root}` | `paths.documents_root` | `~/music-projects/documents` |
-| `${CLAUDE_PLUGIN_ROOT}` | (location of plugin) | `~/.claude/plugins/bitwize-music` |
+| `${CLAUDE_PLUGIN_ROOT}` | (location of plugin) | `~/.claude/plugins/krypt-music` |
 | `{overrides}` | `paths.overrides` | `~/music-projects/overrides` |
-| `[artist]` | `artist.name` | `bitwize` |
+| `[artist]` | `artist.name` | `krypt` |
 
 ---
 

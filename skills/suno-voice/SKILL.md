@@ -1,12 +1,12 @@
 ---
 name: suno-voice
-description: Puts one of the user's saved Suno Voices on a track or a whole album so /bitwize-music:generate sings in it, takes it off again, lists the Voices on their Suno account, or gives them Suno's link to make a new one. Checks the Voice exists first; nothing is generated or charged. Use when the user says "use my <name> voice", "sing this album in <Voice>", "what voices do I have", "take the voice off track 3" or "make a new voice".
+description: Puts one of the user's saved Suno Voices on a track or a whole album so /krypt-music:generate sings in it, takes it off again, lists the Voices on their Suno account, or gives them Suno's link to make a new one. Checks the Voice exists first; nothing is generated or charged. Use when the user says "use my <name> voice", "sing this album in <Voice>", "what voices do I have", "take the voice off track 3" or "make a new voice".
 argument-hint: list | <album-name> [<track>] "<Voice name>" | <album-name> [<track>] --off | create
 model: sonnet
 effort: low
 allowed-tools:
   - Read
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__voices-list
   - mcp__suno__voices-start
@@ -18,13 +18,13 @@ allowed-tools:
 
 Work with the user's saved Suno Voices: list them, put one on a track or an album, take one off, or hand over Suno's link for making a new one.
 
-Nothing here generates or costs anything. The Voice sings at the next `/bitwize-music:generate` of the track, at that command's usual cost.
+Nothing here generates or costs anything. The Voice sings at the next `/krypt-music:generate` of the track, at that command's usual cost.
 
 ---
 
 # Suno Voice Skill
 
-A track sings in a saved Voice when the **Voice** row of its `## Cover / Voice Setup` block names it (`templates/track.md` § Voice Selection). `/bitwize-music:generate` reads that row and finds the Voice's id on the user's Suno account. Background: `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md` § Covers and Voices.
+A track sings in a saved Voice when the **Voice** row of its `## Cover / Voice Setup` block names it (`templates/track.md` § Voice Selection). `/krypt-music:generate` reads that row and finds the Voice's id on the user's Suno account. Background: `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md` § Covers and Voices.
 
 ## Step 1: Resolve
 
@@ -56,7 +56,7 @@ Your Voices on Suno (newest first):
 ## Step 4: Put a Voice on a Track or an Album
 
 1. **Find it.** `voices-list(query: <name>)`. Nothing → once more with `collection: "loved"`.
-2. **Choose.** One match, or one whose name is exactly the one asked for (ignoring case) → that Voice. Several otherwise → show their names and ask which. None → say it is not on their Suno account and show their Voices (Step 3) so they can pick one. They can also make one with `/bitwize-music:suno-voice create` — say so, but do not call `voices-start` unless they ask.
+2. **Choose.** One match, or one whose name is exactly the one asked for (ignoring case) → that Voice. Several otherwise → show their names and ask which. None → say it is not on their Suno account and show their Voices (Step 3) so they can pick one. They can also make one with `/krypt-music:suno-voice create` — say so, but do not call `voices-start` unless they ask.
 3. **Write it.** `set_track_voice(album_slug, voice, track_slug, saved_from, vocal_identity)`:
    - `voice`: the Voice's `name`. Use its `id` instead when another of their Voices has the same name, or when the Voice is a public one found by id, so `/generate` finds exactly this Voice.
    - `saved_from`: `https://suno.com/song/<root_clip_id>` when `voices-list` gave a `root_clip_id`.
@@ -64,7 +64,7 @@ Your Voices on Suno (newest first):
    - `track_slug`: empty for the whole album.
 4. **Report.**
    ```
-   Track 03 now sings in RTB. The next /bitwize-music:generate uses it
+   Track 03 now sings in RTB. The next /krypt-music:generate uses it
    (10 credits for two takes, as usual). Takes made earlier keep their voice.
    ```
    For an album, name the tracks it went on, and the instrumental tracks it skipped. An `error` (an instrumental track, an unknown track) → show it.

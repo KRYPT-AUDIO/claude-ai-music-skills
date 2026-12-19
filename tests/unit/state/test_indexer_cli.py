@@ -13,7 +13,7 @@ success, non-zero on documented failure paths) and the meaningful side effect
 Isolation: the autouse ``_isolate_state_cache`` fixture in tests/conftest.py
 redirects ``indexer.STATE_FILE`` / ``CACHE_DIR`` / ``LOCK_FILE`` to a per-test
 tmp dir, so ``read_state`` / ``write_state`` never touch the developer's real
-~/.bitwize-music cache. ``read_config`` is NOT redirected by that fixture, so
+~/.krypt-music cache. ``read_config`` is NOT redirected by that fixture, so
 tests that drive ``cmd_rebuild`` / ``cmd_update`` monkeypatch
 ``indexer.read_config`` explicitly rather than reading the real config.yaml.
 

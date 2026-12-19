@@ -36,7 +36,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # Mock MCP SDK if not installed (mirrors test_handlers_streaming.py)
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401

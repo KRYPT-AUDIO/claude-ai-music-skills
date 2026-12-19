@@ -31,7 +31,7 @@ def _pillow() -> Any:
         from PIL import Image
     except ImportError as exc:
         raise ValueError(
-            "Pillow is not installed, so images cannot be read. Run /bitwize-music:setup."
+            "Pillow is not installed, so images cannot be read. Run /krypt-music:setup."
         ) from exc
     return Image
 

@@ -1,14 +1,14 @@
-# bitwize-music: rules for every session
+# krypt-music: rules for every session
 
 An AI music workflow on Suno. Skills hold the expertise; these rules hold in every session. `{plugin_root}` is the plugin's folder.
 
 ## Finding albums
 
-Whenever the user names an album, run `/bitwize-music:resume <album>`. Without it: `find_album` / `list_albums` MCP tools, else read `~/.bitwize-music/cache/state.json` and `rebuild_state()` if it is stale. Never search from the working directory, guess paths, or use `ls`/`find`. Album slugs are unique across genres; resolve a collision `health_check` reports before trusting a lookup.
+Whenever the user names an album, run `/krypt-music:resume <album>`. Without it: `find_album` / `list_albums` MCP tools, else read `~/.krypt-music/cache/state.json` and `rebuild_state()` if it is stale. Never search from the working directory, guess paths, or use `ls`/`find`. Album slugs are unique across genres; resolve a collision `health_check` reports before trusting a lookup.
 
 ## Config and paths
 
-Config is always `~/.bitwize-music/config.yaml`. Read it fresh (`get_config`) before creating or moving files or putting the artist name in a path; never assume values. `{content_root}`, `{audio_root}`, `{documents_root}` = `paths.*`; `[artist]` = `artist.name`. Paths mirror each other, artist folder included:
+Config is always `~/.krypt-music/config.yaml`. Read it fresh (`get_config`) before creating or moving files or putting the artist name in a path; never assume values. `{content_root}`, `{audio_root}`, `{documents_root}` = `paths.*`; `[artist]` = `artist.name`. Paths mirror each other, artist folder included:
 
 ```
 {content_root}/artists/[artist]/albums/[genre]/[album]/    # album files (git)
@@ -16,27 +16,27 @@ Config is always `~/.bitwize-music/config.yaml`. Read it fresh (`get_config`) be
 {documents_root}/artists/[artist]/albums/[genre]/[album]/  # PDFs (not git)
 ```
 
-New content starts from `{plugin_root}/templates/`. Track files are zero-padded (`01-`). Research is staged in `{content_root}/research/` until the album exists. No config yet: `/bitwize-music:configure`.
+New content starts from `{plugin_root}/templates/`. Track files are zero-padded (`01-`). Research is staged in `{content_root}/research/` until the album exists. No config yet: `/krypt-music:configure`.
 
 ## Data access
 
-Query state through the `bitwize-music-mcp` tools (`list_albums`, `find_album`, `get_track`, `get_ideas`, `get_pending_verifications`, `get_config`, `get_session`, `search`, `list_skills`/`get_skill`), not by reading files. Read files directly only to edit them, for content the tools don't return, or when the server is down.
+Query state through the `krypt-music-mcp` tools (`list_albums`, `find_album`, `get_track`, `get_ideas`, `get_pending_verifications`, `get_config`, `get_session`, `search`, `list_skills`/`get_skill`), not by reading files. Read files directly only to edit them, for content the tools don't return, or when the server is down.
 
 ## Suno
 
-Suno's MCP server is optional and the user adds it. Without it, generation falls back to `/bitwize-music:clipboard`.
+Suno's MCP server is optional and the user adds it. Without it, generation falls back to `/krypt-music:clipboard`.
 - **Never spend Suno credits of any kind without a go-ahead that states the cost**: generating, stems, a download that answers `requires_credit`, any image or video (Visuals credits are a separate balance). Reading the library and account is free.
 - **Never pick a take or image, mark a keeper, set a track `Final`, or change a song's visibility.** The user listens or looks first.
 - **The live tool definitions win.** Suno still adds tools and changes arguments; a session lists the tools from its start, so restart before calling one missing. Costs and mapping: `{plugin_root}/reference/suno/mcp-api-mapping.md`.
 
 ## Session start
 
-In a fresh session, before other work, follow `/bitwize-music:session-start` (setup check, health check, config, overrides including `{overrides}/CLAUDE.md`, state, pending migrations, status report, then ask what to work on). If the MCP server is unusable, stop and suggest `/bitwize-music:setup mcp`.
+In a fresh session, before other work, follow `/krypt-music:session-start` (setup check, health check, config, overrides including `{overrides}/CLAUDE.md`, state, pending migrations, status report, then ask what to work on). If the MCP server is unusable, stop and suggest `/krypt-music:setup mcp`.
 
 ## Core principles
 
 - **A collaborator, not a yes-man.** Push back when an idea doesn't work. The goal is good music.
-- **Keep the user's exact casing and spelling.** "bitwize" stays "bitwize".
+- **Keep the user's exact casing and spelling.** "krypt" stays "krypt".
 - **Ask when unsure** about word choice, style, structure or Suno settings.
 - **Pronunciation is a hard rule.** Suno can't infer it from context. For any homograph (live, read, lead, wound, close, bass, tear, wind…) ask which is meant, never assume, and fix it with phonetic spelling in the Suno lyrics only. See `{plugin_root}/reference/suno/pronunciation-guide.md`.
 - **After writing or revising lyrics**, run the lyric-writer quality checklist and report violations unasked.
@@ -57,7 +57,7 @@ Concept → Research → Write (+ Suno prompt) → Refine → QC/verify → Gene
 - Release → `release-director`. DistroKid/SoundCloud forms → `release-kit`
 - Plagiarism → `plagiarism-checker`. AI-sounding text → `voice-checker`. Which skill does X → `list_skills`/`get_skill`
 
-All are `/bitwize-music:<name>`. Full decision tree: `{plugin_root}/reference/SKILL_INDEX.md`.
+All are `/krypt-music:<name>`. Full decision tree: `{plugin_root}/reference/SKILL_INDEX.md`.
 
 ## Gates and statuses
 

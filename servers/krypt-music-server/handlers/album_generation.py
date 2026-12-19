@@ -1,6 +1,6 @@
 """Album-wide generation — which tracks can be generated now, and what it would cost.
 
-/bitwize-music:generate works one track at a time. For a whole album the skill
+/krypt-music:generate works one track at a time. For a whole album the skill
 needs one picture before it asks for one go-ahead: the tracks that pass the
 pre-generation gates and map to a Suno request, the ones that are blocked and
 why, the ones that already have takes, and the credits the batch would spend.
@@ -98,7 +98,7 @@ async def _plan_track(
 async def get_album_generation_plan(album_slug: str) -> str:
     """Which tracks of an album can be generated now, and what the batch would cost.
 
-    /bitwize-music:generate uses this for a whole album: show the plan, get one
+    /krypt-music:generate uses this for a whole album: show the plan, get one
     go-ahead that names the number of calls and the credits, then generate the
     listed tracks one after another. A track is generated when it passes the
     pre-generation gates and get_generation_request can build its request;

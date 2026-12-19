@@ -9,8 +9,8 @@ pytestmark = pytest.mark.plugin
 DEPRECATED_TERMS = {
     'media_root': 'Use audio_root instead',
     'paths.media_root': 'Use paths.audio_root instead',
-    'config/paths.yaml': 'Config is now at ~/.bitwize-music/config.yaml',
-    'config/artist.md': 'Config is now at ~/.bitwize-music/config.yaml',
+    'config/paths.yaml': 'Config is now at ~/.krypt-music/config.yaml',
+    'config/artist.md': 'Config is now at ~/.krypt-music/config.yaml',
 }
 
 # Files that intentionally document deprecated terms

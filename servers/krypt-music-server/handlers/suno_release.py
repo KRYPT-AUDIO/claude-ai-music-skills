@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 _PLAYLIST_KEY = "suno_playlist"
 _PLAYLIST_COMMENT = (
-    "# Suno playlist of this album's approved takes; /bitwize-music:release-director fills it in"
+    "# Suno playlist of this album's approved takes; /krypt-music:release-director fills it in"
 )
 _PLAYLIST_BATCH = 100  # playlists-add-clips takes at most 100 songs per call
 _TEMPLATE_ALBUM_TITLES = frozenset({"", "[Album Title]"})
@@ -42,7 +42,7 @@ def _album_playlist(album: dict[str, Any]) -> dict[str, str] | None:
 async def get_suno_release_plan(album_slug: str) -> str:
     """The songs that belong in an album's Suno playlist, and what is still missing.
 
-    /bitwize-music:release-director reads this to build a playlist of the
+    /krypt-music:release-director reads this to build a playlist of the
     album's approved takes on suno.com, or to publish them — both only when the
     user asks. Each track contributes its keeper: the take its Suno Link names,
     or the one Generation Log row marked ✓ when the link is unset.

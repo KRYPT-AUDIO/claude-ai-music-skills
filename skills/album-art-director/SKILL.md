@@ -10,7 +10,7 @@ allowed-tools:
   - Write
   - Grep
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__image-create
   - mcp__suno__visuals-download
@@ -279,7 +279,7 @@ See [prompt-examples.md](prompt-examples.md) for complete examples per platform.
 
 ## Generating the Image with Codex
 
-Only when `get_album_art_plan` reports `generator: codex`. With `manual`, stop at the prompt: the user makes the image and files it with `/bitwize-music:import-art`.
+Only when `get_album_art_plan` reports `generator: codex`. With `manual`, stop at the prompt: the user makes the image and files it with `/krypt-music:import-art`.
 
 1. **Save the prompt first.** Write it to the album README's `### Image Prompt` block and set `**Platform**: Codex`. The tools read the prompt from there.
 2. **Get the user's approval of the prompt.** Show it, and change it until they are happy with it.
@@ -303,7 +303,7 @@ Only when `get_album_art_plan` reports `generator: suno`. Suno's image tool make
 1. **Save the prompt first.** Write it to the album README's `### Image Prompt` block and set `**Platform**: Suno`. The tools read the prompt from there.
 2. **Get the user's approval of the prompt.** Show it, and change it until they are happy with it.
 3. **Call `get_album_art_plan(album_slug)`.** If `ready` is false, tell the user each blocking problem and stop. Keep `suno.request`: the arguments for Suno's `image-create`.
-4. **Find Suno's tools.** Look for `image-create`, `visuals-wait` and `visuals-download` on a connected MCP server and load their definitions. Not there → say so and stop: either Suno's server is not connected (the setup command is in the reference doc), or this session started before Suno added the tools and needs a restart. The user can still make the image elsewhere and file it with `/bitwize-music:import-art`.
+4. **Find Suno's tools.** Look for `image-create`, `visuals-wait` and `visuals-download` on a connected MCP server and load their definitions. Not there → say so and stop: either Suno's server is not connected (the setup command is in the reference doc), or this session started before Suno added the tools and needs a restart. The user can still make the image elsewhere and file it with `/krypt-music:import-art`.
 5. **Price it. This spends nothing.** Call `image-create` with the keys of `suno.request` and `dry_run: true`. The answer carries `dry_run: true`, the exact price as `credits`, and the balance as `visuals_credits_remaining` (`account-usage` gives the balance too). If the tool no longer lists `dry_run`, refuses it, or answers without `dry_run: true`, stop and tell the user. Never drop `dry_run` to get the call through: without it the same call spends credits. The usual rule for an argument a tool rejects, drop it and retry, does not apply here.
 6. **State the cost and wait.** For example: "Two candidates from Suno for 50 Visuals credits. You have 450." If the price is more than the balance, say so and stop. Do not generate until the user says go.
 7. **Generate.** Call `image-create` with the keys of `suno.request` again, without `dry_run`, and with `idempotency_key: "{album_slug}/album-art/{UTC timestamp}"`. Keep the `id` it answers with, then call `visuals-wait(ids: <that id>)` and call it again while `status` is `processing`. Each ready take carries an `asset_id` and a `suno_url`.

@@ -2,7 +2,7 @@
 
 Comprehensive guide for getting the best results with Suno. Per-model detail (v6.1, v6.1-wild, v6, v6-wild, v6-mini, Custom Models) lives in [models.md](models.md).
 
-> **Related skills**: `/bitwize-music:suno-engineer` (interactive prompting), `/bitwize-music:pronunciation-specialist` (phonetic review)
+> **Related skills**: `/krypt-music:suno-engineer` (interactive prompting), `/krypt-music:pronunciation-specialist` (phonetic review)
 > **Related docs**: [pronunciation-guide.md](pronunciation-guide.md), [structure-tags.md](structure-tags.md), [voice-tags.md](voice-tags.md), [tips-and-tricks.md](tips-and-tricks.md)
 
 ---
@@ -665,17 +665,17 @@ crisp, warm, bright, deep, spacious
 
 ## Related Skills
 
-- **`/bitwize-music:suno-engineer`** - Technical Suno prompting expert (v6.1 and the v6 family)
+- **`/krypt-music:suno-engineer`** - Technical Suno prompting expert (v6.1 and the v6 family)
   - Uses this guide as reference
   - Constructs style prompts and genre tags
   - Optimizes prompts for best generation results
 
-- **`/bitwize-music:lyric-writer`** - Lyric writing with Suno formatting
+- **`/krypt-music:lyric-writer`** - Lyric writing with Suno formatting
   - Automatically formats lyrics with section tags
   - Prepares Suno-ready lyrics boxes
   - Applies pronunciation fixes for Suno
 
-- **`/bitwize-music:lyric-reviewer`** - Pre-generation QC gate
+- **`/krypt-music:lyric-reviewer`** - Pre-generation QC gate
   - Verifies lyrics follow Suno best practices
   - Checks section tags and structure
   - Ensures lyrics are ready for generation

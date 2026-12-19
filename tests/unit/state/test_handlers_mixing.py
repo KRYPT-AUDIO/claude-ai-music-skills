@@ -28,7 +28,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # Mock MCP SDK if not installed
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401
@@ -447,7 +447,7 @@ class TestAnalyzeMixIssues:
 
         `_get_stem_settings` merges `{overrides}/mix-presets.yaml` and,
         through `_resolve_master_click_thresholds`, the mastering genre
-        presets — both from the developer's real `~/.bitwize-music`
+        presets — both from the developer's real `~/.krypt-music`
         config. An assertion about a shipped default has to be told to
         ignore them (#553).
         """

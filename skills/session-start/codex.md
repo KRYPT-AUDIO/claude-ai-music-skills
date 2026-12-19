@@ -9,7 +9,7 @@ in the skill. A successful probe confirms that the SDK imports. On native
 Windows in PowerShell, use this command.
 
 ```powershell
-$venvPython = "$env:USERPROFILE\.bitwize-music\venv\Scripts\python.exe"
+$venvPython = "$env:USERPROFILE\.krypt-music\venv\Scripts\python.exe"
 if (Test-Path -LiteralPath $venvPython -PathType Leaf) {
     & $venvPython -c "import mcp.server.mcpserver" 2>$null
     if ($LASTEXITCODE -ne 0) { & $venvPython -c "import mcp.server.fastmcp" 2>$null }
@@ -17,8 +17,8 @@ if (Test-Path -LiteralPath $venvPython -PathType Leaf) {
 } else { "SDK unavailable" }
 ```
 
-If both imports fail, stop and recommend `$bitwize-music:setup mcp`. If
-the config is missing, recommend `$bitwize-music:configure` and wait for
+If both imports fail, stop and recommend `$krypt-music:setup mcp`. If
+the config is missing, recommend `$krypt-music:configure` and wait for
 the workspace paths before continuing.
 
 **Step 1.5.** Call `health_check(runtime="codex")` when MCP is connected.
@@ -43,7 +43,7 @@ is unavailable.
 directory (default `{content_root}/overrides`) for workflow overrides, and
 show the path of its `CLAUDE.md` if read.
 
-**Steps 4–6 when MCP is unavailable.** Read `~/.bitwize-music/cache/state.json`
+**Steps 4–6 when MCP is unavailable.** Read `~/.krypt-music/cache/state.json`
 for a read-only report if it is readable and its artist and content root match
 the current config. Use its ideas, albums, and session sections. Count pending
 source verifications using `sources_verified_cleared` on each cached track.
@@ -55,4 +55,4 @@ leave the workspace and cache untouched until MCP reconnects.
 **Report.** Report SDK readiness separately from the MCP connection and say
 whether state was loaded via MCP or cache, rebuilt, or unavailable. Name the
 skills in Step 7. For invocation examples, use the advertised name, such as
-`$bitwize-music:resume`, or point to the skill picker.
+`$krypt-music:resume`, or point to the skill picker.

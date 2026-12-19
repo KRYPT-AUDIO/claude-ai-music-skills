@@ -257,7 +257,7 @@ def _pending_clip_ids() -> set[str]:
 async def prune_takes_cache(dry_run: bool = True) -> str:
     """Clear audition copies that are no longer needed from the takes cache.
 
-    The cache (~/.bitwize-music/cache/takes) holds the MP3s that were
+    The cache (~/.krypt-music/cache/takes) holds the MP3s that were
     downloaded to audition takes in the terminal. A copy is kept while its
     take still awaits a decision — its track is Generated and no take is
     approved. Everything else goes: takes of tracks that have a keeper, copies

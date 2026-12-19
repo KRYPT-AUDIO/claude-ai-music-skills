@@ -10,7 +10,7 @@ allowed-tools:
   - Grep
   - WebSearch
   - WebFetch
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -33,12 +33,12 @@ You perform the 8-step session startup procedure that initializes a working sess
 Quick dependency check:
 
 ```bash
-~/.bitwize-music/venv/bin/python3 -c "import mcp.server.mcpserver" 2>/dev/null || ~/.bitwize-music/venv/bin/python3 -c "import mcp.server.fastmcp" 2>/dev/null && echo "MCP ready" || echo "MCP unusable"        # macOS/Linux/WSL
-~/.bitwize-music/venv/Scripts/python.exe -c "import mcp.server.mcpserver" 2>/dev/null || ~/.bitwize-music/venv/Scripts/python.exe -c "import mcp.server.fastmcp" 2>/dev/null && echo "MCP ready" || echo "MCP unusable" # Windows (Git Bash; cmd/PowerShell: %USERPROFILE%\.bitwize-music\venv\Scripts\python.exe)
+~/.krypt-music/venv/bin/python3 -c "import mcp.server.mcpserver" 2>/dev/null || ~/.krypt-music/venv/bin/python3 -c "import mcp.server.fastmcp" 2>/dev/null && echo "MCP ready" || echo "MCP unusable"        # macOS/Linux/WSL
+~/.krypt-music/venv/Scripts/python.exe -c "import mcp.server.mcpserver" 2>/dev/null || ~/.krypt-music/venv/Scripts/python.exe -c "import mcp.server.fastmcp" 2>/dev/null && echo "MCP ready" || echo "MCP unusable" # Windows (Git Bash; cmd/PowerShell: %USERPROFILE%\.krypt-music\venv\Scripts\python.exe)
 ```
 
-- If MCP unusable: **Stop immediately** and suggest: `/bitwize-music:setup mcp` (the SDK is missing or predates 1.28.1). Probe both server modules, never bare `import mcp`: 2.x serves `MCPServer` from `mcp.server.mcpserver` and 1.x serves `FastMCP` from `mcp.server.fastmcp`, and the server accepts either — but a bare `import mcp` succeeds even when neither module is present, reporting healthy on an install the server cannot boot on
-- If config missing (`~/.bitwize-music/config.yaml` doesn't exist): suggest `/bitwize-music:configure`
+- If MCP unusable: **Stop immediately** and suggest: `/krypt-music:setup mcp` (the SDK is missing or predates 1.28.1). Probe both server modules, never bare `import mcp`: 2.x serves `MCPServer` from `mcp.server.mcpserver` and 1.x serves `FastMCP` from `mcp.server.fastmcp`, and the server accepts either — but a bare `import mcp` succeeds even when neither module is present, reporting healthy on an install the server cannot boot on
+- If config missing (`~/.krypt-music/config.yaml` doesn't exist): suggest `/krypt-music:configure`
 - Don't proceed until setup is complete
 
 ## Step 1.5: Health Check
@@ -48,7 +48,7 @@ Use the `health_check` MCP tool (checks venv packages + skill registration + alb
 **Venv results** (from `result.venv`):
 - `status: "ok"` → continue silently
 - `status: "stale"` → warn with mismatches and fix command, continue session
-- `status: "no_venv"` → **stop** and suggest `/bitwize-music:setup`
+- `status: "no_venv"` → **stop** and suggest `/krypt-music:setup`
 - `status: "error"` → warn and continue
 
 **Skill registration results** (from `result.skills`):
@@ -58,7 +58,7 @@ Use the `health_check` MCP tool (checks venv packages + skill registration + alb
 
 **Album slug collision results** (from `result.collisions`):
 - `status: "ok"` → continue silently
-- `status: "collision"` → warn: list each slug with its kept and shadowed genres, show the fix (rename one album with `/bitwize-music:rename` or move its directory, then run `rebuild_state`), continue session
+- `status: "collision"` → warn: list each slug with its kept and shadowed genres, show the fix (rename one album with `/krypt-music:rename` or move its directory, then run `rebuild_state`), continue session
 
 ## Step 1.6: Suno MCP (optional)
 
@@ -69,7 +69,7 @@ Two facts decide the Suno line: whether a Suno MCP server is **connected** (a to
 - Missing, `reminder: true` → show how to add it, as its own short block after the Setup lines:
 
   ```
-  Suno: not connected. /bitwize-music:generate and /bitwize-music:listen need Suno's MCP server. Add it once:
+  Suno: not connected. /krypt-music:generate and /krypt-music:listen need Suno's MCP server. Add it once:
     claude mcp add --transport http suno https://api.suno.com/mcp
   then run /mcp and sign in. Add --scope user to have it in every project.
   (Hide this with generation.suno_mcp_reminder: false in your config.)
@@ -80,9 +80,9 @@ Two facts decide the Suno line: whether a Suno MCP server is **connected** (a to
 
 ## Step 2: Load Config
 
-Read `~/.bitwize-music/config.yaml`.
+Read `~/.krypt-music/config.yaml`.
 
-If missing, tell user to run `/bitwize-music:configure`.
+If missing, tell user to run `/krypt-music:configure`.
 
 ## Step 3: Load Overrides
 
@@ -102,7 +102,7 @@ Query state through the MCP tools rather than reading files:
 - `get_pending_verifications(summary_only=True)` — pending source verifications (count only)
 - `get_session` — the last session's context
 
-If a tool reports a missing or stale cache (or the cache is corrupted, has a schema mismatch, or the config changed), rebuild it with `rebuild_state()` and query again. Only when the MCP server is unavailable, read `~/.bitwize-music/cache/state.json` directly.
+If a tool reports a missing or stale cache (or the cache is corrupted, has a schema mismatch, or the config changed), rebuild it with `rebuild_state()` and query again. Only when the MCP server is unavailable, read `~/.krypt-music/cache/state.json` directly.
 
 ## Step 4.5: Check for Plugin Upgrades
 
@@ -145,7 +145,7 @@ parsed and sorted.
 
 ## Step 5: (Removed)
 
-Skill model checking is no longer part of session start. Skills use tier aliases (`opus`/`sonnet`/`haiku`) that auto-track the frontier model, and the test suite (`/bitwize-music:test`) enforces model/effort hygiene — so no manual model checking is needed when new Claude models are released.
+Skill model checking is no longer part of session start. Skills use tier aliases (`opus`/`sonnet`/`haiku`) that auto-track the frontier model, and the test suite (`/krypt-music:test`) enforces model/effort hygiene — so no manual model checking is needed when new Claude models are released.
 
 ## Step 6: Report From State Cache
 
@@ -178,21 +178,21 @@ Based on state, show ONE relevant tip:
 
 | Condition | Tip |
 |-----------|-----|
-| No albums exist | "Try `/bitwize-music:tutorial` to create your first album" |
-| Ideas exist but no albums | "You have album ideas! Use `/bitwize-music:album-ideas list` to review them" |
-| In-progress albums exist | "Resume where you left off: `/bitwize-music:resume <album-name>`" |
+| No albums exist | "Try `/krypt-music:tutorial` to create your first album" |
+| Ideas exist but no albums | "You have album ideas! Use `/krypt-music:album-ideas list` to review them" |
+| In-progress albums exist | "Resume where you left off: `/krypt-music:resume <album-name>`" |
 | Overrides loaded | "Custom overrides loaded from {overrides}/" |
 | Overrides missing | "Customize your workflow with override files — see `/reference/overrides/`" |
-| Pending verifications | "Source verification needed before generation can proceed — run `/bitwize-music:verify-sources`" |
+| Pending verifications | "Source verification needed before generation can proceed — run `/krypt-music:verify-sources`" |
 
 Also show one random general tip (rotate through these):
 - "Ask 'what should I do next?' for workflow guidance"
-- "Use `/bitwize-music:resume` to quickly jump back into an album"
+- "Use `/krypt-music:resume` to quickly jump back into an album"
 - "The researcher skill coordinates 10 specialized sub-skills for deep research"
 - "Check pronunciation before generating — Suno can't infer from context"
-- "Use `/bitwize-music:clipboard` to copy lyrics/prompts for Suno"
-- "With Suno's MCP server connected, `/bitwize-music:generate` makes the track from here and `/bitwize-music:listen` opens the takes for you"
-- "Master your audio with `/bitwize-music:mastering-engineer` for professional results"
+- "Use `/krypt-music:clipboard` to copy lyrics/prompts for Suno"
+- "With Suno's MCP server connected, `/krypt-music:generate` makes the track from here and `/krypt-music:listen` opens the takes for you"
+- "Master your audio with `/krypt-music:mastering-engineer` for professional results"
 
 ## Step 8: Ask
 

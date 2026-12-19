@@ -12,7 +12,7 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task

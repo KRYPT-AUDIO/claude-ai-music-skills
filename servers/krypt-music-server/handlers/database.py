@@ -40,7 +40,7 @@ def _get_db_connection() -> tuple[Any, str | None]:
     if db_config is None:
         return None, _safe_json({
             "error": "Database not configured or not enabled. "
-                     "Add a 'database:' section to ~/.bitwize-music/config.yaml"
+                     "Add a 'database:' section to ~/.krypt-music/config.yaml"
         })
 
     try:

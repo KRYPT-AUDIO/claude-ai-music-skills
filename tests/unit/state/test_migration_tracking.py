@@ -72,7 +72,7 @@ def _make_plugin_root(tmp_path, version, migration_versions):
     root = tmp_path / "plugin"
     (root / ".claude-plugin").mkdir(parents=True)
     (root / ".claude-plugin" / "plugin.json").write_text(
-        json.dumps({"name": "bitwize-music", "version": version})
+        json.dumps({"name": "krypt-music", "version": version})
     )
     mdir = root / "migrations"
     mdir.mkdir()

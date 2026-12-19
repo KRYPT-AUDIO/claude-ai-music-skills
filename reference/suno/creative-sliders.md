@@ -2,7 +2,7 @@
 
 Deep-dive guide to Suno's Creative Sliders — **Weirdness**, **Style Influence**, **Audio Influence**, and **Variety** with its **Personalize** toggle — including per-slider behavior, genre starting points, interaction effects, and when to reach for a slider vs. rewrite the style prompt. **Max Mode** is a toggle, not a slider, and is covered at the end.
 
-> **Related skills**: `/bitwize-music:suno-engineer` (constructs prompts and picks slider settings)
+> **Related skills**: `/krypt-music:suno-engineer` (constructs prompts and picks slider settings)
 > **Related docs**: [best-practices.md](best-practices.md#creative-sliders) (this file expands the brief Creative Sliders table there), [tips-and-tricks.md](tips-and-tricks.md), [genre-list.md](genre-list.md)
 
 ---
@@ -171,12 +171,12 @@ The single most useful habit: diagnose whether a bad result is a **prompt proble
 
 ## Related Skills
 
-- **`/bitwize-music:suno-engineer`** — Technical Suno prompting expert (v6.1 and the v6 family)
+- **`/krypt-music:suno-engineer`** — Technical Suno prompting expert (v6.1 and the v6 family)
   - Chooses slider settings alongside the style prompt
   - Diagnoses prompt-vs-slider issues on regeneration
   - Uses this guide as reference
 
-- **`/bitwize-music:lyric-reviewer`** — Pre-generation QC gate
+- **`/krypt-music:lyric-reviewer`** — Pre-generation QC gate
   - Confirms the prompt is ready before slider tuning matters
 
 ## See Also
