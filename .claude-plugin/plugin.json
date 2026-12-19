@@ -1,9 +1,10 @@
 {
-  "name": "bitwize-music",
+  "name": "krypt-music",
   "description": "AI music generation workflow for Suno - album concepts, lyrics, prompts, mastering, release",
   "version": "0.108.0",
   "author": {
-    "name": "bitwize-music"
+    "name": "KRYPT-AUDIO",
+    "url": "https://github.com/KRYPT-AUDIO"
   },
   "repository": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills",
   "homepage": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills#readme",

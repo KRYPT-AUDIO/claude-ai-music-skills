@@ -148,7 +148,7 @@ def _collision_warning(state: dict[str, Any], slug: str) -> dict[str, Any] | Non
                 f"Album slug '{slug}' exists under multiple genres — showing "
                 f"the '{kept.get('genre', '?')}' album; shadowed: "
                 f"{shadowed_desc}. Rename one album with "
-                f"/bitwize-music:rename or move its directory, then run "
+                f"/krypt-music:rename or move its directory, then run "
                 f"rebuild_state."
             ),
         }
@@ -282,7 +282,7 @@ async def list_albums(status_filter: str = "") -> str:
         response["warning"] = (
             f"{len(collisions)} album slug collision(s) detected ({slugs}) — "
             f"shadowed albums are hidden from this list. Rename one album "
-            f"with /bitwize-music:rename or move its directory, then run "
+            f"with /krypt-music:rename or move its directory, then run "
             f"rebuild_state."
         )
 
@@ -447,7 +447,7 @@ async def rebuild_state() -> str:
         result["collisions"] = collisions
         result["warning"] = (
             f"{len(collisions)} album slug collision(s) detected ({slugs}). "
-            f"Rename one album with /bitwize-music:rename or move its "
+            f"Rename one album with /krypt-music:rename or move its "
             f"directory, then run rebuild_state."
         )
     return _safe_json(result)
@@ -468,7 +468,7 @@ async def get_config(require_current: bool = False) -> str:
         # StateCache keeps the previous workspace if a config refresh fails.
         raw = read_config()
         if raw is None:
-            return _safe_json({"error": "Cannot read or parse ~/.bitwize-music/config.yaml."})
+            return _safe_json({"error": "Cannot read or parse ~/.krypt-music/config.yaml."})
         for section, key in (
             ("artist", "name"), ("paths", "content_root"),
             ("paths", "audio_root"), ("paths", "documents_root"),
@@ -476,7 +476,7 @@ async def get_config(require_current: bool = False) -> str:
             fields = raw.get(section)
             value = fields.get(key) if isinstance(fields, dict) else None
             if not isinstance(value, str) or not value.strip():
-                return _safe_json({"error": f"Set {section}.{key} in ~/.bitwize-music/config.yaml."})
+                return _safe_json({"error": f"Set {section}.{key} in ~/.krypt-music/config.yaml."})
         expected = build_config_section(raw)
 
     state = _shared.cache.get_state()
@@ -1097,7 +1097,7 @@ async def update_track_field(
                     f"Cannot skip to 'In Progress' — this track's sources are not "
                     f"verified (Sources Verified: {sources_value}) and the album keeps "
                     f"research. Go through 'Sources Pending' → 'Sources Verified' "
-                    f"(/bitwize-music:verify-sources), set Sources Verified to N/A if "
+                    f"(/krypt-music:verify-sources), set Sources Verified to N/A if "
                     f"the track has no sources, or use force=True to override."
                 ),
             })
@@ -1156,8 +1156,8 @@ async def update_track_field(
                 return _safe_json({
                     "error": "Cannot mark track as 'Final' — no keeper marked ✓ in "
                              "its Generation Log. The user picks the keeper: listen "
-                             "to the takes (/bitwize-music:listen), mark the chosen "
-                             "row ✓ in the Rating column (/bitwize-music:generate "
+                             "to the takes (/krypt-music:listen), mark the chosen "
+                             "row ✓ in the Rating column (/krypt-music:generate "
                              "logs takes), then set Final. Use force=True only to "
                              "override.",
                 })

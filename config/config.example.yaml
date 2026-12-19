@@ -1,5 +1,5 @@
 # =============================================================================
-# bitwize-music Plugin Configuration
+# krypt-music Plugin Configuration
 # =============================================================================
 #
 # QUICK START — Only 4 required fields:
@@ -12,18 +12,18 @@
 #     documents_root: "~/music-projects/documents"
 #
 # That's it! Everything else below is optional. Copy this file to
-# ~/.bitwize-music/config.yaml and fill in the four fields above.
+# ~/.krypt-music/config.yaml and fill in the four fields above.
 #
 # =============================================================================
 #
 # SETUP:
-#   mkdir -p ~/.bitwize-music
-#   cp config/config.example.yaml ~/.bitwize-music/config.yaml
-#   # Edit ~/.bitwize-music/config.yaml with your settings
+#   mkdir -p ~/.krypt-music
+#   cp config/config.example.yaml ~/.krypt-music/config.yaml
+#   # Edit ~/.krypt-music/config.yaml with your settings
 #
-# Or use the interactive setup: /bitwize-music:configure
+# Or use the interactive setup: /krypt-music:configure
 #
-# WHY ~/.bitwize-music/?
+# WHY ~/.krypt-music/?
 #   - Survives plugin updates (your config is never overwritten)
 #   - Same location whether you cloned the repo or installed as plugin
 #   - Easy to backup and version control separately
@@ -54,18 +54,18 @@ artist:
   # Your artist or project name. Used in directory paths.
   #
   # IMPORTANT:
-  #   - Case-sensitive: "bitwize" and "Bitwize" create different folders
+  #   - Case-sensitive: "krypt" and "Krypt" create different folders
   #   - Use lowercase-with-hyphens for consistency: "my-band" not "My Band"
   #   - No spaces - use hyphens: "dj-shadow-clone" not "dj shadow clone"
   #
   # Examples:
-  #   name: "bitwize"           # Solo artist
+  #   name: "krypt"           # Solo artist
   #   name: "the-synthetics"    # Band name
   #   name: "dj-neon"           # DJ alias
   #
   # Creates paths like:
-  #   {content_root}/artists/bitwize/albums/electronic/my-album/
-  #   {audio_root}/artists/bitwize/albums/{genre}/my-album/
+  #   {content_root}/artists/krypt/albums/electronic/my-album/
+  #   {audio_root}/artists/krypt/albums/{genre}/my-album/
   #
   name: "your-artist-name"
 
@@ -130,7 +130,7 @@ artist:
   # ---------------------------
   # Your real name, for songwriter credits: DistroKid asks for it on every
   # track, and SoundCloud has a Composer field. Used by
-  # /bitwize-music:release-kit. Kept here, out of the content repo.
+  # /krypt-music:release-kit. Kept here, out of the content repo.
   #
   # legal_name: "Your Legal Name"
 
@@ -148,29 +148,29 @@ artist:
 #
 # IMPORTANT: All paths mirror the content structure with artists/[artist]/albums/[genre]/
 # Wrong: {audio_root}/my-album/
-# Right: {audio_root}/artists/bitwize/albums/hip-hop/my-album/
+# Right: {audio_root}/artists/krypt/albums/hip-hop/my-album/
 #
 # Examples: workspace paths by platform
 #
 # macOS:
-#   content_root: "~/Music/bitwize-music"
-#   audio_root: "~/Music/bitwize-music/audio"
-#   documents_root: "~/Documents/bitwize-music"
+#   content_root: "~/Music/krypt-music"
+#   audio_root: "~/Music/krypt-music/audio"
+#   documents_root: "~/Documents/krypt-music"
 #
 # Linux:
-#   content_root: "~/music/bitwize-music"
-#   audio_root: "~/music/bitwize-music/audio"
-#   documents_root: "~/documents/bitwize-music"
+#   content_root: "~/music/krypt-music"
+#   audio_root: "~/music/krypt-music/audio"
+#   documents_root: "~/documents/krypt-music"
 #
 # WSL (Windows Subsystem for Linux):
-#   content_root: "/mnt/c/Users/YourName/Music/bitwize-music"
-#   audio_root: "/mnt/c/Users/YourName/Music/bitwize-music/audio"
-#   documents_root: "/mnt/c/Users/YourName/Documents/bitwize-music"
+#   content_root: "/mnt/c/Users/YourName/Music/krypt-music"
+#   audio_root: "/mnt/c/Users/YourName/Music/krypt-music/audio"
+#   documents_root: "/mnt/c/Users/YourName/Documents/krypt-music"
 #
 # Shared location (all in one folder):
-#   content_root: "~/bitwize-music"
-#   audio_root: "~/bitwize-music/audio"
-#   documents_root: "~/bitwize-music/documents"
+#   content_root: "~/krypt-music"
+#   audio_root: "~/krypt-music/audio"
+#   documents_root: "~/krypt-music/documents"
 
 paths:
   # ---------------------------
@@ -220,7 +220,7 @@ paths:
   #
   # COMMON MISTAKE: Using a flat path without the full structure!
   #   Wrong path: ~/music-projects/audio/my-album/
-  #   Right path: ~/music-projects/audio/artists/bitwize/albums/{genre}/my-album/
+  #   Right path: ~/music-projects/audio/artists/krypt/albums/{genre}/my-album/
   #
   # Size considerations:
   #   - Each mastered WAV: ~50-100 MB
@@ -268,7 +268,7 @@ paths:
   # ideas_file [optional]
   # ---------------------------
   # File for tracking album concepts before creating album directories.
-  # Managed by /bitwize-music:album-ideas skill.
+  # Managed by /krypt-music:album-ideas skill.
   #
   # Default (if omitted): {content_root}/IDEAS.md
   # Example: ideas_file: "~/music-projects/ideas/backlog.md"
@@ -281,11 +281,11 @@ paths:
   # ---------------------------
   # tools_root (automatic)
   # ---------------------------
-  # Always ~/.bitwize-music (where this config lives).
+  # Always ~/.krypt-music (where this config lives).
   # Contains shared tools, not user-configurable.
   #
   # Structure:
-  #   ~/.bitwize-music/
+  #   ~/.krypt-music/
   #   ├── config.yaml       # This file
   #   ├── venv/             # Python venv for plugin tools
   #   └── cache/            # Temporary files
@@ -326,7 +326,7 @@ urls:
 # =============================================================================
 # RELEASE [optional]
 # =============================================================================
-# Your standard answers for upload forms, used by /bitwize-music:release-kit.
+# Your standard answers for upload forms, used by /krypt-music:release-kit.
 
 # release:
 #   # What you tick on DistroKid's AI question, word for word as you want it
@@ -358,7 +358,7 @@ generation:
   #   soundraw - SoundRaw
   #
   # Each service has dedicated reference docs in /reference/{service}/
-  # and a specialized skill: /bitwize-music:{service}-engineer
+  # and a specialized skill: /krypt-music:{service}-engineer
   #
   service: suno
 
@@ -427,7 +427,7 @@ generation:
   # ---------------------------
   # listen_mode [optional]
   # ---------------------------
-  # How /bitwize-music:listen auditions Suno takes by default.
+  # How /krypt-music:listen auditions Suno takes by default.
   #
   # Default (if omitted): browser
   #
@@ -446,7 +446,7 @@ generation:
   #                    WAV import of that song, are free.
   #
   # Any of them can be chosen for one run:
-  #   /bitwize-music:listen <album> <track> --browser | --iterm2 | --terminal
+  #   /krypt-music:listen <album> <track> --browser | --iterm2 | --terminal
   #
   # listen_mode: browser
 
@@ -469,7 +469,7 @@ generation:
   # says so. Not iTerm2: for panes, use listen_mode: iterm2_browser.
   #
   # One run can name another:
-  #   /bitwize-music:listen <album> <track> --browser Safari
+  #   /krypt-music:listen <album> <track> --browser Safari
   #
   # listen_browser: default
 
@@ -490,7 +490,7 @@ generation:
   # ---------------------------
   # studio_browser [optional]
   # ---------------------------
-  # The browser /bitwize-music:import-audio --from-suno opens Suno Studio in
+  # The browser /krypt-music:import-audio --from-suno opens Suno Studio in
   # once your download credits run out (Studio comes with Premier). You select
   # the song's whole waveform there and click Download .WAV; the skill picks
   # the file up from your Downloads folder.
@@ -501,11 +501,11 @@ generation:
   # shows it (Firefox, Google Chrome, Safari...) or a path to one.
   # If it can't be opened, the default browser opens instead and the skill
   # says so. iTerm2 is refused: its browser can't save Studio's downloads.
-  # This doesn't change how /bitwize-music:listen opens takes: that stays
+  # This doesn't change how /krypt-music:listen opens takes: that stays
   # listen_mode, and iterm2_browser panes work fine for listening.
   #
   # One run can name another:
-  #   /bitwize-music:import-audio --from-suno <album> <track> --browser Safari
+  #   /krypt-music:import-audio --from-suno <album> <track> --browser Safari
   #
   # studio_browser: Firefox
 
@@ -524,7 +524,7 @@ generation:
   # ---------------------------
   # suno_workspaces [optional]
   # ---------------------------
-  # With Suno's MCP server connected, /bitwize-music:generate files each
+  # With Suno's MCP server connected, /krypt-music:generate files each
   # album's takes in a Suno workspace of its own, created at the album's first
   # generation and recorded in the album README. Stems from a split go there
   # too. Set to false to leave songs loose in My Songs instead.
@@ -536,11 +536,11 @@ generation:
   # ---------------------------
   # take_check [optional]
   # ---------------------------
-  # After /bitwize-music:generate makes two takes, ask Suno's listening agent
+  # After /krypt-music:generate makes two takes, ask Suno's listening agent
   # whether each one sings the lyrics as written and matches the tempo, voice
   # and exclusions, and show a short report while you listen. Free; takes
   # about a minute; advisory only. Set to false to skip it; you can still run
-  # /bitwize-music:check-take yourself.
+  # /krypt-music:check-take yourself.
   #
   # Default (if omitted): true
   #
@@ -563,7 +563,7 @@ generation:
 # =============================================================================
 # PROMO VIDEOS [optional]
 # =============================================================================
-# Settings for /bitwize-music:promo-director skill.
+# Settings for /krypt-music:promo-director skill.
 # Generate 15-second vertical videos (9:16) for social media.
 #
 # REQUIREMENTS:
@@ -635,7 +635,7 @@ generation:
 # =============================================================================
 # SHEET MUSIC [optional]
 # =============================================================================
-# Settings for /bitwize-music:sheet-music-publisher skill.
+# Settings for /krypt-music:sheet-music-publisher skill.
 # Convert audio to sheet music and create songbooks.
 #
 # REQUIREMENTS:
@@ -678,7 +678,7 @@ sheet_music:
   # Default (if omitted): auto-detected from urls section
   #
   # Examples:
-  #   footer_url: "https://www.bitwizemusic.com"
+  #   footer_url: "https://www.example.com"
   #   footer_url: "https://your-artist.com"
   #
   # footer_url: "https://www.your-website.com"
@@ -687,7 +687,7 @@ sheet_music:
 # =============================================================================
 # ALBUM ART [optional]
 # =============================================================================
-# Settings for /bitwize-music:album-art-director.
+# Settings for /krypt-music:album-art-director.
 # The art director always designs the cover and writes the image prompt.
 # This section decides who turns that prompt into a picture.
 #
@@ -702,7 +702,7 @@ artwork:
   # Options:
   #   manual - You do. Take the prompt to the image tool you use (ChatGPT,
   #            Midjourney, ...), download the result, and file it with
-  #            /bitwize-music:import-art.
+  #            /krypt-music:import-art.
   #   codex  - Your installed Codex CLI does, with its built-in image tool.
   #            The plugin saves the candidates beside the album's audio, opens
   #            them for you to look at, and files the one you choose.
@@ -770,7 +770,7 @@ artwork:
 # =============================================================================
 # CLOUD STORAGE [optional]
 # =============================================================================
-# Settings for /bitwize-music:cloud-uploader skill.
+# Settings for /krypt-music:cloud-uploader skill.
 # Upload promo videos and assets to cloud storage for sharing.
 #
 # SUPPORTED PROVIDERS:
@@ -944,12 +944,12 @@ artwork:
 #   # level: "debug"
 #
 #   # ---------------------------
-#   # file [optional, default: "~/.bitwize-music/logs/debug.log"]
+#   # file [optional, default: "~/.krypt-music/logs/debug.log"]
 #   # ---------------------------
 #   # Path to the log file. Supports ~ for home directory.
 #   # The directory is auto-created if it doesn't exist.
 #   #
-#   # file: "~/.bitwize-music/logs/debug.log"
+#   # file: "~/.krypt-music/logs/debug.log"
 #
 #   # ---------------------------
 #   # max_size_mb [optional, default: 5]
@@ -1138,22 +1138,22 @@ artwork:
 # Good for: Power users, multiple release targets
 #
 # artist:
-#   name: "bitwize"
+#   name: "krypt"
 #   genres: ["electronic", "hip-hop", "industrial"]
 #   style: "dark industrial electronic with aggressive vocals and cyberpunk themes"
 #
 # paths:
-#   content_root: "~/bitwize-music"
-#   audio_root: "~/bitwize-music/audio"
-#   documents_root: "~/bitwize-music/documents"
-#   overrides: "~/bitwize-music/overrides"
-#   ideas_file: "~/bitwize-music/IDEAS.md"
+#   content_root: "~/krypt-music"
+#   audio_root: "~/krypt-music/audio"
+#   documents_root: "~/krypt-music/documents"
+#   overrides: "~/krypt-music/overrides"
+#   ideas_file: "~/krypt-music/IDEAS.md"
 #
 # urls:
-#   soundcloud: "https://soundcloud.com/bitwize"
+#   soundcloud: "https://soundcloud.com/krypt"
 #   spotify: "https://open.spotify.com/artist/abc123"
-#   bandcamp: "https://bitwize.bandcamp.com"
-#   twitter: "https://x.com/bitwize"
+#   bandcamp: "https://krypt.bandcamp.com"
+#   twitter: "https://x.com/krypt"
 #
 # generation:
 #   service: suno

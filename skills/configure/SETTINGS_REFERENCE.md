@@ -7,7 +7,7 @@ Quick lookup for all configuration options. Full documentation: [${CLAUDE_PLUGIN
 ## Config File Location
 
 ```
-~/.bitwize-music/config.yaml
+~/.krypt-music/config.yaml
 ```
 
 ---
@@ -16,7 +16,7 @@ Quick lookup for all configuration options. Full documentation: [${CLAUDE_PLUGIN
 
 | Setting | Description | Example |
 |---------|-------------|---------|
-| `artist.name` | Your artist/project name | `"bitwize"` |
+| `artist.name` | Your artist/project name | `"krypt"` |
 | `paths.content_root` | Albums, artists, research | `"~/music-projects"` |
 | `paths.audio_root` | Mastered audio output | `"~/music-projects/audio"` |
 | `paths.documents_root` | PDFs, primary sources | `"~/music-projects/documents"` |
@@ -69,7 +69,7 @@ Currently only Suno is supported.
 
 ### Promo Videos (`promotion:`)
 
-For `/bitwize-music:promo-director`:
+For `/krypt-music:promo-director`:
 
 | Setting | Description | Default |
 |---------|-------------|---------|
@@ -82,7 +82,7 @@ For `/bitwize-music:promo-director`:
 
 ### Sheet Music (`sheet_music:`)
 
-For `/bitwize-music:sheet-music-publisher`:
+For `/krypt-music:sheet-music-publisher`:
 
 | Setting | Description | Default |
 |---------|-------------|---------|
@@ -93,7 +93,7 @@ For `/bitwize-music:sheet-music-publisher`:
 
 ### Cloud Storage (`cloud:`)
 
-For `/bitwize-music:cloud-uploader`:
+For `/krypt-music:cloud-uploader`:
 
 | Setting | Description |
 |---------|-------------|
@@ -109,16 +109,16 @@ Provider-specific keys documented in [${CLAUDE_PLUGIN_ROOT}/reference/cloud/setu
 
 ```bash
 # Show current config
-/bitwize-music:configure show
+/krypt-music:configure show
 
 # Edit a specific setting
-/bitwize-music:configure edit
+/krypt-music:configure edit
 
 # Validate config for issues
-/bitwize-music:configure validate
+/krypt-music:configure validate
 
 # Start fresh
-/bitwize-music:configure reset
+/krypt-music:configure reset
 ```
 
 ---

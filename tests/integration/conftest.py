@@ -5,8 +5,8 @@ REAL services. They are double-gated so the normal suite and the 3-OS matrix
 collect-and-skip without any services present:
 
   * every test module carries ``pytestmark = [pytest.mark.integration,
-    pytest.mark.skipif(not BITWIZE_INTEGRATION, ...)]``; and
-  * the CI ``integration`` job is the only place ``BITWIZE_INTEGRATION`` is set.
+    pytest.mark.skipif(not KRYPT_INTEGRATION, ...)]``; and
+  * the CI ``integration`` job is the only place ``KRYPT_INTEGRATION`` is set.
 
 Nothing here connects to a service or imports psycopg2/boto3 at import time —
 all heavyweight imports happen inside fixtures, which only run for a test that
@@ -28,7 +28,7 @@ import pytest
 # ``from handlers import database`` (same as the unit suite). Put it on the
 # path once, at collection time — cheap and side-effect free.
 REPO_ROOT = Path(__file__).resolve().parents[2]
-_SERVER_DIR = REPO_ROOT / "servers" / "bitwize-music-server"
+_SERVER_DIR = REPO_ROOT / "servers" / "krypt-music-server"
 if str(_SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(_SERVER_DIR))
 
@@ -38,9 +38,9 @@ def pg_env() -> dict[str, Any]:
     return {
         "host": os.getenv("PGHOST", "localhost"),
         "port": int(os.getenv("PGPORT", "5432")),
-        "name": os.getenv("PGDATABASE", "bitwize_test"),
-        "user": os.getenv("PGUSER", "bitwize"),
-        "password": os.getenv("PGPASSWORD", "bitwize"),
+        "name": os.getenv("PGDATABASE", "krypt_test"),
+        "user": os.getenv("PGUSER", "krypt"),
+        "password": os.getenv("PGPASSWORD", "krypt"),
     }
 
 
@@ -56,7 +56,7 @@ def seeded_config(tmp_path, monkeypatch):
 
     Drives the *real* config-reading path (``get_db_config`` ->
     ``coerce_yaml_bool`` -> psycopg2) while never touching the developer's
-    real ``~/.bitwize-music/config.yaml`` — we monkeypatch the module-level
+    real ``~/.krypt-music/config.yaml`` — we monkeypatch the module-level
     ``CONFIG_PATH`` that ``get_db_config`` reads.
     """
     import yaml
@@ -147,9 +147,9 @@ def cloud_config():
             "s3": {
                 "endpoint_url": os.getenv("S3_ENDPOINT_URL", "http://localhost:8333"),
                 "region": os.getenv("S3_REGION", "us-east-1"),
-                "access_key_id": os.getenv("S3_ACCESS_KEY_ID", "bitwizekey"),
-                "secret_access_key": os.getenv("S3_SECRET_ACCESS_KEY", "bitwizesecret"),
-                "bucket": os.getenv("S3_BUCKET", "bitwize-integration"),
+                "access_key_id": os.getenv("S3_ACCESS_KEY_ID", "kryptkey"),
+                "secret_access_key": os.getenv("S3_SECRET_ACCESS_KEY", "kryptsecret"),
+                "bucket": os.getenv("S3_BUCKET", "krypt-integration"),
             },
         },
     }

@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Bash
   - Write
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -88,7 +88,7 @@ Files created:
 
 Next steps:
   Option 1 - Interactive (Recommended):
-    Run /bitwize-music:album-conceptualizer to design your album concept
+    Run /krypt-music:album-conceptualizer to design your album concept
     through the 7 Planning Phases.
 
   Option 2 - Manual:
@@ -99,14 +99,14 @@ Tip: For OST/soundtrack albums with a mix of vocal and instrumental
 tracks, the album-conceptualizer will ask about the vocal/instrumental
 split per track. Set `instrumental: true` in track frontmatter for
 instrumental tracks — they skip the lyrics workflow and go directly
-to /bitwize-music:suno-engineer.
+to /krypt-music:suno-engineer.
 ```
 
 ## Error Handling
 
 **Config file missing:**
 ```
-Error: Config not found at ~/.bitwize-music/config.yaml
+Error: Config not found at ~/.krypt-music/config.yaml
 Run /configure to set up.
 ```
 
@@ -123,7 +123,7 @@ Check genres/INDEX.md for the full list.
 Error: Album slug '{album-name}' already exists under genre '{existing-genre}': {existing_path}
 
 Album slugs are unique across all genres — choose a different name, or
-rename the existing album with /bitwize-music:rename.
+rename the existing album with /krypt-music:rename.
 ```
 
 **Templates not found:**
@@ -143,15 +143,15 @@ Expected at: ${CLAUDE_PLUGIN_ROOT}/templates/
 Config has:
 ```yaml
 paths:
-  content_root: ~/bitwize-music
+  content_root: ~/krypt-music
 artist:
-  name: bitwize
+  name: krypt
 ```
 
 Result:
 ```
 Created album: sample-album
-Location: ~/bitwize-music/artists/bitwize/albums/electronic/sample-album/
+Location: ~/krypt-music/artists/krypt/albums/electronic/sample-album/
 
 Files created:
 - README.md (album template)
@@ -159,7 +159,7 @@ Files created:
 
 Next steps:
   Option 1 - Interactive (Recommended):
-    Run /bitwize-music:album-conceptualizer to design your album concept
+    Run /krypt-music:album-conceptualizer to design your album concept
     through the 7 Planning Phases.
 
   Option 2 - Manual:
@@ -182,7 +182,7 @@ The `create_album_structure(album_slug, genre, documentary=true)` call automatic
 Report:
 ```
 Created album: the-heist (documentary)
-Location: ~/bitwize-music/artists/bitwize/albums/hip-hop/the-heist/
+Location: ~/krypt-music/artists/krypt/albums/hip-hop/the-heist/
 
 Files created:
 - README.md (album template)
@@ -200,8 +200,8 @@ Files created:
 **Wrong:**
 ```bash
 # Manual mkdir, config reading, template copying
-cat ~/.bitwize-music/config.yaml
-mkdir -p ~/music-projects/artists/bitwize/albums/...
+cat ~/.krypt-music/config.yaml
+mkdir -p ~/music-projects/artists/krypt/albums/...
 cp templates/album.md ...
 ```
 

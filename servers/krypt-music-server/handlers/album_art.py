@@ -147,7 +147,7 @@ def _build_plan(album_slug: str) -> tuple[dict[str, Any] | None, str | None]:
             "artwork.generator is manual, so the image is yours to make: take the prompt "
             "to the image tool you use, then file the result with import_album_art. To "
             "have Codex or Suno make it, set `artwork: {generator: codex}` or "
-            "`artwork: {generator: suno}` in ~/.bitwize-music/config.yaml.",
+            "`artwork: {generator: suno}` in ~/.krypt-music/config.yaml.",
         ))
     elif generator == "codex":
         codex = codex_art.find_codex(settings["codex_path"])
@@ -155,7 +155,7 @@ def _build_plan(album_slug: str) -> tuple[dict[str, Any] | None, str | None]:
             problems.append(_problem(
                 "codex_not_found", "blocking",
                 "The Codex CLI was not found on PATH or in its usual install folders. "
-                "Install it, or set artwork.codex_path in ~/.bitwize-music/config.yaml.",
+                "Install it, or set artwork.codex_path in ~/.krypt-music/config.yaml.",
             ))
         else:
             status = codex_art.codex_status(codex)
@@ -176,7 +176,7 @@ def _build_plan(album_slug: str) -> tuple[dict[str, Any] | None, str | None]:
         problems.append(_problem(
             "no_prompt", "blocking",
             "The album README has no Image Prompt yet. Run "
-            "/bitwize-music:album-art-director to design the cover and write one.",
+            "/krypt-music:album-art-director to design the cover and write one.",
         ))
 
     try:
@@ -209,7 +209,7 @@ def _build_plan(album_slug: str) -> tuple[dict[str, Any] | None, str | None]:
             problems.append(_problem(
                 "suno_model_unreadable", "blocking",
                 f"artwork.suno_model is '{written}', which is not a model id such as "
-                "image-1. Correct it in ~/.bitwize-music/config.yaml, or remove it to use "
+                "image-1. Correct it in ~/.krypt-music/config.yaml, or remove it to use "
                 "Suno's own default.",
             ))
         elif prompt:
@@ -353,7 +353,7 @@ async def generate_album_art(
         plan["problems"].append(_problem(
             "generator_suno", "blocking",
             "artwork.generator is suno, and this tool drives Codex. The image comes from "
-            "Suno's image-create tool: /bitwize-music:album-art-director sends it the "
+            "Suno's image-create tool: /krypt-music:album-art-director sends it the "
             "plan's `suno.request`, then saves the takes with save_album_art_candidates.",
         ))
     if not plan["ready"] or plan["generator"] != "codex":

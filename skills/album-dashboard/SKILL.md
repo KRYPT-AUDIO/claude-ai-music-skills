@@ -9,7 +9,7 @@ allowed-tools:
   - Read
   - Glob
   - Grep
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -96,7 +96,7 @@ BLOCKING ITEMS
 
 AWAITING YOUR DECISION
 ──────────────────────
-Track 04: 2 takes to hear — /bitwize-music:listen [album] 04
+Track 04: 2 takes to hear — /krypt-music:listen [album] 04
 
 SUMMARY
 ───────

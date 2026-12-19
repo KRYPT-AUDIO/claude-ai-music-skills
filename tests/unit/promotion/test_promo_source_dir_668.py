@@ -23,7 +23,7 @@ from unittest.mock import patch
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 for _p in (str(PROJECT_ROOT), str(SERVER_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -37,7 +37,7 @@ pytestmark = pytest.mark.unit
 
 class _FakeCache:
     def get_state(self) -> dict[str, Any]:
-        return {"config": {"artist_name": "bitwize"}, "albums": {}}
+        return {"config": {"artist_name": "krypt"}, "albums": {}}
 
 
 @pytest.fixture

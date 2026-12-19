@@ -185,7 +185,7 @@ async def get_lyric_video_plan(
         problems.append(_problem(
             "no_cover", "blocking",
             "The album has no cover to hold under the words. File one with "
-            "/bitwize-music:import-art or make it with /bitwize-music:album-art-director, or "
+            "/krypt-music:import-art or make it with /krypt-music:album-art-director, or "
             "pass asset_id for an image that is already on Suno",
         ))
 
@@ -274,8 +274,8 @@ async def prepare_lyric_video_still(album_slug: str, shape: str = "16:9") -> str
     if cover is None:
         return _safe_json({
             "found": True, "album_slug": normalized,
-            "error": "The album has no cover yet. File one with /bitwize-music:import-art or "
-                     "make it with /bitwize-music:album-art-director.",
+            "error": "The album has no cover yet. File one with /krypt-music:import-art or "
+                     "make it with /krypt-music:album-art-director.",
         })
     dest = _paths(audio_dir, normalized, "", normal)["still"]
     loop = asyncio.get_running_loop()

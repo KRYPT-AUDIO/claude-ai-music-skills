@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         Suno Auto-Fill (bitwize-music)
-// @namespace    https://github.com/bitwize-music-studio
+// @name         Suno Auto-Fill (krypt-music)
+// @namespace    https://github.com/KRYPT-AUDIO
 // @version      1.2.0
 // @description  Auto-fill Suno's create page with title, style, and lyrics from clipboard JSON (SPA-aware)
-// @author       bitwize
+// @author       krypt
 // @match        https://suno.com/*
 // @grant        none
 // ==/UserScript==

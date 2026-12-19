@@ -7,7 +7,7 @@ effort: medium
 allowed-tools:
   - Read
   - Edit
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-upgrade
   - mcp__suno__account-usage
   - mcp__suno__audio-create
@@ -36,13 +36,13 @@ Two ways to say what changes:
 - **In words** — `"drop the synth"`, `"redo 0:45 to 1:00 with more energy"`, `"change 'the light is gone' to 'the light came home'"`.
 - **From the track file** — no words given: the edit brings the take in line with the Lyrics Box as it stands now. This is how a pronunciation or wording fix made in the track file reaches a take.
 
-Past five changed places Suno re-sings the whole song as a cover; from there `/bitwize-music:generate` is the better tool. Background: `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md` § Editing a Take.
+Past five changed places Suno re-sings the whole song as a cover; from there `/krypt-music:generate` is the better tool. Background: `${CLAUDE_PLUGIN_ROOT}/reference/suno/mcp-api-mapping.md` § Editing a Take.
 
 ## Step 1: Resolve
 
 Expected format: `<album-name> <track> [take N] ["what to change" | instrumental]`
 
-Find the album and track as `/bitwize-music:generate` does. The word `instrumental` in place of an instruction asks for a version of the take, not a change to it: go to **An Instrumental Version**. If the words to change include new sung words, treat them like any new lyric: run `check_homographs` on them and ask about each homograph before going on.
+Find the album and track as `/krypt-music:generate` does. The word `instrumental` in place of an instruction asks for a version of the take, not a change to it: go to **An Instrumental Version**. If the words to change include new sung words, treat them like any new lyric: run `check_homographs` on them and ask about each homograph before going on.
 
 ## Step 2: Check the Suno Server
 
@@ -61,7 +61,7 @@ Leave `take` at 0 when the user named none: the tool picks the keeper, or the on
 | `take_ambiguous` | Ask which take, then call again with `take` |
 | `needs_instruction` on the first call of the track-file path | Expected; carry on with `audio-retrieve` |
 | `nothing_to_change` | The Lyrics Box already matches the take; ask what to change |
-| `joined_take_lyrics` | The take is an extension joined into a whole song (or an edit of one). Suno's lyrics for it hold the source's whole lyrics and the continuation's, lines no longer sung included, so they cannot be compared with the Lyrics Box. Ask the user what to change and build the edit in words; `/bitwize-music:check-take` shows what the take sings |
+| `joined_take_lyrics` | The take is an extension joined into a whole song (or an edit of one). Suno's lyrics for it hold the source's whole lyrics and the continuation's, lines no longer sung included, so they cannot be compared with the Lyrics Box. Ask the user what to change and build the edit in words; `/krypt-music:check-take` shows what the take sings |
 | Any other blocking problem | Show it and stop |
 | `edit_rewrites_song` (a warning) | Say that Suno will re-sing the whole song, and ask whether to edit anyway or regenerate |
 
@@ -91,7 +91,7 @@ Go ahead?   yes · cancel
 3. The answer carries two ids in `clip_ids`. Call `audio-wait` with both and `until: "complete"`; call it again while either is pending. An edit usually finishes within a minute.
 4. Call `account-usage` again. Credits spent = balance before − balance after.
 
-Failures are handled as in `/bitwize-music:generate` Step 6: one retry with the same key after a timeout; a new key if an argument had to be dropped; `402` is out of credits, so call `account-upgrade` and show its link; `403` means the song may not be remixed or the plan lacks a feature; `400` is Suno's content check or a mixed-mode request. Never send a second call for one go-ahead except as that table says.
+Failures are handled as in `/krypt-music:generate` Step 6: one retry with the same key after a timeout; a new key if an argument had to be dropped; `402` is out of credits, so call `account-upgrade` and show its link; `403` means the song may not be remixed or the plan lacks a feature; `400` is Suno's content check or a mixed-mode request. Never send a second call for one go-ahead except as that table says.
 
 ## Step 6: Log and Hand Off
 
@@ -107,21 +107,21 @@ Failures are handled as in `/bitwize-music:generate` Step 6: one retry with the 
      Spent 10 song credits. 9,905 left.
    ```
 
-3. Continue into `/bitwize-music:listen` for the two new rows, then `/bitwize-music:check-take` for them, as `/bitwize-music:generate` Step 8 does.
+3. Continue into `/krypt-music:listen` for the two new rows, then `/krypt-music:check-take` for them, as `/krypt-music:generate` Step 8 does.
 
-The track's status does not change, and the original take stays in the log. If the user keeps an edited take, approval works as always (`/bitwize-music:listen` Step 7, with its `audio-like` and `audio-unlike`). When the edit was given in words and changed sung words, update the Lyrics Box and Streaming Lyrics to what the keeper sings.
+The track's status does not change, and the original take stays in the log. If the user keeps an edited take, approval works as always (`/krypt-music:listen` Step 7, with its `audio-like` and `audio-unlike`). When the edit was given in words and changed sung words, update the Lyrics Box and Streaming Lyrics to what the keeper sings.
 
 ## An Instrumental Version
 
-`/bitwize-music:edit-take <album> <track> [take N] instrumental` takes the vocals off a take and keeps the rest — a version to release beside the song, or to put under a video.
+`/krypt-music:edit-take <album> <track> [take N] instrumental` takes the vocals off a take and keeps the rest — a version to release beside the song, or to put under a video.
 
 1. Step 2 as above, then `get_edit_request(album_slug, track_slug, take: N, version: "instrumental")`. `already_instrumental`, `source_is_a_version` and `version_unsupported` are blocking: show the problem and stop.
 2. Summary, go-ahead and sending are Steps 4 and 5: 10 song credits for two takes. In the summary write `Makes  2 instrumental versions of take N` and `Keeps  everything but the vocals`.
 3. Log with `notes: "<log_notes from the tool>, via MCP, 10 credits"`. Those words mark the rows as versions: they are never taken for the track's keeper, the take check leaves them out, and the track's status does not change.
-4. Open both (`/bitwize-music:listen <album> <track> take <rows>`). Measured: both came back at the source's exact length with no voice on them. A version whose length differs from the source's was made again, not lifted out of the take — say so when it happens.
-5. When the user picks one, mark that row ✓ and do nothing else: no Suno Link, no status change, no like. Then `/bitwize-music:import-audio --from-suno <album> <track> --version instrumental` saves it as `versions/<track>-instrumental.wav`.
+4. Open both (`/krypt-music:listen <album> <track> take <rows>`). Measured: both came back at the source's exact length with no voice on them. A version whose length differs from the source's was made again, not lifted out of the take — say so when it happens.
+5. When the user picks one, mark that row ✓ and do nothing else: no Suno Link, no status change, no like. Then `/krypt-music:import-audio --from-suno <album> <track> --version instrumental` saves it as `versions/<track>-instrumental.wav`.
 
-**An a cappella is not offered this way.** Measured: the same request for an a cappella returned the instrumental once more and a shorter, re-sung song with its guitar. The vocals stem is the a cappella: `/bitwize-music:import-audio --from-suno <album> <track> --stems` saves it as `stems/<track>/0 Lead Vocals.wav`.
+**An a cappella is not offered this way.** Measured: the same request for an a cappella returned the instrumental once more and a shorter, re-sung song with its guitar. The vocals stem is the a cappella: `/krypt-music:import-audio --from-suno <album> <track> --stems` saves it as `stems/<track>/0 Lead Vocals.wav`.
 
 ## Remember
 

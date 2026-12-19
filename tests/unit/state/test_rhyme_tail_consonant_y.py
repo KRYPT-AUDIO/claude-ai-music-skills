@@ -26,12 +26,12 @@ if str(PROJECT_ROOT) not in sys.path:
 
 # ---------------------------------------------------------------------------
 # Import server module from hyphenated directory via importlib. Executing the
-# server puts ``servers/bitwize-music-server`` on sys.path so ``handlers`` is
+# server puts ``servers/krypt-music-server`` on sys.path so ``handlers`` is
 # importable. Mirror the mcp mock used by the other lyrics tests so this file
 # runs even when the real ``mcp`` package is not installed.
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401

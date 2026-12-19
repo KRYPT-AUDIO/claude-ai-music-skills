@@ -13,7 +13,7 @@ allowed-tools:
   - Grep
   - Glob
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
 requirements:
   python:
     - matchering
@@ -148,7 +148,7 @@ Before mastering, resolve audio path via MCP:
 
 1. Call `resolve_path("audio", album_slug)` — returns the full audio directory path
 
-**Example**: For album "my-album", returns `~/bitwize-music/audio/artists/bitwize/albums/electronic/my-album/`.
+**Example**: For album "my-album", returns `~/krypt-music/audio/artists/krypt/albums/electronic/my-album/`.
 
 **Do not** use placeholder paths or assume audio locations — always resolve via MCP.
 
@@ -359,7 +359,7 @@ check that its row says no fade.
 
 Configurable thresholds live in `tools/mastering/genre-presets.yaml`
 under `defaults:` (`mono_fold_band_drop_fail_db`, etc.) — override per-user
-in `~/.bitwize-music/overrides/mastering-presets.yaml`.
+in `~/.krypt-music/overrides/mastering-presets.yaml`.
 
 ---
 

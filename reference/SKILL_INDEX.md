@@ -124,7 +124,7 @@ Quick-reference guide for finding the right skill for any task.
 
 | Skill | Description | Primary Use Case |
 |-------|-------------|------------------|
-| [`about`](/skills/about/SKILL.md) | About bitwize and this plugin | Learning about the plugin creator |
+| [`about`](/skills/about/SKILL.md) | About this plugin and its original creator | Learning about the plugin creator |
 | [`album-art-director`](/skills/album-art-director/SKILL.md) | Visual concepts for album artwork and AI art prompts; with `artwork.generator: codex` or `suno`, has the Codex CLI or Suno's image tool make the image | Creating album cover concepts for DALL-E/ChatGPT, or the cover itself through Codex or Suno |
 | [`album-conceptualizer`](/skills/album-conceptualizer/SKILL.md) | Album concepts, tracklist architecture, thematic planning | Planning a new album's structure and narrative |
 | [`album-dashboard`](/skills/album-dashboard/SKILL.md) | Visual album progress dashboard with completion percentages | Quick overview of album progress by phase |
@@ -132,7 +132,7 @@ Quick-reference guide for finding the right skill for any task.
 | [`check-take`](/skills/check-take/SKILL.md) | Check Suno takes against the track file with Suno's listening agent | After generating, before picking the keeper |
 | [`clipboard`](/skills/clipboard/SKILL.md) | Copy track content to system clipboard | Quickly copying lyrics/prompts for Suno |
 | [`cloud-uploader`](/skills/cloud-uploader/SKILL.md) | Upload promo videos to Cloudflare R2 or AWS S3 | Hosting promo videos for social sharing |
-| [`configure`](/skills/configure/SKILL.md) | Set up or edit plugin configuration | First-time setup of ~/.bitwize-music/config.yaml |
+| [`configure`](/skills/configure/SKILL.md) | Set up or edit plugin configuration | First-time setup of ~/.krypt-music/config.yaml |
 | [`document-hunter`](/skills/document-hunter/SKILL.md) | Automated browser-based document search from free archives | Finding court docs for true-story albums |
 | [`edit-take`](/skills/edit-take/SKILL.md) | Edit part of a Suno take in place through the MCP server | A good take with one flaw: a word, a line, a section, an instrument |
 | [`explicit-checker`](/skills/explicit-checker/SKILL.md) | Scan lyrics for explicit content, verify flags | Ensuring explicit flags match actual content |

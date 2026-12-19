@@ -23,7 +23,7 @@ Before you begin:
 ### Step 1: Create Album with Research Templates
 
 ```
-/bitwize-music:new-album my-true-story hip-hop documentary
+/krypt-music:new-album my-true-story hip-hop documentary
 ```
 
 The `documentary` flag creates additional files:
@@ -69,7 +69,7 @@ This is the critical phase that distinguishes true-story albums.
 ### Step 1: Invoke the Researcher
 
 ```
-/bitwize-music:researcher "your topic keywords"
+/krypt-music:researcher "your topic keywords"
 ```
 
 The researcher:
@@ -84,13 +84,13 @@ For deep dives, Claude coordinates specialists:
 
 | Topic | Invoke |
 |-------|--------|
-| Court documents | `/bitwize-music:researchers-legal` |
-| DOJ/FBI releases | `/bitwize-music:researchers-gov` |
-| Investigative journalism | `/bitwize-music:researchers-journalism` |
-| SEC filings | `/bitwize-music:researchers-financial` |
-| Security incidents | `/bitwize-music:researchers-security` |
-| Historical events | `/bitwize-music:researchers-historical` |
-| Personal backgrounds | `/bitwize-music:researchers-biographical` |
+| Court documents | `/krypt-music:researchers-legal` |
+| DOJ/FBI releases | `/krypt-music:researchers-gov` |
+| Investigative journalism | `/krypt-music:researchers-journalism` |
+| SEC filings | `/krypt-music:researchers-financial` |
+| Security incidents | `/krypt-music:researchers-security` |
+| Historical events | `/krypt-music:researchers-historical` |
+| Personal backgrounds | `/krypt-music:researchers-biographical` |
 
 ### Step 3: Document Everything
 
@@ -189,7 +189,7 @@ After writing, Claude automatically verifies:
 Stop here until:
 - [ ] All tracks have lyrics
 - [ ] All claims verified against sources
-- [ ] `/bitwize-music:lyric-reviewer` passed
+- [ ] `/krypt-music:lyric-reviewer` passed
 
 ---
 
@@ -200,7 +200,7 @@ Same as standard album. See [first-album.md](first-album.md#phase-4-suno-generat
 ### True Story Specific Tips
 
 - **Pronunciation critical** - Names must be correct
-- **Run `/bitwize-music:pronunciation-specialist`** on all tracks
+- **Run `/krypt-music:pronunciation-specialist`** on all tracks
 - **Phonetic spelling** - Use for all proper nouns
 
 ---
@@ -222,13 +222,13 @@ Additional items:
 ## Complete Workflow Summary
 
 ```
-1. /bitwize-music:new-album name genre documentary
+1. /krypt-music:new-album name genre documentary
 2. Complete 7 Planning Phases
-3. /bitwize-music:researcher "topic"
+3. /krypt-music:researcher "topic"
    (Uses specialized researchers as needed)
 4. HUMAN VERIFICATION - You verify all sources
 5. Write lyrics based on verified research
-6. /bitwize-music:lyric-reviewer (verify sources match)
+6. /krypt-music:lyric-reviewer (verify sources match)
 7. Generate on Suno
 8. Master audio
 9. Create album art
@@ -241,12 +241,12 @@ Additional items:
 
 | Task | Command |
 |------|---------|
-| Start research | `/bitwize-music:researcher "topic"` |
-| Find court docs | `/bitwize-music:researchers-legal` |
-| Find gov releases | `/bitwize-music:researchers-gov` |
-| Find journalism | `/bitwize-music:researchers-journalism` |
-| Verify research | `/bitwize-music:researchers-verifier` |
-| Check pronunciation | `/bitwize-music:pronunciation-specialist` |
+| Start research | `/krypt-music:researcher "topic"` |
+| Find court docs | `/krypt-music:researchers-legal` |
+| Find gov releases | `/krypt-music:researchers-gov` |
+| Find journalism | `/krypt-music:researchers-journalism` |
+| Verify research | `/krypt-music:researchers-verifier` |
+| Check pronunciation | `/krypt-music:pronunciation-specialist` |
 
 ---
 
@@ -257,7 +257,7 @@ Additional items:
 - Click the URLs, verify quotes, then tell Claude they're verified
 
 **Source not found?**
-- Try `/bitwize-music:document-hunter` for automated search
+- Try `/krypt-music:document-hunter` for automated search
 - Check free sources in researcher's `free-sources.md`
 
 **Conflicting sources?**
@@ -267,7 +267,7 @@ Additional items:
 
 **Name pronunciation wrong?**
 - Add to phonetic guide
-- Use `/bitwize-music:pronunciation-specialist`
+- Use `/krypt-music:pronunciation-specialist`
 
 ---
 

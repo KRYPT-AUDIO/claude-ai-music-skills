@@ -25,12 +25,12 @@ class TestVenvDir:
     def test_default_home(self):
         """With no override, resolves under Path.home()."""
         result = venv_dir()
-        assert result == Path.home() / ".bitwize-music" / "venv"
+        assert result == Path.home() / ".krypt-music" / "venv"
 
     def test_home_override(self, tmp_path):
         """With home= override, resolves under the given path."""
         result = venv_dir(home=tmp_path)
-        assert result == tmp_path / ".bitwize-music" / "venv"
+        assert result == tmp_path / ".krypt-music" / "venv"
 
 
 @pytest.mark.unit
@@ -51,7 +51,7 @@ class TestVenvPython:
         result = venv_python()
         assert result.name == filename
         assert result.parent.name == parent
-        assert result == Path.home() / ".bitwize-music" / "venv" / parent / filename
+        assert result == Path.home() / ".krypt-music" / "venv" / parent / filename
 
     def test_checks_platform_at_call_time(self, monkeypatch):
         """sys.platform is read inside the function, not cached at import time."""
@@ -65,10 +65,10 @@ class TestVenvPython:
         """With home= override, resolves under the given path."""
         monkeypatch.setattr(sys, "platform", "linux")
         result = venv_python(home=tmp_path)
-        assert result == tmp_path / ".bitwize-music" / "venv" / "bin" / "python3"
+        assert result == tmp_path / ".krypt-music" / "venv" / "bin" / "python3"
 
     def test_home_override_windows(self, tmp_path, monkeypatch):
         """home= override also applies on the win32 branch."""
         monkeypatch.setattr(sys, "platform", "win32")
         result = venv_python(home=tmp_path)
-        assert result == tmp_path / ".bitwize-music" / "venv" / "Scripts" / "python.exe"
+        assert result == tmp_path / ".krypt-music" / "venv" / "Scripts" / "python.exe"

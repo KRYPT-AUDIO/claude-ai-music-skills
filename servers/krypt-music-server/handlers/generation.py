@@ -381,7 +381,7 @@ def _cover_source(
         f'Source audio is "{source_cell}", not a Suno song address. Through the MCP a cover '
         "needs the source's song page (https://suno.com/song/<id>): upload the audio on "
         "suno.com and paste its address, or make this cover on suno.com "
-        "(/bitwize-music:clipboard)",
+        "(/krypt-music:clipboard)",
     )
 
 
@@ -550,12 +550,12 @@ async def get_generation_request(
     if style is None:
         problems.append(_problem(
             "style_missing", "blocking",
-            "Style Box is empty — run /bitwize-music:suno-engineer",
+            "Style Box is empty — run /krypt-music:suno-engineer",
         ))
     elif _template_style_tokens_in(style):
         problems.append(_problem(
             "style_placeholder", "blocking",
-            "Style Box still holds the template placeholder — run /bitwize-music:suno-engineer",
+            "Style Box still holds the template placeholder — run /krypt-music:suno-engineer",
         ))
     else:
         request["style"] = style
@@ -580,7 +580,7 @@ async def get_generation_request(
         if not instrumental:
             problems.append(_problem(
                 "lyrics_missing", "blocking",
-                "Lyrics Box is empty — run /bitwize-music:lyric-writer",
+                "Lyrics Box is empty — run /krypt-music:lyric-writer",
             ))
     elif kind == "speech":
         script = _script(lyrics)
@@ -657,7 +657,7 @@ async def get_generation_request(
             problems.append(_problem(
                 "custom_model_unsupported", "blocking",
                 f"Model '{model_raw}' is a Custom Model, which the Suno MCP does not offer — "
-                "generate this track on suno.com (use /bitwize-music:clipboard)",
+                "generate this track on suno.com (use /krypt-music:clipboard)",
             ))
         elif model in _UNSET:
             problems.append(_problem(
@@ -1120,7 +1120,7 @@ def keeper_clip(
             "legacy_link", "blocking",
             "The Suno Link is a share link from before MCP generation and carries no clip "
             "id — download the file on suno.com and import it with "
-            "/bitwize-music:import-audio <file> <album>",
+            "/krypt-music:import-audio <file> <album>",
         )
     approved = [
         take for take in parse_generation_log(text) if take["approved"] and take["clip_id"]
@@ -1161,7 +1161,7 @@ def _version_clip(
         return None, _problem(
             "no_version_takes", "blocking",
             f"No {version} version has been made of this track — "
-            f"/bitwize-music:edit-take <album> <track> {version}",
+            f"/krypt-music:edit-take <album> <track> {version}",
         )
     marked = [take for take in rows if take["version_keeper"]]
     if len(marked) == 1:
@@ -1289,7 +1289,7 @@ _WORKSPACE_ID_RE = re.compile(r"^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F
 _WORKSPACE_BATCH = 50  # workspaces-update-clips files at most 50 songs per call
 _WORKSPACE_KEY = "suno_workspace"
 _WORKSPACE_COMMENT = (
-    "# Suno workspace that holds this album's takes; /bitwize-music:generate fills it in"
+    "# Suno workspace that holds this album's takes; /krypt-music:generate fills it in"
 )
 _TEMPLATE_ALBUM_TITLES = frozenset({"", "[Album Title]"})
 
@@ -1331,7 +1331,7 @@ def _album_clips(album: dict[str, Any]) -> list[dict[str, Any]]:
 async def get_album_workspace(album_slug: str) -> str:
     """The Suno workspace an album's takes are filed in, and the takes it has so far.
 
-    /bitwize-music:generate reads this before generating: a recorded workspace
+    /krypt-music:generate reads this before generating: a recorded workspace
     is passed to audio-create (see get_generation_request), and an album without
     one gets a workspace created and recorded with set_album_workspace. clips
     lists every take in the album's Generation Logs so earlier takes can be filed

@@ -1,6 +1,6 @@
 # Skills Reference
 
-All 63 skills, invoked with `/bitwize-music:<skill-name>`. Claude also uses them automatically when relevant.
+All 63 skills, invoked with `/krypt-music:<skill-name>`. Claude also uses them automatically when relevant.
 
 ---
 

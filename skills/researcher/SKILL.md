@@ -14,7 +14,7 @@ allowed-tools:
   - Glob
   - WebFetch
   - WebSearch
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -126,7 +126,7 @@ For every major claim:
 
 ### Load the project configuration
 
-Check `~/.bitwize-music/config.yaml` exists; if missing, stop and recommend `configure`. Before preferences or album lookup, call `get_config()`. If it reports no config in state, run `rebuild_state()` and retry once. Stop and report other config errors or a failed rebuild or retry.
+Check `~/.krypt-music/config.yaml` exists; if missing, stop and recommend `configure`. Before preferences or album lookup, call `get_config()`. If it reports no config in state, run `rebuild_state()` and retry once. Stop and report other config errors or a failed rebuild or retry.
 
 ### Loading Override
 

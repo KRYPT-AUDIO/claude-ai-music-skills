@@ -12,7 +12,7 @@ allowed-tools:
   - Write
   - Grep
   - Glob
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -261,7 +261,7 @@ See also: `${CLAUDE_PLUGIN_ROOT}/reference/workflows/album-planning-phases.md`
 
 ### Phase 5: Album Art
 
-Discuss visual concept early — actual generation happens later via `/bitwize-music:album-art-director`.
+Discuss visual concept early — actual generation happens later via `/krypt-music:album-art-director`.
 
 - What imagery represents the album?
 - Color palette?
@@ -334,7 +334,7 @@ Once concept is solid, create:
 4. `tracks/XX-track-name.md` - Individual track files
    - For instrumental tracks: set `instrumental: true` in frontmatter and `**Instrumental** | Yes` in Track Details
    - Instrumental tracks skip lyrics-related workflow sections (Streaming Lyrics, Pronunciation Notes, Phonetic Review Checklist)
-   - Workflow routing: instrumental tracks go directly to `/bitwize-music:suno-engineer` (no lyric-writer/reviewer/pronunciation)
+   - Workflow routing: instrumental tracks go directly to `/krypt-music:suno-engineer` (no lyric-writer/reviewer/pronunciation)
 
 ---
 

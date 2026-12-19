@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install git hooks for bitwize-music plugin
+# Install git hooks for krypt-music plugin
 
 set -e
 

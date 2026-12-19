@@ -2,7 +2,7 @@
 
 Suno runs an official MCP server, available on every Suno plan after a beta that began in October 2026. Songs use the plan's song credits; Visuals need a paid plan. When it is connected, the plugin can generate a track, play the takes and import the keeper without a trip to suno.com. When it is not, everything falls back to the clipboard flow and nothing breaks.
 
-> **Related skills**: `/bitwize-music:generate`, `/bitwize-music:listen`, `/bitwize-music:check-take`, `/bitwize-music:edit-take`, `/bitwize-music:extend-take`, `/bitwize-music:sound-effects`, `/bitwize-music:suno-voice`, `/bitwize-music:import-audio`, `/bitwize-music:album-art-director`, `/bitwize-music:lyric-video`, `/bitwize-music:music-video`, `/bitwize-music:promo-director`
+> **Related skills**: `/krypt-music:generate`, `/krypt-music:listen`, `/krypt-music:check-take`, `/krypt-music:edit-take`, `/krypt-music:extend-take`, `/krypt-music:sound-effects`, `/krypt-music:suno-voice`, `/krypt-music:import-audio`, `/krypt-music:album-art-director`, `/krypt-music:lyric-video`, `/krypt-music:music-video`, `/krypt-music:promo-director`
 > **Related docs**: [models.md](models.md), [creative-sliders.md](creative-sliders.md), [tips-and-tricks.md](tips-and-tricks.md)
 
 Everything marked *measured* was tested on a Premier account. Suno still adds tools and changes their arguments — treat the live tool definitions as the authority over this page.
@@ -85,9 +85,9 @@ A terminal audition **is** a download. The take you keep costs one download cred
 | `song` | Any other track | `audio-create` |
 | `cover` | **Source audio** in the Cover / Voice Setup block holds a `https://suno.com/song/<id>` address | `audio-covers-create` |
 | `speech` | The frontmatter says `spoken: true` | `speech-create` |
-| `midi` | The tool is given a `midi_upload_id` (`/bitwize-music:generate --midi`) | `audio-create` |
+| `midi` | The tool is given a `midi_upload_id` (`/krypt-music:generate --midi`) | `audio-create` |
 
-Anything the track file sets that the kind's tool cannot carry comes back under `ignored`, with the reason, and `/bitwize-music:generate` shows it before the go-ahead. A song maps like this:
+Anything the track file sets that the kind's tool cannot carry comes back under `ignored`, with the reason, and `/krypt-music:generate` shows it before the go-ahead. A song maps like this:
 
 | Track file | Argument | Notes |
 |---|---|---|
@@ -119,7 +119,7 @@ Both come from the track's **Cover / Voice Setup** block (`templates/track.md`).
 
 `audio-covers-create` has no `instrumental` and no `vocal_gender`; the rest (model, Max Mode, duration, exclusions, sliders, workspace) goes along as for a song.
 
-**Putting a Voice on a track.** `/bitwize-music:suno-voice` finds the Voice with `voices-list(query)` (own, then `collection: "loved"`) and only then calls the plugin's `set_track_voice`, which writes the **Voice** row, adds the block above Suno Inputs when the track has none, and records the song the Voice was made from (`root_clip_id`). With no track named it covers every track of the album that has lyrics and lists the instrumental ones it skipped. `"—"` takes the Voice off. Free: nothing is generated until `/generate`.
+**Putting a Voice on a track.** `/krypt-music:suno-voice` finds the Voice with `voices-list(query)` (own, then `collection: "loved"`) and only then calls the plugin's `set_track_voice`, which writes the **Voice** row, adds the block above Suno Inputs when the track has none, and records the song the Voice was made from (`root_clip_id`). With no track named it covers every track of the album that has lyrics and lists the instrumental ones it skipped. `"—"` takes the Voice off. Free: nothing is generated until `/generate`.
 
 **Making a new Voice.** `voices-start` takes no arguments and returns a suno.com `url` where the user records and verifies the Voice; it then appears in `voices-list`. Suno's rule is never to ask the user for recordings or files. The plugin calls it only when the user asks to make a Voice. Not measured.
 
@@ -142,7 +142,7 @@ Speech has no model, no Max Mode and no `controls`, so those settings are listed
 
 ### A MIDI Score
 
-`/bitwize-music:generate <album> <track> --midi [file]` has Suno play a melody from a MIDI file.
+`/krypt-music:generate <album> <track> --midi [file]` has Suno play a melody from a MIDI file.
 
 1. `get_midi_score_plan` checks the file — a MIDI header, at most 256 KB — and without a file uses the track's own under `sheet-music/source/`, where MIDI From Suno saves a transcription.
 2. The upload is three free steps: `midi-upload-create` (no arguments) answers `{midi_upload_id, upload_url, upload_fields, max_bytes}`; the file goes to `upload_url` as a multipart form with every field first and the file last as `file` (HTTP `204` on success); `midi-upload-complete(id)` checks it.
@@ -161,7 +161,7 @@ A score is sent in Suno's simple mode, which takes a description and nothing els
 - Wait with `audio-wait`, passing every id in `ids` and `until: "complete"`. It returns after about 50 seconds whether or not the songs are done; call it again while any is pending.
 - Pass an `idempotency_key` and reuse it on a retry, so a timeout cannot charge twice.
 - Clip data (`audio-wait`, `audio-retrieve`, the library tools) carries `song_url` — the suno.com page — and no audio link.
-- Clip data also carries the settings a song was made with: `metadata.model`, `negative_style`, `max_mode` and `controls`. *Measured:* two takes of a track that asks for v6, Variety Off, Max Mode on, two exclusions and three sliders came back with all four, holding exactly those values; four takes made as edits came back with `model` alone. `/bitwize-music:check-take` holds them against the track file.
+- Clip data also carries the settings a song was made with: `metadata.model`, `negative_style`, `max_mode` and `controls`. *Measured:* two takes of a track that asks for v6, Variety Off, Max Mode on, two exclusions and three sliders came back with all four, holding exactly those values; four takes made as edits came back with `model` alone. `/krypt-music:check-take` holds them against the track file.
 
 **Downloads**
 - `audio-download` without `confirm` answers `requires_credit` when the download would spend a download credit. Ask the user, then call again with `confirm: true`.
@@ -176,23 +176,23 @@ A score is sent in Suno's simple mode, which takes a description and nothing els
 - Each stem is a song in the Suno library. They are not filed in a workspace automatically.
 
 **Workspaces**
-- `audio-create` takes `workspace_id`; the two new songs are filed there at creation. `/bitwize-music:generate` gets the id from `get_album_workspace` (the album README's `suno_workspace` block) and creates the workspace, named after the album, the first time.
+- `audio-create` takes `workspace_id`; the two new songs are filed there at creation. `/krypt-music:generate` gets the id from `get_album_workspace` (the album README's `suno_workspace` block) and creates the workspace, named after the album, the first time.
 - `workspaces-update-clips(id, add, remove)` files up to 50 songs per call and answers `skipped` for any it could not move; a song is in at most one workspace, so adding moves it. `workspaces-list(query)` finds a workspace by name. Nothing deletes or renames a workspace. See [workspace-management.md](workspace-management.md).
 
 **Likes**
 - Approving a take likes it on suno.com (`audio-like`), so keepers collect under Liked Songs; a keeper that is replaced is un-liked (`audio-unlike`). `generation.like_keeper: false` turns this off.
 - The plugin never sends `dislike: true`: that rating is the user's to give. It is not a way to delete either — a dislike sent through the server left the song in the library *(measured)*, and the server has no tool that deletes a song, a workspace or a playlist. Delete on suno.com.
 
-**Playlists and publishing** (`/bitwize-music:release-director`, only on request)
+**Playlists and publishing** (`/krypt-music:release-director`, only on request)
 - `get_suno_release_plan` lists each track's approved take in track order and what is missing; `set_album_playlist` records the playlist in the album README (`suno_playlist`), so a later run updates it instead of making another.
 - `playlists-create` answers `{id, name, playlist_url, visibility, clip_count}`. `playlists-add-clips` takes 100 ids per call and keeps the order given *(measured)*; re-adding is the only way to reorder. Visibility is fixed at creation; no tool renames or deletes a playlist.
 - `audio-settings(visibility: "public")` publishes a song. The plugin calls it only when the user asks to publish, one confirmed list at a time; Suno allows 100 publishes a day.
 
-**Whole albums** — `/bitwize-music:generate <album>` reads `get_album_generation_plan`: the tracks that pass the gates and map to a request, the blocked ones with the reason, the ones that already have takes, and an estimate (10 credits a call, 20 with Max Mode). One go-ahead covers the listed calls; they run one after another.
+**Whole albums** — `/krypt-music:generate <album>` reads `get_album_generation_plan`: the tracks that pass the gates and map to a request, the blocked ones with the reason, the ones that already have takes, and an estimate (10 credits a call, 20 with Max Mode). One go-ahead covers the listed calls; they run one after another.
 
 **MIDI** — `audio-midi(id)` transcribes a song to a multi-track `.mid`: 10 song credits, none for a stem made with Get Stems or a song transcribed before; it needs a plan with Studio. `get_suno_midi_plan` names the keeper and the target file under `sheet-music/source/`.
 
-**Promo passage** — the promo generator starts its passage on the nearest beat on its own; `generate_promo_videos(..., start_s)` takes a chosen start, and Suno's listening agent can name the hook's first downbeat for free (see `/bitwize-music:promo-director`).
+**Promo passage** — the promo generator starts its passage on the nearest beat on its own; `generate_promo_videos(..., start_s)` takes a chosen start, and Suno's listening agent can name the hook's first downbeat for free (see `/krypt-music:promo-director`).
 
 **Not used by the plugin yet**: saving a character (`characters-save`) and looking through the Visuals library (`visuals-library`), mashups, uploading audio to cover a file that is not on Suno (`audio-upload-create`), changing a song's title, lyrics or caption on suno.com (`audio-edit`), the library lists (`library-list`, `library-search`, `library-liked`), `audio-lyrics-alignment`, and the other uses of `reference_audio_ids` (sampling, remastering).
 
@@ -202,12 +202,12 @@ A score is sent in Suno's simple mode, which takes a description and nothing els
 
 ## Listening
 
-`/bitwize-music:listen` opens a take's song page in your browser by default, because that is free. `--iterm2` shows the takes in panes beside the session instead, which is also free, with the track's Lyrics Box in a plain pane under them. The lyrics are not timed to the music: the plugin cannot see where Suno's player is. `--terminal` plays the take through your speakers.
+`/krypt-music:listen` opens a take's song page in your browser by default, because that is free. `--iterm2` shows the takes in panes beside the session instead, which is also free, with the track's Lyrics Box in a plain pane under them. The lyrics are not timed to the music: the plugin cannot see where Suno's player is. `--terminal` plays the take through your speakers.
 
-- Terminal copies are saved as `~/.bitwize-music/cache/takes/<clip_id>.mp3` and replayed from there at no cost. The folder is a cache and safe to delete.
+- Terminal copies are saved as `~/.krypt-music/cache/takes/<clip_id>.mp3` and replayed from there at no cost. The folder is a cache and safe to delete.
 - Playback needs `mpv` (recommended — it can start mid-song), `ffplay` (part of ffmpeg) or macOS's built-in `afplay`.
 - "Compare" plays the same passage of two to four files back to back (`compare_audio`): two takes, or a track's original, polished and mastered files. It needs `mpv`, the one player that takes several files with one start point and length.
-- `prune_takes_cache` clears audition copies once a track has a keeper; copies of takes still awaiting a decision are kept. `/bitwize-music:listen` runs it when a keeper is named.
+- `prune_takes_cache` clears audition copies once a track has a keeper; copies of takes still awaiting a decision are kept. `/krypt-music:listen` runs it when a keeper is named.
 - `generation.listen_mode` sets the default (`browser`, `iterm2_browser` or `terminal`); `generation.listen_browser` picks the web browser for `browser` (`default`, an app name, or a path to one); `generation.listen_confirm_download: false` stops the question before a download credit is spent. See [config/README.md](../../config/README.md).
 
 **iTerm2 panes** (`iterm2_browser`; measured on iTerm2 3.6.6)
@@ -218,7 +218,7 @@ A score is sent in Suno's simple mode, which takes a description and nothing els
 - Each take opens as Suno's compact player, `https://suno.com/embed/<clip id>`, whose play button is at the top of the pane; on the full song page it is a scroll away. A share link from before MCP generation has no compact player and opens as the full page.
 - The panes form a column to the right of the session, the first take on top, and iTerm2 shares the height evenly between them. The keyboard stays with the session.
 - One click per take starts it: a browser never starts sound by itself, and iTerm2's AppleScript cannot press play, scroll a page or read its address.
-- A browser pane takes its page only from a profile's Initial URL — a URL given as the pane's command closes the pane at once. So `open_song_page` writes one small profile per take to `~/Library/Application Support/iTerm2/DynamicProfiles/bitwize-music-listen-<pane id>.json` and waits the second or so iTerm2 needs to load it. `close_song_panes` closes the panes and removes that file; so does the next listen in the same session.
+- A browser pane takes its page only from a profile's Initial URL — a URL given as the pane's command closes the pane at once. So `open_song_page` writes one small profile per take to `~/Library/Application Support/iTerm2/DynamicProfiles/krypt-music-listen-<pane id>.json` and waits the second or so iTerm2 needs to load it. `close_song_panes` closes the panes and removes that file; so does the next listen in the same session.
 - Each Claude Code session has its own player panes, told apart by the iTerm2 pane the session runs in. Listening, or closing the players, in one session leaves another session's panes open. A session's files go once none of its panes is open any more ([#625](https://github.com/bitwize-music-studio/claude-ai-music-skills/issues/625)).
 - The pane is iTerm2's own browser, with its own Suno sign-in. If a player says the song is not available, sign in to Suno in that pane once, or use `--browser`.
 
@@ -226,7 +226,7 @@ A score is sent in Suno's simple mode, which takes a description and nothing els
 
 ## Editing a Take
 
-`/bitwize-music:edit-take` changes part of a take and keeps the rest: a word or a line, a cut or added line, a redone time range, an instrument added or dropped. It is the cheap fix for a take that is nearly right.
+`/krypt-music:edit-take` changes part of a take and keeps the rest: a word or a line, a cut or added line, a redone time range, an instrument added or dropped. It is the cheap fix for a take that is nearly right.
 
 - **The call**: `audio-create` with the take in `reference_audio_ids`, a `description` that names the song by title ("In Paper Boats, change "…" to "…"."), and optionally `model` and `workspace_id`. `get_edit_request` builds it. Nothing else may go along: `duration`, `instrumental` and `vocal_gender` make Suno regenerate the whole song, `lyrics` and `style` are refused next to a `description`, and an id or link in the description is not allowed.
 - **Two ways to say what changes**: the user's words, or the difference between the lyrics the take was made with (`audio-retrieve` → `metadata.lyrics`) and the track's Lyrics Box now — the way a pronunciation or wording fix made in the track file reaches a take.
@@ -249,7 +249,7 @@ The same call takes the vocals off a take: `get_edit_request(…, version: "inst
 
 ## Extending a Take
 
-`/bitwize-music:extend-take` keeps a take up to a point and generates what follows: more of a song that stopped early, or a new second half.
+`/krypt-music:extend-take` keeps a take up to a point and generates what follows: more of a song that stopped early, or a new second half.
 
 - **The call**: `audio-extensions-create` with `id` (the take), `continue_at` (seconds into it), and `lyrics`, `style`, `negative_style`, `model`, `max_mode`, `controls` and `workspace_id` from the track. `get_extension_request` builds it. No `duration` is sent — it would cap the new ending — and the tool has no `vocal_gender`.
 - **`continue_at: "end"`** is the take's length. Suno reports it to the hundredth (`metadata.duration`, 55.16 measured) and the Generation Log rounds it to the second, so given only the log the tool carries on half a second before the logged length, inside the take for sure; `take_length_s` from `audio-retrieve` gives the exact end. A time past the end is refused; one within the second shown is carried on from the end.
@@ -263,7 +263,7 @@ The same call takes the vocals off a take: `get_edit_request(…, version: "inst
 
 ## Sounds
 
-`/bitwize-music:sound-effects` makes an effect, a one-shot or a loop: `sounds-create` with a `description` (≤ 500 characters), `loop`, and optionally `tempo`, `key` and `title`. `get_sound_request` builds it, takes the tempo and key from a track's Style Box when asked to fit the sound to it, and names the `sounds/` folder under the album's audio for saving.
+`/krypt-music:sound-effects` makes an effect, a one-shot or a loop: `sounds-create` with a `description` (≤ 500 characters), `loop`, and optionally `tempo`, `key` and `title`. `get_sound_request` builds it, takes the tempo and key from a track's Style Box when asked to fit the sound to it, and names the `sounds/` folder under the album's audio for saving.
 
 - Two sounds of about 20 seconds for 1 credit each. The model and the length are Suno's choice. Sounds need Suno's Pro plan or higher.
 - `sounds-create` takes no workspace; the skill files the two sounds afterwards.
@@ -275,7 +275,7 @@ The same call takes the vocals off a take: `get_edit_request(…, version: "inst
 
 ## Take Check
 
-`/bitwize-music:check-take` holds a take against its track file, and `/bitwize-music:generate` runs it on the two new takes while you listen. It reports; it never picks a take.
+`/krypt-music:check-take` holds a take against its track file, and `/krypt-music:generate` runs it on the two new takes while you listen. It reports; it never picks a take.
 
 - **How**: `get_take_check_plan` numbers the lyric lines and writes the questions; the skill puts them to Suno's listening agent (`audio-listen`, read with `audio-listen-wait`); `evaluate_take_check` reads the JSON block the agent ends its answer with. A question holds 2,000 characters, so long lyrics are split across questions; only the first asks about the sound. The skill also reads each take once with `audio-retrieve` and hands the settings in its `metadata` to `evaluate_take_check`.
 - **What it checks**: lyric lines not sung, sung with different words or hard to understand, with what was heard instead; tempo against the BPM in the Style Box (a tempo measured at double or half the one asked for counts as a match — a relaxed 96 BPM song is often measured at 190); the voice against Vocal Gender; Exclude Styles items that turn up among the instruments; problems the agent names; a clean ending; length against the track's Target Duration, else the album's (a range is held to its midpoint, and a length inside the range passes).
@@ -295,11 +295,11 @@ The agent is not infallible: asked twice about one take, it agreed with itself o
 
 ## Visuals
 
-Suno's Visuals makes images and video for a song: cover art, clips of up to 15 seconds, and longer videos cut from clips and stills. The server has 18 tools for it. The plugin uses them for four things: **album art**, a **lyric video**, a **music video** and, on request, a **promo clip**. `/bitwize-music:album-art-director`, `/bitwize-music:lyric-video`, `/bitwize-music:music-video` and `/bitwize-music:promo-director` pre-approve the tools those take, and Claude Code asks before any other Visuals call. The rest of this section records what the tools are and what they cost, so that nobody spends credits by surprise.
+Suno's Visuals makes images and video for a song: cover art, clips of up to 15 seconds, and longer videos cut from clips and stills. The server has 18 tools for it. The plugin uses them for four things: **album art**, a **lyric video**, a **music video** and, on request, a **promo clip**. `/krypt-music:album-art-director`, `/krypt-music:lyric-video`, `/krypt-music:music-video` and `/krypt-music:promo-director` pre-approve the tools those take, and Claude Code asks before any other Visuals call. The rest of this section records what the tools are and what they cost, so that nobody spends credits by surprise.
 
 **Album art** (`artwork.generator: suno`)
 
-`/bitwize-music:album-art-director` has `image-create` make the cover from the art prompt in the album README. `get_album_art_plan` builds the request: the prompt, with the Negative Prompt as a last "Avoid:" line, `aspect: "1:1"`, and `model` when `artwork.suno_model` is set. A `suno_model` that is not a model id stops the plan, so that a typing mistake cannot fall through to Suno's default model and its price.
+`/krypt-music:album-art-director` has `image-create` make the cover from the art prompt in the album README. `get_album_art_plan` builds the request: the prompt, with the Negative Prompt as a last "Avoid:" line, `aspect: "1:1"`, and `model` when `artwork.suno_model` is set. A `suno_model` that is not a model id stops the plan, so that a typing mistake cannot fall through to Suno's default model and its price.
 
 1. **Price.** `image-create` with `dry_run: true` answers `{"dry_run": true, "credits": 1, "items": [{"task": "text_to_image", "model": "image-1", "takes": 2, "credits": 1}], "visuals_credits_remaining": N}` and spends nothing. The skill states that price and waits for a go-ahead.
 2. **Generate.** `image-create` answers `{"id": "gen_...", "status": "processing", "assets": [{"status", "label"}, ...], "visuals_credits_remaining": N}`. The credit is taken when the call is made.
@@ -309,7 +309,7 @@ Suno's Visuals makes images and video for a song: cover art, clips of up to 15 s
 
 *Measured with `image-1` (Fast):* one call made two 1024x1024 JPEGs for 1 Visuals credit, ready within seconds. `visuals-wait`, `visuals-show` and `visuals-download` spent nothing, and downloading an image spent no download credit. The link was a plain https address on `cdn1.suno.ai`, and the file behind it is made by the `visuals-download` call: the second take's address, built by hand before that call, answered `403`. One of the two test images carried a small mark like a signature in a corner, so look before filing.
 
-**Lyric video** (`/bitwize-music:lyric-video`)
+**Lyric video** (`/krypt-music:lyric-video`)
 
 `video-assemble` holds a picture under a song and, with `lyrics: true`, burns the words in as they are sung. The skill has it do that with the album's cover and the track's keeper.
 
@@ -329,7 +329,7 @@ The words are Suno's own reading of the take. A third take, whose `audio-lyrics-
 
 *Not measured:* the upload. `visuals-upload-create` answered `403` with reason `upload_consent_required`: Suno asks each account, once, to accept a notice about the rights to what it uploads. That notice is the user's to accept, on suno.com.
 
-**Promo clip** (`/bitwize-music:promo-director`, only on request)
+**Promo clip** (`/krypt-music:promo-director`, only on request)
 
 `video-create` makes a clip of 5 to 15 seconds from a prompt. Given `song_id` and `song_start_s`, the video model hears that passage of the song, and it becomes the clip's soundtrack.
 
@@ -348,7 +348,7 @@ Each take was an MP4 of 5.167 seconds: H.264 at 24 frames a second, 480x840, wit
 
 *Not measured:* `video-2` and 720p, a clip longer than five seconds, a clip that opens on a first frame, a take that fails, and a prompt that moderation refuses.
 
-**Music video** (`/bitwize-music:music-video`)
+**Music video** (`/krypt-music:music-video`)
 
 A Sequence is a timeline of shots over a song. Each shot holds a still, its keyframe, until a generated clip replaces it, and the cut can be exported at any point.
 
@@ -408,7 +408,7 @@ The Sequence stays on Suno with everything made for it. Run again, the skill loo
 
 ## Suno Studio (Premier)
 
-Suno Studio is Suno's editor in the browser. Suno's pricing page lists it under Premier only, so the plan from `account-usage` (`suno_account.plan.name`) decides whether it can be offered. `/bitwize-music:import-audio --from-suno` offers it (its step C2) as a third answer to the download-credit question, **studio** beside yes and no, and on its own once the credits run out. Other plans are asked only yes or no:
+Suno Studio is Suno's editor in the browser. Suno's pricing page lists it under Premier only, so the plan from `account-usage` (`suno_account.plan.name`) decides whether it can be offered. `/krypt-music:import-audio --from-suno` offers it (its step C2) as a third answer to the download-credit question, **studio** beside yes and no, and on its own once the credits run out. Other plans are asked only yes or no:
 
 - `open_in_studio(album, track, plan, browser)` opens `https://suno.com/studio?for_clip_id=<the keeper's clip id>&create_new=1`. That starts a new Studio project holding the song, in the browser named by `generation.studio_browser` (an app name), else the system's default. Any plan but Premier is refused.
 - The user selects the song's whole waveform in Studio's editor and clicks **Download .WAV**. Measured once, the file was a stereo WAV at 48 kHz, 16-bit, the same format as an `audio-download` WAV. It is named after the song's Suno title and the range downloaded, e.g. `Harbor [0m00s-2m37s].wav`.
@@ -423,7 +423,7 @@ Suno Studio is Suno's editor in the browser. Suno's pricing page lists it under 
 
 When the server is missing, not signed in, lacks a feature, or the track uses a Custom Model:
 
-1. `/bitwize-music:clipboard suno <album> <track>` copies the title, Style Box, Exclude Styles and lyrics.
+1. `/krypt-music:clipboard suno <album> <track>` copies the title, Style Box, Exclude Styles and lyrics.
 2. Paste into suno.com (the [auto-fill userscript](../../tools/userscripts/README.md) fills the form).
 3. Add a Generation Log row by hand and set the Suno Link.
 

@@ -13,7 +13,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 **Recovery Steps**:
 1. Move the track back to `Generated`. `Final` is terminal, so this needs `force=True`: `update_track_field(album, track, "status", "Generated", force=True)`. If the album had gone `Complete`, move it back too: `update_album_status(album, "In Progress", force=True)` (`Complete` → `In Progress` is not a normal transition either)
 2. In the Generation Log, take the ✓ off the old keeper's Rating and note the reason: "Needs regen - [reason]"
-3. Regenerate (`/bitwize-music:generate`, or edit-take / extend-take for one flaw). The status stays `Generated` while you do, as in the [regeneration workflow](status-tracking.md#regeneration-workflow)
+3. Regenerate (`/krypt-music:generate`, or edit-take / extend-take for one flaw). The status stays `Generated` while you do, as in the [regeneration workflow](status-tracking.md#regeneration-workflow)
 4. Log each new attempt with notes
 5. When the user marks a new keeper ✓, set `Final` again. No `force` needed: `Generated` → `Final` passes once a ✓ keeper is logged (and the Suno link is set, unless `generation.require_suno_link_for_final: false`)
 
@@ -83,7 +83,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 1. Fix lyrics in track file immediately
 2. Add note: "Lyrics revised [date] - [reason]"
 3. **If track was Final**: move it back to `Generated` with `force=True` and regenerate, as in §1. **If it is still `Generated`**: regenerate; the status stays `Generated` and no `force` is needed
-4. **If source-based**: set the track's Sources Verified back to `❌ Pending` (`update_track_field(album, track, "sources-verified", "❌ Pending")`, no `force` needed) and ask the user to re-verify with `/bitwize-music:verify-sources`. The pre-generation gate blocks regeneration until they do
+4. **If source-based**: set the track's Sources Verified back to `❌ Pending` (`update_track_field(album, track, "sources-verified", "❌ Pending")`, no `force` needed) and ask the user to re-verify with `/krypt-music:verify-sources`. The pre-generation gate blocks regeneration until they do
 5. Update Generation Log with regeneration notes
 
 **When to Delete vs Revert**: Never delete track file. Always fix in place and regenerate audio if needed.
@@ -94,7 +94,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Two tracks have same content, files named wrong, or track numbers don't match content.
 
-**Prevention**: Use `/bitwize-music:import-track` skill which validates naming. Review tracklist before generation.
+**Prevention**: Use `/krypt-music:import-track` skill which validates naming. Review tracklist before generation.
 
 **Recovery Steps**:
 1. Identify correct mapping: which file should be which track
@@ -112,7 +112,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Generated audio sounds completely wrong for the intended style. Wrong tempo, mood, or genre.
 
-**Prevention**: Use `/bitwize-music:suno-engineer` for style prompts. Test style on one track before batch generation.
+**Prevention**: Use `/krypt-music:suno-engineer` for style prompts. Test style on one track before batch generation.
 
 **Recovery Steps**:
 1. Document what went wrong in Generation Log
@@ -156,7 +156,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 1. Check rejection reason (dimensions, file size, content policy)
 2. Regenerate with correct specs using art director prompt
 3. Save new art with version number: `album-art-v2.jpg`
-4. Use `/bitwize-music:import-art` to place in correct locations
+4. Use `/krypt-music:import-art` to place in correct locations
 5. Update album README if art prompt was revised
 6. Re-upload to platforms
 
@@ -168,7 +168,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Files saved to wrong directory, can't find expected files, path errors in skills.
 
-**Prevention**: Always read `~/.bitwize-music/config.yaml` before file operations. Use import skills.
+**Prevention**: Always read `~/.krypt-music/config.yaml` before file operations. Use import skills.
 
 **Recovery Steps**:
 1. Read config to get correct paths
@@ -178,7 +178,7 @@ This document covers edge cases and recovery procedures for common workflow issu
    - Audio: `{audio_root}/artists/{artist}/albums/{genre}/{album}/`
    - Documents: `{documents_root}/artists/{artist}/albums/{genre}/{album}/`
 4. Verify no broken references in track files
-5. Run `/bitwize-music:validate-album` to confirm structure
+5. Run `/krypt-music:validate-album` to confirm structure
 
 **When to Delete vs Revert**: Move files, don't delete. Only delete after confirming files are in correct location.
 
@@ -207,7 +207,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Generated audio has mispronounced names, homographs read wrong, or acronyms spoken as words.
 
-**Prevention**: ALWAYS run `/bitwize-music:pronunciation-specialist` before generation. Check homographs (live, lead, read, wind, tear, bass, close).
+**Prevention**: ALWAYS run `/krypt-music:pronunciation-specialist` before generation. Check homographs (live, lead, read, wind, tear, bass, close).
 
 **Recovery Steps**:
 1. Identify all mispronounced words in the track
@@ -228,13 +228,13 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Albums missing from `list_albums`/`find_album`, wrong statuses or titles after a manual file edit, MCP tools return "Run rebuild_state first", `diagnose` reports state_cache "Cannot parse state.json", or `album_collisions` looks stale.
 
-**Prevention**: Prefer MCP tools (which write the cache atomically) over hand-editing files. Never edit `~/.bitwize-music/cache/state.json` directly — it's a derived cache, not source data. The cache auto-reloads when `state.json` or `config.yaml` mtime changes and auto-rebuilds on a schema-version bump.
+**Prevention**: Prefer MCP tools (which write the cache atomically) over hand-editing files. Never edit `~/.krypt-music/cache/state.json` directly — it's a derived cache, not source data. The cache auto-reloads when `state.json` or `config.yaml` mtime changes and auto-rebuilds on a schema-version bump.
 
 **Recovery Steps**:
 1. Run `diagnose` (or `health_check`) and read the `state_cache` check to confirm the cache is the problem
 2. Run the `rebuild_state` MCP tool to regenerate `state.json` from the markdown files on disk
-3. If the rebuild reports `collision_count` > 0, resolve the slug collision (rename one album with `/bitwize-music:rename` or move its directory), then `rebuild_state` again
-4. If `state.json` is unparseable and rebuild still fails, delete `~/.bitwize-music/cache/state.json` and run `rebuild_state` (it recreates the file from scratch)
+3. If the rebuild reports `collision_count` > 0, resolve the slug collision (rename one album with `/krypt-music:rename` or move its directory), then `rebuild_state` again
+4. If `state.json` is unparseable and rebuild still fails, delete `~/.krypt-music/cache/state.json` and run `rebuild_state` (it recreates the file from scratch)
 5. Verify with `list_albums` that albums and statuses match reality
 
 **Note on auto-recovery (#383/#381/#398)**: When a `rename`/move operation returns `cache_rebuilt: true`, the server already detected a cache divergence and rebuilt from disk for you — no action needed. If it instead returns a `warning` telling you to run `rebuild_state`, the automatic recovery failed and you must run it manually before trusting album lookups.
@@ -264,10 +264,10 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: A track or album is missing from `list_albums`/`get_track`, shows blank or wrong fields, or `rebuild_state` skips it. Frontmatter YAML won't parse (unquoted colon, bad indentation, missing closing `---`), or required sections/fields are absent.
 
-**Prevention**: Edit track/album files through the skills (`/bitwize-music:import-track`, status via `update_track_field`) rather than hand-editing frontmatter. Keep both `---` fences and start from the templates in `{plugin_root}/templates/`.
+**Prevention**: Edit track/album files through the skills (`/krypt-music:import-track`, status via `update_track_field`) rather than hand-editing frontmatter. Keep both `---` fences and start from the templates in `{plugin_root}/templates/`.
 
 **Recovery Steps**:
-1. Run `/bitwize-music:validate-album <album-name>` to pinpoint the broken file and the missing or invalid fields
+1. Run `/krypt-music:validate-album <album-name>` to pinpoint the broken file and the missing or invalid fields
 2. Open the flagged markdown and fix the structure: matching `---` frontmatter fences top and bottom, valid YAML (quote any value containing `:`), and a valid `title`. Note the parser reads `Status` from the **Track Details** table, *not* frontmatter, and derives the track number from the file's zero-padded name prefix (`01-`, `02-`) rather than any field — repair a wrong status in that table (or via `update_track_field`) and fix ordering by renaming the file, not by editing frontmatter
 3. Compare against a healthy sibling track or the template if unsure of the schema
 4. Run `rebuild_state` so the corrected file is re-indexed
@@ -284,7 +284,7 @@ This document covers edge cases and recovery procedures for common workflow issu
 **Prevention**: Batch status changes apply one track at a time — each `update_track_field` call is its own atomic write, so no single file is ever left half-written. Note which tracks you intend to change before starting.
 
 **Recovery Steps**:
-1. Run `list_albums`/`get_track` (or `/bitwize-music:album-dashboard`) to see which tracks were and weren't updated
+1. Run `list_albums`/`get_track` (or `/krypt-music:album-dashboard`) to see which tracks were and weren't updated
 2. Re-run the operation only on the tracks that were missed — each write is atomic and idempotent, so re-applying a field that's already set is harmless
 3. If the cache looks out of sync with the files after the partial run, run `rebuild_state`
 4. Confirm the album status advanced once all tracks reached the target level (all `Final` → album `Complete`)
@@ -297,11 +297,11 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 **Symptoms**: Skills error that a root path doesn't exist; `diagnose` reports config "does not exist: <path>" or "Missing required config field"; a `content_root`/`audio_root`/`documents_root` points at a deleted directory or a broken symlink; content "vanishes" because its root moved. (Distinct from Scenario 10, where config is correct but files landed in the wrong place.)
 
-**Prevention**: Keep `~/.bitwize-music/config.yaml` pointing at real, existing directories. After moving a content/audio/documents root, update config the same session.
+**Prevention**: Keep `~/.krypt-music/config.yaml` pointing at real, existing directories. After moving a content/audio/documents root, update config the same session.
 
 **Recovery Steps**:
 1. Run `diagnose` and read the `config` check — it lists every missing field and every root path that doesn't resolve
-2. If a directory was moved or deleted, recreate/restore it or update the path in `~/.bitwize-music/config.yaml` (use `/bitwize-music:configure` for a guided edit)
+2. If a directory was moved or deleted, recreate/restore it or update the path in `~/.krypt-music/config.yaml` (use `/krypt-music:configure` for a guided edit)
 3. For a broken symlink, repoint it at the real target (`ln -sfn <target> <link>`) or replace it with a real directory
 4. Editing `config.yaml` changes its mtime, so the cache reloads automatically; if paths still look wrong, run `rebuild_state`
 5. Re-run `diagnose` to confirm all paths resolve
@@ -312,21 +312,21 @@ This document covers edge cases and recovery procedures for common workflow issu
 
 ## 18. Plugin Corrupted or MCP Server Broken
 
-**Symptoms**: MCP tools unavailable or erroring at session start; `health_check` reports missing or ghost skills; skills you expect don't appear; the `bitwize-music-mcp` server fails to start (import errors, missing venv).
+**Symptoms**: MCP tools unavailable or erroring at session start; `health_check` reports missing or ghost skills; skills you expect don't appear; the `krypt-music-mcp` server fails to start (import errors, missing venv).
 
-**Prevention**: Install and upgrade via the marketplace (`claude plugin update bitwize-music`) rather than editing the cached plugin. Keep the venv in sync (session-start venv check / `check_venv_health`).
+**Prevention**: Install and upgrade via the marketplace (`claude plugin update krypt-music`) rather than editing the cached plugin. Keep the venv in sync (session-start venv check / `check_venv_health`).
 
 **Recovery Steps**:
-1. If MCP tools are entirely unavailable, the server didn't start — run `/bitwize-music:setup` (or `/bitwize-music:setup mcp`) to detect the Python environment and reinstall dependencies. Quick check (macOS/Linux/WSL; on Windows swap in `~/.bitwize-music/venv/Scripts/python.exe`, or `%USERPROFILE%\.bitwize-music\venv\Scripts\python.exe` for cmd/PowerShell):
+1. If MCP tools are entirely unavailable, the server didn't start — run `/krypt-music:setup` (or `/krypt-music:setup mcp`) to detect the Python environment and reinstall dependencies. Quick check (macOS/Linux/WSL; on Windows swap in `~/.krypt-music/venv/Scripts/python.exe`, or `%USERPROFILE%\.krypt-music\venv\Scripts\python.exe` for cmd/PowerShell):
 
    ```bash
-   ~/.bitwize-music/venv/bin/python3 -c "import mcp.server.mcpserver" 2>/dev/null || ~/.bitwize-music/venv/bin/python3 -c "import mcp.server.fastmcp"
+   ~/.krypt-music/venv/bin/python3 -c "import mcp.server.mcpserver" 2>/dev/null || ~/.krypt-music/venv/bin/python3 -c "import mcp.server.fastmcp"
    ```
 
    Probe both server modules, never bare `mcp`. The server takes either SDK line — 2.x serves `MCPServer` from `mcp.server.mcpserver`, 1.x serves `FastMCP` from `mcp.server.fastmcp` — but a bare `import mcp` succeeds even when neither is present, reporting healthy on an install the server cannot boot on ([#537](https://github.com/bitwize-music-studio/claude-ai-music-skills/issues/537))
-2. If the server runs but skills are missing/ghost, `health_check` will say so — run `claude plugin update bitwize-music` to refresh the plugin cache, then restart the session
+2. If the server runs but skills are missing/ghost, `health_check` will say so — run `claude plugin update krypt-music` to refresh the plugin cache, then restart the session
 3. If `health_check` reports skills `no_cache`, the plugin isn't installed via the marketplace — reinstall it (or use `--plugin-dir` for local development)
-4. If the venv is stale or missing (`check_venv_health` → `stale`/`no_venv`), run the reported `pip install -r requirements.txt` fix, or `/bitwize-music:setup` to rebuild the venv
+4. If the venv is stale or missing (`check_venv_health` → `stale`/`no_venv`), run the reported `pip install -r requirements.txt` fix, or `/krypt-music:setup` to rebuild the venv
 5. Once tools respond, run `rebuild_state` and `diagnose` to confirm a clean baseline
 
 **When to Delete vs Revert**: Reinstall or refresh the plugin and venv rather than hand-patching cached skill files. Your content lives under the config roots, not in the plugin cache, so a plugin reinstall never touches your albums.
@@ -356,7 +356,7 @@ For major disasters (data loss, corrupted files, accidental mass deletion):
 ### When All Else Fails
 1. Export what you can (lyrics from track files, notes from READMEs)
 2. Document what was lost
-3. Start fresh with `/bitwize-music:new-album`
+3. Start fresh with `/krypt-music:new-album`
 4. Import salvaged content
 
 ---
@@ -366,7 +366,7 @@ For major disasters (data loss, corrupted files, accidental mass deletion):
 Verify before each phase to avoid recovery scenarios:
 
 ### Before Research
-- [ ] Config file readable (`~/.bitwize-music/config.yaml`)
+- [ ] Config file readable (`~/.krypt-music/config.yaml`)
 - [ ] Album directory exists in correct location
 - [ ] SOURCES.md created in album directory
 
@@ -407,7 +407,7 @@ Sometimes a fresh start is better than fixing. Consider starting over when:
 
 ### How to Start Over Cleanly
 1. Rename old album directory: `album-name` → `album-name-OLD`
-2. Create fresh album: `/bitwize-music:new-album album-name genre`
+2. Create fresh album: `/krypt-music:new-album album-name genre`
 3. Salvage what works from OLD version (copy specific content)
 4. Delete OLD directory only after new album is complete
 5. Document lessons learned for future reference

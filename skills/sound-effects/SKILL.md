@@ -7,7 +7,7 @@ effort: low
 allowed-tools:
   - Read
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-download
   - mcp__suno__audio-listen
@@ -79,7 +79,7 @@ Leave out **Fitted** when nothing is fitted. Wait for an explicit yes. Silence i
 
 ## Step 6: Let the User Hear Them
 
-Report both, and open their song pages with `open_song_page`, as `/bitwize-music:listen` opens takes — that is free:
+Report both, and open their song pages with `open_song_page`, as `/krypt-music:listen` opens takes — that is free:
 
 ```
 SOUNDS — rain on a window (loop)
@@ -94,7 +94,7 @@ If the user wonders what one of them holds, Suno's listening agent says for free
 
 ## Step 7: Save One (on Request)
 
-When the user wants a sound on disk, download it as `/bitwize-music:import-audio` § Importing From Suno step C does: `audio-download(id, format: "wav")` without `confirm` first. A `requires_credit` answer needs the user's yes, because it spends a download credit. Save it to the matching path in `save.files` — `sounds/` under the album's audio folder, which the mastering tools never read.
+When the user wants a sound on disk, download it as `/krypt-music:import-audio` § Importing From Suno step C does: `audio-download(id, format: "wav")` without `confirm` first. A `requires_credit` answer needs the user's yes, because it spends a download credit. Save it to the matching path in `save.files` — `sounds/` under the album's audio folder, which the mastering tools never read.
 
 Nothing in the plugin mixes a sound into a track. The file is for a DAW or a video edit.
 

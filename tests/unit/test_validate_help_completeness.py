@@ -29,9 +29,9 @@ def make_repo(
         (skill_dir / "SKILL.md").write_text(f"---\nname: {name}\n---\nbody\n")
     help_dir = tmp_path / "skills" / "help"
     help_dir.mkdir(parents=True, exist_ok=True)
-    help_lines = "\n".join(f"- `/bitwize-music:{r}` - desc" for r in help_refs)
+    help_lines = "\n".join(f"- `/krypt-music:{r}` - desc" for r in help_refs)
     (help_dir / "SKILL.md").write_text(f"---\nname: help\n---\n{help_lines}\n")
-    rules_lines = "\n".join(f"- use `/bitwize-music:{r}` here" for r in rules_refs)
+    rules_lines = "\n".join(f"- use `/krypt-music:{r}` here" for r in rules_refs)
     rules_lines += "\n" + "\n".join(f"- Do a thing → `{r}`" for r in arrow_refs)
     (tmp_path / "reference").mkdir(exist_ok=True)
     (tmp_path / "reference" / "plugin-rules.md").write_text(f"# Test\n{rules_lines}\n")
@@ -81,7 +81,7 @@ def test_mcp_tool_names_after_an_arrow_are_not_skills(tmp_path):
 
 def test_agents_md_is_scanned_too(tmp_path):
     root = make_repo(tmp_path, ["alpha"], help_refs=["alpha", "help"], rules_refs=["alpha"])
-    (root / "AGENTS.md").write_text("Run `/bitwize-music:retired-skill` first.\n")
+    (root / "AGENTS.md").write_text("Run `/krypt-music:retired-skill` first.\n")
     assert check_router_ghosts(root, get_all_skills(root)) == ["retired-skill"]
 
 

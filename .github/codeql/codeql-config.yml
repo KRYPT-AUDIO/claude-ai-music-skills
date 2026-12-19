@@ -6,7 +6,7 @@
 # test doing the unsafe thing. All eleven alerts raised before this file existed
 # were in tests/ and dismissed as "used in tests" (#1-#11). The code tests
 # exercise lives in tools/, servers/ and hooks/, which stay in scope.
-name: "bitwize-music CodeQL config"
+name: "krypt-music CodeQL config"
 
 paths-ignore:
   - tests

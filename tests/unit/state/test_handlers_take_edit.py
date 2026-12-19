@@ -230,7 +230,7 @@ class TestJoinedTake:
     """
 
     JOINED_LYRICS = EXTEND_LYRICS + "\n\n" + VERSE_2_ON
-    # As /bitwize-music:extend-take logs the two joined songs (get_extension_request's log_notes).
+    # As /krypt-music:extend-take logs the two joined songs (get_extension_request's log_notes).
     LOG = (
         _row(1, CLIP_A, notes="0:55, via MCP, 10 credits"),
         _row(2, CLIP_B, notes="1:37, take 1 extended from 0:46, via MCP, 10 credits"),

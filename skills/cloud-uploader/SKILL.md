@@ -20,7 +20,7 @@ Upload promo videos and other album content to cloud storage (Cloudflare R2 or A
 
 ## Purpose
 
-After generating promo videos with `/bitwize-music:promo-director`, upload them to cloud storage for:
+After generating promo videos with `/krypt-music:promo-director`, upload them to cloud storage for:
 - Hosting on websites
 - Sharing via direct links
 - CDN distribution
@@ -45,7 +45,7 @@ Optional step after promo-director, before release-director.
 
 ### Cloud Configuration
 
-Cloud credentials must be configured in `~/.bitwize-music/config.yaml`:
+Cloud credentials must be configured in `~/.krypt-music/config.yaml`:
 
 ```yaml
 cloud:
@@ -71,7 +71,7 @@ See `${CLAUDE_PLUGIN_ROOT}/reference/cloud/setup-guide.md` for detailed setup in
 
 ### Required Files
 
-- Promo videos generated (run `/bitwize-music:promo-director` first)
+- Promo videos generated (run `/krypt-music:promo-director` first)
 - Located at: `{audio_root}/artists/{artist}/albums/{genre}/{album}/promo_videos/`
 - Album sampler at: `{audio_root}/artists/{artist}/albums/{genre}/{album}/album_sampler.mp4`
 
@@ -79,13 +79,13 @@ See `${CLAUDE_PLUGIN_ROOT}/reference/cloud/setup-guide.md` for detailed setup in
 
 ```bash
 # If using the shared venv (recommended)
-~/.bitwize-music/venv/bin/pip install -r ${CLAUDE_PLUGIN_ROOT}/requirements.txt
+~/.krypt-music/venv/bin/pip install -r ${CLAUDE_PLUGIN_ROOT}/requirements.txt
 
 # Or install separately
 pip install boto3
 ```
 
-The upload script uses `~/.bitwize-music/venv` if available, otherwise falls back to system Python.
+The upload script uses `~/.krypt-music/venv` if available, otherwise falls back to system Python.
 
 ## Workflow
 
@@ -93,7 +93,7 @@ The upload script uses `~/.bitwize-music/venv` if available, otherwise falls bac
 
 **Check config:**
 ```bash
-cat ~/.bitwize-music/config.yaml | grep -A 20 "cloud:"
+cat ~/.krypt-music/config.yaml | grep -A 20 "cloud:"
 ```
 
 Verify:
@@ -111,7 +111,7 @@ If missing:
 ```
 Error: Promo videos not found.
 
-Generate with: /bitwize-music:promo-director {album}
+Generate with: /krypt-music:promo-director {album}
 ```
 
 ### 2. Get Python Command
@@ -188,7 +188,7 @@ $PYTHON "$PLUGIN_DIR/tools/cloud/upload_to_cloud.py" {album} --public
 **Next Steps:**
 1. Verify files in cloud dashboard
 2. If public: Test URLs work
-3. Continue to release: /bitwize-music:release-director {album}
+3. Continue to release: /krypt-music:release-director {album}
 ```
 
 ## Upload Path Structure
@@ -216,9 +216,9 @@ Files are organized in the bucket as:
             └── album_sampler.mp4
 ```
 
-**Example for album "my-album" by "bitwize" in rock genre:**
-- Local: `~/music/artists/bitwize/albums/rock/my-album/`
-- Cloud: `bitwize/my-album/promos/` (NOT `bitwize/albums/rock/my-album/`)
+**Example for album "my-album" by "krypt" in rock genre:**
+- Local: `~/music/artists/krypt/albums/rock/my-album/`
+- Cloud: `krypt/my-album/promos/` (NOT `krypt/albums/rock/my-album/`)
 
 ## Command Options
 
@@ -235,10 +235,10 @@ Files are organized in the bucket as:
 
 | In Claude Code | Result |
 |---|---|
-| `/bitwize-music:cloud-uploader my-album` | Upload promos and sampler |
-| `/bitwize-music:cloud-uploader my-album --dry-run` | Preview the upload |
-| `/bitwize-music:cloud-uploader my-album --type promos` | Upload promos only |
-| `/bitwize-music:cloud-uploader my-album --public` | Upload with public access |
+| `/krypt-music:cloud-uploader my-album` | Upload promos and sampler |
+| `/krypt-music:cloud-uploader my-album --dry-run` | Preview the upload |
+| `/krypt-music:cloud-uploader my-album --type promos` | Upload promos only |
+| `/krypt-music:cloud-uploader my-album --public` | Upload with public access |
 
 ## Error Handling
 
@@ -256,7 +256,7 @@ Files are organized in the bucket as:
 - Verify artist name in config matches
 
 **"No files found to upload"**
-- Generate promo videos first: `/bitwize-music:promo-director {album}`
+- Generate promo videos first: `/krypt-music:promo-director {album}`
 
 **"Access Denied"**
 - Check credentials are correct
@@ -285,7 +285,7 @@ After promo generation:
 ```
 Promo videos generated successfully.
 
-**Optional:** Upload to cloud storage: /bitwize-music:cloud-uploader {album}
+**Optional:** Upload to cloud storage: /krypt-music:cloud-uploader {album}
 ```
 
 ### Handoff TO
@@ -296,7 +296,7 @@ After cloud upload:
 ```
 Cloud upload complete.
 
-Ready for release workflow: /bitwize-music:release-director {album}
+Ready for release workflow: /krypt-music:release-director {album}
 ```
 
 ## Supported Providers

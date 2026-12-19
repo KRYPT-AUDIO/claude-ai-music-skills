@@ -35,7 +35,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 # ---------------------------------------------------------------------------
 # Mock MCP SDK if not installed (same pattern as test_handlers_streaming.py)
@@ -155,7 +155,7 @@ def override_env(tmp_path):
     overrides_dir = tmp_path / "overrides"
     overrides_dir.mkdir()
     (overrides_dir / "pronunciation-guide.md").write_text(
-        "# Pronunciation\n\nbitwize -> bit-wize\n", encoding="utf-8",
+        "# Pronunciation\n\nkrypt -> bit-wize\n", encoding="utf-8",
     )
 
     state = {"config": {"overrides_dir": str(overrides_dir)}}

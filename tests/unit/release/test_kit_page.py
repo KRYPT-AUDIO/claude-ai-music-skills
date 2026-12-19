@@ -72,5 +72,5 @@ def test_the_json_round_trips_with_its_version():
     data = json.loads(render_json(kit))
     assert data["version"] == 1
     assert data["album_title"] == "Paper Boats"
-    assert data["distrokid"][0]["fields"][0] == {"label": "Artist", "value": "bitwize", "long": False}
+    assert data["distrokid"][0]["fields"][0] == {"label": "Artist", "value": "krypt", "long": False}
     assert data["checks"] == [{"level": "info", "message": "Masters: PCM_24 96000 Hz"}]

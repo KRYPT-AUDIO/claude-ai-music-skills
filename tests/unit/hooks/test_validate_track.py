@@ -37,7 +37,7 @@ validate_track = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(validate_track)
 
 
-_TRACK_PATH = "/content/artists/bitwize/albums/synthwave/my-album/tracks/01-opener.md"
+_TRACK_PATH = "/content/artists/krypt/albums/synthwave/my-album/tracks/01-opener.md"
 
 
 def _frontmatter(**fields: str) -> str:
@@ -205,10 +205,10 @@ class TestFileScoping:
     @pytest.mark.parametrize(
         "path",
         [
-            "/content/artists/bitwize/albums/synthwave/my-album/README.md",
-            "/content/artists/bitwize/albums/synthwave/my-album/tracks/notes.txt",
+            "/content/artists/krypt/albums/synthwave/my-album/README.md",
+            "/content/artists/krypt/albums/synthwave/my-album/tracks/notes.txt",
             "/content/tracksnotadir/01-opener.md",
-            "/home/bitwize/GitHub/plugin/tools/state/indexer.py",
+            "/home/krypt/GitHub/plugin/tools/state/indexer.py",
             "",
         ],
     )
@@ -232,7 +232,7 @@ class TestFileScoping:
 
 
 _WIN_TRACK_PATH = (
-    r"C:\Users\me\bitwize-music\artists\bitwize\albums\synthwave\my-album"
+    r"C:\Users\me\krypt-music\artists\krypt\albums\synthwave\my-album"
     r"\tracks\01-opener.md"
 )
 

@@ -7,7 +7,7 @@ effort: medium
 allowed-tools:
   - Read
   - Edit
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-upgrade
   - mcp__suno__account-usage
   - mcp__suno__audio-extensions-create
@@ -42,10 +42,10 @@ Measured on a one-minute song: one call made **two** continuations for **10 song
 
 Expected format: `<album-name> <track> [take N] --at <m:ss | end> [--from "<section>"]`
 
-Find the album and track as `/bitwize-music:generate` does. Two things are needed; ask for whichever is missing.
+Find the album and track as `/krypt-music:generate` does. Two things are needed; ask for whichever is missing.
 
 - **Where to carry on from** — a time in the take, at the end of a sung line. `end` means the take's whole length, which keeps its last chord or fade in the middle of the longer song; to replace an ending, carry on from before it. If the user names a line instead of a time ("after 'there's a light to hold'"), ask Suno's listening agent, which is free: `audio-listen(id: <the take's clip id>, question: "At what time, in seconds, does the line \"…\" end? End with a JSON block with the field line_ends_at_s.")`, then `audio-listen-wait`. Say the time back and let the user correct it; the agent can be off.
-- **What follows** — a section of the track's Lyrics Box. The continuation is sent that section and everything after it. New words go into the Lyrics Box first, through `/bitwize-music:lyric-writer`, so they pass the same checks as the rest of the track; after that they are a section like any other.
+- **What follows** — a section of the track's Lyrics Box. The continuation is sent that section and everything after it. New words go into the Lyrics Box first, through `/krypt-music:lyric-writer`, so they pass the same checks as the rest of the track; after that they are a section like any other.
 
 ## Step 2: Check the Suno Server
 
@@ -68,7 +68,7 @@ Then `get_extension_request(album_slug, track_slug, take: N, continue_at: "<time
 | `take_length_rounded` (a warning) | The Generation Log holds the take's length to the second, so the tool carried on half a second early to stay inside the take. For its exact end, read the take, free: `audio-retrieve(id: <source.clip_id>)`, and call again with `take_length_s: <metadata.duration>` |
 | `continue_at_clamped` (a warning) | The time given was at or just past the end of the take; say it is carried on from the end instead, which keeps its ending in the middle of the song |
 | Any other blocking problem | Show it and stop |
-| `voice` is set | Find its id with `voices-list`, as `/bitwize-music:generate` Step 4 does, and add it to the request as `voice_id` |
+| `voice` is set | Find its id with `voices-list`, as `/krypt-music:generate` Step 4 does, and add it to the request as `voice_id` |
 | A key in `needs_grant` while `features` lacks `controls.advanced` | Remove it from the request and say so in the summary |
 
 ## Step 4: Show the Summary and Get a Go-Ahead
@@ -98,7 +98,7 @@ Go ahead?   yes · without Max Mode · cancel
 5. If the album has a workspace (`request.workspace_id`), file the two joined songs in it: `workspaces-update-clips(id: <that id>, add: [<both joined ids>])`. The continuations are filed already; a joined song is not.
 6. Call `account-usage` again. Credits spent = balance before − balance after.
 
-Failures are handled as in `/bitwize-music:generate` Step 6, down to `account-upgrade` on a `402`. If one join fails, say so and log the other whole song; `audio-full-song` may be asked again for the same continuation up to three times.
+Failures are handled as in `/krypt-music:generate` Step 6, down to `account-upgrade` on a `402`. If one join fails, say so and log the other whole song; `audio-full-song` may be asked again for the same continuation up to three times.
 
 ## Step 6: Log and Hand Off
 
@@ -114,9 +114,9 @@ Failures are handled as in `/bitwize-music:generate` Step 6, down to `account-up
      Spent 10 song credits. 9,843 left.
    ```
 
-3. Continue into `/bitwize-music:listen` for the two new rows — tell the user to listen across the join, and give its time — then `/bitwize-music:check-take` for them, as `/bitwize-music:generate` Step 8 does.
+3. Continue into `/krypt-music:listen` for the two new rows — tell the user to listen across the join, and give its time — then `/krypt-music:check-take` for them, as `/krypt-music:generate` Step 8 does.
 
-The track's status does not change, and the original take stays in the log. If the user keeps an extended take, approval works as always (`/bitwize-music:listen` Step 7, with its `audio-like` and `audio-unlike`).
+The track's status does not change, and the original take stays in the log. If the user keeps an extended take, approval works as always (`/krypt-music:listen` Step 7, with its `audio-like` and `audio-unlike`).
 
 ## Remember
 

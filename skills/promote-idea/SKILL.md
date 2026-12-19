@@ -5,7 +5,7 @@ argument-hint: <"idea title"> [album-slug-override]
 model: haiku
 allowed-tools:
   - Read
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task
@@ -107,14 +107,14 @@ On success, report:
 ```
 Promoted "Kleine Welt" → album "kleine-welt"
 
-Location: ~/bitwize-music/artists/bitwize/albums/electronic/kleine-welt/
+Location: ~/krypt-music/artists/krypt/albums/electronic/kleine-welt/
 Files:    README.md, tracks/
 
 Concept block injected into README.md from idea.
 Idea status: Pending → In Progress
 
 Next step:
-  /bitwize-music:album-conceptualizer
+  /krypt-music:album-conceptualizer
 
   This walks through the 7 Planning Phases (Vision, Identity, Sonic
   Direction, Structure, Tracks, Content, Approval) to develop the concept
@@ -137,7 +137,7 @@ For documentary albums, add:
 ```
 Error: Idea "Nonexistent" not found in IDEAS.md.
 
-Check available ideas: /bitwize-music:album-ideas list
+Check available ideas: /krypt-music:album-ideas list
 ```
 
 **Idea already promoted:**
@@ -145,7 +145,7 @@ Check available ideas: /bitwize-music:album-ideas list
 ```
 Error: Idea "Already Active" is already promoted (status: In Progress).
 
-If you want to rename or re-scaffold, use /bitwize-music:rename on the
+If you want to rename or re-scaffold, use /krypt-music:rename on the
 existing album instead.
 ```
 
@@ -154,7 +154,7 @@ existing album instead.
 ```
 Error: Idea "No Genre" has no **Genre** field in IDEAS.md.
 
-Set the genre first: /bitwize-music:album-ideas edit "No Genre"
+Set the genre first: /krypt-music:album-ideas edit "No Genre"
 ```
 
 **Invalid genre:**
@@ -171,8 +171,8 @@ Fix the genre in IDEAS.md, then retry.
 Error: Album "kleine-welt" already exists.
 
 Options:
-1. Supply a different slug: /bitwize-music:promote-idea "Kleine Welt" kleine-welt-2
-2. Resume the existing album: /bitwize-music:resume kleine-welt
+1. Supply a different slug: /krypt-music:promote-idea "Kleine Welt" kleine-welt-2
+2. Resume the existing album: /krypt-music:resume kleine-welt
 ```
 
 ---
@@ -182,7 +182,7 @@ Options:
 ### Simple title
 
 ```
-/bitwize-music:promote-idea "Kleine Welt"
+/krypt-music:promote-idea "Kleine Welt"
 ```
 
 Auto-derives slug `kleine-welt`, asks about documentary flag, calls
@@ -191,7 +191,7 @@ Auto-derives slug `kleine-welt`, asks about documentary flag, calls
 ### Explicit slug override
 
 ```
-/bitwize-music:promote-idea "The Great Molasses Flood" molasses-1919
+/krypt-music:promote-idea "The Great Molasses Flood" molasses-1919
 ```
 
 Uses `molasses-1919` instead of the auto-derived `the-great-molasses-flood`.
@@ -199,7 +199,7 @@ Uses `molasses-1919` instead of the auto-derived `the-great-molasses-flood`.
 ### Documentary album
 
 ```
-/bitwize-music:promote-idea "The Great Molasses Flood" documentary
+/krypt-music:promote-idea "The Great Molasses Flood" documentary
 ```
 
 Creates `RESEARCH.md` and `SOURCES.md` in addition to the standard README
@@ -212,7 +212,7 @@ and tracks directory.
 The manual workflow required three steps in sequence:
 
 1. `get_ideas` to find the idea's genre
-2. `/bitwize-music:new-album <slug> <genre>` with a slug the user invented
+2. `/krypt-music:new-album <slug> <genre>` with a slug the user invented
 3. `update_idea("<title>", "status", "In Progress")`
 
 Problems this skill solves:
@@ -233,7 +233,7 @@ Problems this skill solves:
 1. **Pending-only** — Only `Pending` ideas can be promoted. `In Progress`
    and `Complete` ideas return an error.
 2. **One-way operation** — Promotion creates files and updates state. There
-   is no "unpromote"; use `/bitwize-music:rename` or manual cleanup if you
+   is no "unpromote"; use `/krypt-music:rename` or manual cleanup if you
    need to redo.
 3. **Concept is preserved** — The idea's concept survives in two places
    after promotion: the idea's entry in `IDEAS.md` (historical record) and

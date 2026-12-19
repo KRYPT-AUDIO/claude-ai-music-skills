@@ -51,10 +51,10 @@ def get_all_skills(plugin_root: Path) -> list[str]:
 ROUTER_FILES = ("reference/plugin-rules.md", "AGENTS.md", "CLAUDE.md")
 RULES_FILE = ROUTER_FILES[0]
 
-# ``/bitwize-music:name`` anywhere, and a bare backticked name after an arrow,
+# ``/krypt-music:name`` anywhere, and a bare backticked name after an arrow,
 # the form the rules' routing list uses (``Plan an album → `album-conceptualizer```).
 # MCP tool names (``list_skills``) contain underscores and are skipped.
-_COMMAND_REF = re.compile(r"/bitwize-music:([a-z0-9][a-z0-9-]*)")
+_COMMAND_REF = re.compile(r"/krypt-music:([a-z0-9][a-z0-9-]*)")
 _ARROW_REF = re.compile(r"→ `([a-z0-9][a-z0-9_-]*)")
 
 
@@ -107,7 +107,7 @@ def check_help_skill(plugin_root: Path, skills: list[str]) -> list[str]:
             continue
 
         # Check for skill reference
-        skill_pattern = f"/bitwize-music:{skill}"
+        skill_pattern = f"/krypt-music:{skill}"
         if skill_pattern not in help_content:
             missing.append(skill)
 

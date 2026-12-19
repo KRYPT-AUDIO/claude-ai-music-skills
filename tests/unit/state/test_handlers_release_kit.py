@@ -14,7 +14,7 @@ import soundfile as sf
 from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 for _path in (PROJECT_ROOT, SERVER_DIR):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
@@ -92,13 +92,13 @@ class _FakeCache:
 
 @pytest.fixture
 def album(tmp_path, monkeypatch):
-    content = tmp_path / "content" / "artists" / "bitwize" / "albums" / "folk" / "paper-boats"
+    content = tmp_path / "content" / "artists" / "krypt" / "albums" / "folk" / "paper-boats"
     (content / "tracks").mkdir(parents=True)
     (content / "README.md").write_text(README, encoding="utf-8")
     (content / "tracks" / "01-harbor.md").write_text(VOCAL, encoding="utf-8")
     (content / "tracks" / "02-tide.md").write_text(INSTRUMENTAL, encoding="utf-8")
 
-    audio = tmp_path / "audio" / "artists" / "bitwize" / "albums" / "folk" / "paper-boats"
+    audio = tmp_path / "audio" / "artists" / "krypt" / "albums" / "folk" / "paper-boats"
     (audio / "mastered").mkdir(parents=True)
     for slug in ("01-harbor", "02-tide"):
         sf.write(str(audio / "mastered" / f"{slug}.wav"),
@@ -110,7 +110,7 @@ def album(tmp_path, monkeypatch):
         from tools.state.indexer import build_state
 
         state = build_state({
-            "artist": {"name": "bitwize"},
+            "artist": {"name": "krypt"},
             "paths": {"content_root": str(tmp_path / "content"),
                       "audio_root": str(tmp_path / "audio"),
                       "documents_root": str(tmp_path / "documents")},
@@ -121,7 +121,7 @@ def album(tmp_path, monkeypatch):
     refresh()
     import tools.shared.config as config_mod
     monkeypatch.setattr(config_mod, "load_config", lambda *a, **k: {
-        "artist": {"name": "bitwize", "legal_name": "Jane Q. Writer"},
+        "artist": {"name": "krypt", "legal_name": "Jane Q. Writer"},
         "release": {"ai_disclosure": ["Vocals", "Instrumental"]},
     })
     opened: list[str] = []
@@ -256,7 +256,7 @@ def _config(monkeypatch, release: dict) -> None:
     import tools.shared.config as config_mod
 
     monkeypatch.setattr(config_mod, "load_config", lambda *a, **k: {
-        "artist": {"name": "bitwize", "legal_name": "Jane Q. Writer"},
+        "artist": {"name": "krypt", "legal_name": "Jane Q. Writer"},
         "release": release,
     })
 

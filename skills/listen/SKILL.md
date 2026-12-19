@@ -8,7 +8,7 @@ allowed-tools:
   - Read
   - Edit
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
   - mcp__suno__account-usage
   - mcp__suno__audio-download
   - mcp__suno__audio-like
@@ -61,7 +61,7 @@ Call `get_listen_plan(album_slug, track_slug)`.
 - Neither → `default`:
   - `kind: "takes"` → those rows (the takes awaiting a decision).
   - `kind: "local"` → that file.
-  - `kind: "none"` → "Nothing to play yet — generate the track first with `/bitwize-music:generate`." Stop.
+  - `kind: "none"` → "Nothing to play yet — generate the track first with `/krypt-music:generate`." Stop.
 
 **How**
 - `--browser`, `--iterm2` or `--terminal` wins; otherwise use `mode` from the plan (`browser` unless the user's config says `iterm2_browser` or `terminal`).
@@ -118,7 +118,7 @@ A local file, or a take with `cached: true`, plays at once: `play_audio(path, st
    Play here, or open in the browser?
    ```
 
-   - Skip the question when the go-ahead in `/bitwize-music:generate` already covered these takes, or when `confirm_download` is `false` — then just report the credits used and left afterwards.
+   - Skip the question when the go-ahead in `/krypt-music:generate` already covered these takes, or when `confirm_download` is `false` — then just report the credits used and left afterwards.
    - Fewer download credits left than takes to play → say so and use Browser Mode.
    - On yes: call `audio-download` again for each of those takes with `confirm: true`.
 
@@ -167,9 +167,9 @@ Pass on anything in `warnings` (for example, `afplay` cannot start mid-song).
 
 ## Step 7: After Listening
 
-When the user has heard the takes, ask which one to keep, or whether to regenerate. Do not recommend one. If they wonder whether a take sang every line or hit the tempo, `/bitwize-music:check-take` asks Suno's listening agent for free.
+When the user has heard the takes, ask which one to keep, or whether to regenerate. Do not recommend one. If they wonder whether a take sang every line or hit the tempo, `/krypt-music:check-take` asks Suno's listening agent for free.
 
-**The take they name is a version** (its `version` in the listen plan is `instrumental`): change that row's Rating to `✓` and stop there. A version is kept beside the track, so the Suno Link, the status and the like stay as they are. Offer `/bitwize-music:import-audio --from-suno <album> <track> --version instrumental`.
+**The take they name is a version** (its `version` in the listen plan is `instrumental`): change that row's Rating to `✓` and stop there. A version is kept beside the track, so the Suno Link, the status and the like stay as they are. Offer `/krypt-music:import-audio --from-suno <album> <track> --version instrumental`.
 
 **They name a keeper:**
 
@@ -179,9 +179,9 @@ When the user has heard the takes, ask which one to keep, or whether to regenera
 4. `update_track_field(album_slug, track_slug, "status", "Final")`
 5. If the listen plan's `like_keeper` is true and the take has a `clip_id`, call `audio-like(id: <clip_id>)` so the keeper shows as liked on suno.com. If a different take of this track carried the ✓ before, clear its like with `audio-unlike`. Never dislike a rejected take: a dislike is a rating only the user gives, it feeds Suno's taste profile, and it deletes nothing.
 6. `prune_takes_cache(dry_run: false)` — the audition copies of a track that now has a keeper are no longer needed. Skip it when nothing was played in the terminal.
-7. Offer `/bitwize-music:import-audio --from-suno <album> <track>`. It is free for a take that was played in the terminal.
+7. Offer `/krypt-music:import-audio --from-suno <album> <track>`. It is free for a take that was played in the terminal.
 
-**They reject them all:** `close_song_panes` if the takes were opened in iTerm2 panes. Add the reason to the Notes of those rows, then follow the Regeneration Workflow in `${CLAUDE_PLUGIN_ROOT}/reference/workflows/status-tracking.md` — a style problem goes to `/bitwize-music:suno-engineer`, a lyrics problem to `/bitwize-music:lyric-writer`, bad luck is another `/bitwize-music:generate`.
+**They reject them all:** `close_song_panes` if the takes were opened in iTerm2 panes. Add the reason to the Notes of those rows, then follow the Regeneration Workflow in `${CLAUDE_PLUGIN_ROOT}/reference/workflows/status-tracking.md` — a style problem goes to `/krypt-music:suno-engineer`, a lyrics problem to `/krypt-music:lyric-writer`, bad luck is another `/krypt-music:generate`.
 
 **They have not decided:** leave everything as it is, open panes included.
 
@@ -195,7 +195,7 @@ Install one (macOS: brew install mpv), or I can open the take in your browser.
 
 **No takes and no local audio:**
 ```
-Nothing to play for [track] yet. Generate it first: /bitwize-music:generate [album] [track]
+Nothing to play for [track] yet. Generate it first: /krypt-music:generate [album] [track]
 ```
 
 **Suno refused the download** (`quota_exhausted`, `daily_limit_exceeded`, `plan_required`): say what Suno said and open the take in the browser instead.

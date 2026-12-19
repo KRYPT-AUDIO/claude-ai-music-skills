@@ -31,7 +31,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # which may not be installed in the test environment.
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401

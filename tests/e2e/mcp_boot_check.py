@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """End-to-end MCP server boot checker (stdlib-only, no pytest, no repo imports).
 
-Launches the bitwize-music MCP server as a real subprocess and drives a stdio
+Launches the krypt-music MCP server as a real subprocess and drives a stdio
 JSON-RPC handshake over its pipes: ``initialize`` -> ``notifications/initialized``
 -> ``tools/list`` -> (optional) ``tools/call health_check``. Then closes stdin
 and asserts the server shuts down cleanly on EOF.
@@ -9,7 +9,7 @@ and asserts the server shuts down cleanly on EOF.
 With ``--scenario state-workflow`` it additionally proves the core state
 workflow end-to-end: it seeds a temp content tree (1 album / 2 tracks, one
 track title carrying a non-ASCII em dash for UTF-8 regression coverage),
-points ``~/.bitwize-music/config.yaml`` at it, then drives the READ path
+points ``~/.krypt-music/config.yaml`` at it, then drives the READ path
 (``rebuild_state`` -> ``list_albums`` -> ``find_album`` -> ``get_config`` ->
 ``list_tracks``) and the WRITE path (``create_track`` a 3rd track ->
 ``rebuild_state`` -> ``update_track_field`` status -> ``get_track`` ->
@@ -25,7 +25,7 @@ failures like issue #476 (``import fcntl`` crashing the server on Windows). This
 checker boots the actual process and speaks the actual protocol.
 
 It is deliberately stdlib-only and run by the *system* Python: the server runs
-in the user-style venv (``~/.bitwize-music/venv``), exactly like a real install,
+in the user-style venv (``~/.krypt-music/venv``), exactly like a real install,
 while this harness needs no dependencies. The filename has no ``test_`` prefix,
 so pytest never collects it.
 
@@ -55,7 +55,7 @@ Exit codes:
 Local verification (Linux dev box) — drive the same launcher .mcp.json uses:
     CLAUDE_PLUGIN_ROOT="$PWD" python3 tests/e2e/mcp_boot_check.py \\
         --call-tool health_check --scenario state-workflow -- \\
-        "$PWD/servers/bitwize-music-server/mcp-launch"
+        "$PWD/servers/krypt-music-server/mcp-launch"
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
-SERVER_NAME = "bitwize-music-mcp"
+SERVER_NAME = "krypt-music-mcp"
 # Any version in the SDK's supported list; the server negotiates down to its
 # own latest if it doesn't recognise this, so the exact value is not load-bearing.
 PROTOCOL_VERSION = "2025-06-18"
@@ -364,7 +364,7 @@ def run_handshake(
             "params": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {},
-                "clientInfo": {"name": "bitwize-music-boot-check", "version": "1.0.0"},
+                "clientInfo": {"name": "krypt-music-boot-check", "version": "1.0.0"},
             },
         }
     )
@@ -465,8 +465,8 @@ def _track_md(title: str) -> str:
 class StateWorkflowEnv:
     """Isolated home state for ``--scenario state-workflow``.
 
-    Renames any real ``~/.bitwize-music/config.yaml`` and
-    ``~/.bitwize-music/cache/state.json`` aside (``*.boot-check-bak``), seeds
+    Renames any real ``~/.krypt-music/config.yaml`` and
+    ``~/.krypt-music/cache/state.json`` aside (``*.boot-check-bak``), seeds
     a temp content tree plus a config pointing at it, and puts everything
     back in ``teardown()`` — which main() runs in a ``finally`` after the
     server is dead, so a crash anywhere still restores the user's files.
@@ -475,7 +475,7 @@ class StateWorkflowEnv:
     """
 
     def __init__(self) -> None:
-        base = Path.home() / ".bitwize-music"
+        base = Path.home() / ".krypt-music"
         self._config_path = base / "config.yaml"
         self._state_path = base / "cache" / "state.json"
         # (target, backup-or-None) per file whose backup step completed;
@@ -502,7 +502,7 @@ class StateWorkflowEnv:
             else:
                 self._processed.append((target, None))
 
-        self.temp_root = Path(tempfile.mkdtemp(prefix="bitwize-boot-check-"))
+        self.temp_root = Path(tempfile.mkdtemp(prefix="krypt-boot-check-"))
         content_root = self.temp_root / "content"
         audio_root = self.temp_root / "audio"
         documents_root = self.temp_root / "documents"
@@ -571,7 +571,7 @@ def run_state_workflow(server: ServerProc, deadline: float, env: StateWorkflowEn
     file locking live: create_track -> re-index -> update_track_field ->
     get_track -> re-index, and finally reads the new file straight off the temp
     content tree. Every write lands in the scenario's temp tree, never in the
-    real ~/.bitwize-music.
+    real ~/.krypt-music.
     """
     # 1. rebuild_state must index exactly the seeded tree: 1 album / 2 tracks.
     payload = call_tool_json(server, 4, "rebuild_state", {}, deadline, phase="scenario")
@@ -677,7 +677,7 @@ def run_state_workflow(server: ServerProc, deadline: float, env: StateWorkflowEn
     # Everything above proved the read path. The write path is where atomic
     # os.replace + fcntl/msvcrt locking actually run cross-platform. Config
     # points at the temp tree, so every write below lands there, never in
-    # ~/.bitwize-music.
+    # ~/.krypt-music.
 
     # 6. create_track writes a new markdown file via atomic_write_text. Capture
     #    the server-computed slug/filename instead of hardcoding it, so the

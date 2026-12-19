@@ -6,7 +6,7 @@ Comprehensive testing checklist before marketplace release.
 
 Activate a Python 3.11+ venv with the plugin requirements installed. On
 macOS, Linux, or WSL, use `make venv` and `source .venv/bin/activate`. The
-discovery probe uses `~/.bitwize-music/venv` if it exists, so install the
+discovery probe uses `~/.krypt-music/venv` if it exists, so install the
 requirements there as well.
 
 ```bash
@@ -46,7 +46,7 @@ Inspect the tool calls. Codex should check only for file existence, call
 `get_config(require_current=True)` and stop on the error. Verify that no
 shell command read cached state or overrides and no files appeared in the
 old workspace. Remove the config. Codex should suggest
-`$bitwize-music:configure` before using any cached workspace paths.
+`$krypt-music:configure` before using any cached workspace paths.
 
 ### Manual conversational acceptance
 
@@ -84,7 +84,7 @@ directory outside that content directory. Start a fresh session after setup.
    folder. A sibling folder gets a pointer. A missing config gets a setup hint.
 
 In Claude Code, invoke `session-start` with an unusable SDK and check that it
-stops and suggests `/bitwize-music:setup mcp`. In a separate fresh session with
+stops and suggests `/krypt-music:setup mcp`. In a separate fresh session with
 a working SDK and connected MCP, resume an In Progress album whose lyrics are
 complete. Check for `Ready to Generate` and three next steps. The tool traces
 should show zero reads of either `codex.md` file.
@@ -119,7 +119,7 @@ claude
 
 **Verify:**
 - [ ] Claude loads without errors
-- [ ] The plugin's rules load at session start in the music workspace (ask Claude whether it has "bitwize-music: rules for every session"); elsewhere it has only a one-line pointer
+- [ ] The plugin's rules load at session start in the music workspace (ask Claude whether it has "krypt-music: rules for every session"); elsewhere it has only a one-line pointer
 - [ ] Skills are available (type `/` and check menu)
 
 ### 1.2 Plugin Install (Marketplace Method)
@@ -135,7 +135,7 @@ claude
 Then in Claude Code:
 ```
 /plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
-/plugin install bitwize-music@bitwize-music
+/plugin install krypt-music@krypt-music
 ```
 
 **Verify:**
@@ -147,7 +147,7 @@ Then in Claude Code:
 
 Use a temporary home and Codex profile. Install the plugin and run the
 discovery probe to check that the installed copy contains the setup guide.
-Run `$bitwize-music:setup` from a music workspace outside the checkout.
+Run `$krypt-music:setup` from a music workspace outside the checkout.
 
 - On Windows, use a path containing spaces and install Python 3.11 alongside a
   newer default interpreter. With no plugin venv, the displayed PowerShell
@@ -156,7 +156,7 @@ Run `$bitwize-music:setup` from a music workspace outside the checkout.
   failed install using the incompatible interpreter. Verify the preflight
   stops before installation, then move the old venv aside and retry with
   Python 3.11. Check the dependencies and MCP connection in a fresh session.
-- Run `$bitwize-music:configure setup` with no settings. It should wait for
+- Run `$krypt-music:configure setup` with no settings. It should wait for
   the artist and required paths before writing. Choose a custom content root
   with spaces and accept the optional path defaults. Check that overrides
   and `IDEAS.md` resolve under that root. Supply an explicit overrides path
@@ -173,11 +173,11 @@ Run `$bitwize-music:setup` from a music workspace outside the checkout.
 cd ~/test-music-plugin/claude-ai-music-skills
 
 # Copy example config
-mkdir -p ~/.bitwize-music
-cp config/config.example.yaml ~/.bitwize-music/config.yaml
+mkdir -p ~/.krypt-music
+cp config/config.example.yaml ~/.krypt-music/config.yaml
 ```
 
-Edit `~/.bitwize-music/config.yaml`:
+Edit `~/.krypt-music/config.yaml`:
 ```yaml
 artist:
   name: "test-artist"
@@ -186,7 +186,7 @@ paths:
   content_root: "~/test-music-plugin/content"
   audio_root: "~/test-music-plugin/audio"
   documents_root: "~/test-music-plugin/documents"
-  tools_root: "~/.bitwize-music"
+  tools_root: "~/.krypt-music"
   plugin_root: "."
 
 urls:
@@ -201,7 +201,7 @@ Create directories:
 mkdir -p ~/test-music-plugin/content/artists
 mkdir -p ~/test-music-plugin/audio
 mkdir -p ~/test-music-plugin/documents
-mkdir -p ~/.bitwize-music
+mkdir -p ~/.krypt-music
 ```
 
 **Verify:**
@@ -352,9 +352,9 @@ After document-hunter runs:
 
 ```bash
 # One-time setup
-mkdir -p ~/.bitwize-music
-python3 -m venv ~/.bitwize-music/venv
-source ~/.bitwize-music/venv/bin/activate
+mkdir -p ~/.krypt-music
+python3 -m venv ~/.krypt-music/venv
+source ~/.krypt-music/venv/bin/activate
 pip install matchering pyloudnorm scipy numpy soundfile
 deactivate
 ```
@@ -373,7 +373,7 @@ mkdir -p ~/test-music-plugin/test-master
 
 ```bash
 cd ~/test-music-plugin/test-master
-source ~/.bitwize-music/venv/bin/activate
+source ~/.krypt-music/venv/bin/activate
 
 # Copy scripts from plugin
 cp ~/test-music-plugin/claude-ai-music-skills/tools/mastering/*.py .
@@ -482,7 +482,7 @@ Run each skill and verify it loads:
 
 ```bash
 # Remove config
-rm ~/.bitwize-music/config.yaml
+rm ~/.krypt-music/config.yaml
 
 # Start Claude Code
 claude
@@ -545,10 +545,10 @@ rm -rf ~/test-music-plugin/audio
 rm -rf ~/test-music-plugin/documents
 
 # Optionally remove shared venv (or keep for future use)
-# rm -rf ~/.bitwize-music
+# rm -rf ~/.krypt-music
 
 # Remove test plugin install
-# /plugin uninstall bitwize-music@claude-ai-music-skills
+# /plugin uninstall krypt-music@claude-ai-music-skills
 ```
 
 ---
@@ -580,14 +580,14 @@ echo "=== Testing Plugin ==="
 
 # Setup
 cd ~/test-music-plugin/claude-ai-music-skills
-mkdir -p ~/.bitwize-music
-cp config/config.example.yaml ~/.bitwize-music/config.yaml
+mkdir -p ~/.krypt-music
+cp config/config.example.yaml ~/.krypt-music/config.yaml
 
 # Create test paths
 mkdir -p ~/test-music-plugin/{content/artists,audio,documents}
 
 # Test mastering venv
-source ~/.bitwize-music/venv/bin/activate
+source ~/.krypt-music/venv/bin/activate
 python -c "import matchering, pyloudnorm, scipy, numpy, soundfile; print('Packages OK')"
 deactivate
 

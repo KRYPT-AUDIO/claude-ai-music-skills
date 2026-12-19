@@ -509,14 +509,14 @@ jobs:
         cache: 'pip'
 
     # Simulates the documented user install (requirements.txt header):
-    #   python3 -m venv ~/.bitwize-music/venv && pip install -r requirements.txt
+    #   python3 -m venv ~/.krypt-music/venv && pip install -r requirements.txt
     # The venv path is computed with Path.home() so it agrees byte-for-byte
     # with run.py's venv discovery (on Windows, Path.home() uses USERPROFILE
     # and ignores HOME, so a shell $HOME would be ambiguous here).
     - name: Create user-style venv and install pinned requirements
       run: |
-        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.bitwize-music' / 'venv', with_pip=True)"
-        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.bitwize-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
+        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.krypt-music' / 'venv', with_pip=True)"
+        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.krypt-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
         "$VENV_PY" -m pip install --upgrade pip
         "$VENV_PY" -m pip install -r requirements.txt
 
@@ -532,7 +532,7 @@ jobs:
         CLAUDE_PLUGIN_ROOT: ${{ github.workspace }}
       run: |
         python tests/e2e/mcp_boot_check.py --timeout 120 --call-tool health_check --scenario state-workflow -- \
-          "$GITHUB_WORKSPACE/servers/bitwize-music-server/mcp-launch"
+          "$GITHUB_WORKSPACE/servers/krypt-music-server/mcp-launch"
 
     - name: Boot check via mcp-launch.cmd (Windows)
       if: runner.os == 'Windows'
@@ -540,7 +540,7 @@ jobs:
         CLAUDE_PLUGIN_ROOT: ${{ github.workspace }}
       run: |
         python tests/e2e/mcp_boot_check.py --timeout 240 --call-tool health_check --scenario state-workflow -- \
-          "$GITHUB_WORKSPACE/servers/bitwize-music-server/mcp-launch.cmd"
+          "$GITHUB_WORKSPACE/servers/krypt-music-server/mcp-launch.cmd"
 
   # requirements.txt pins mcp 2.x, so every other job exercises only that line.
   # server.py also supports 1.x (#537) so a plugin upgrade does not break users
@@ -596,7 +596,7 @@ jobs:
         CLAUDE_PLUGIN_ROOT: ${{ github.workspace }}
       run: |
         python tests/e2e/mcp_boot_check.py --timeout 120 --call-tool health_check --scenario state-workflow -- \
-          "$GITHUB_WORKSPACE/servers/bitwize-music-server/mcp-launch"
+          "$GITHUB_WORKSPACE/servers/krypt-music-server/mcp-launch"
 
     # The cross-SDK guarantee: the golden was generated on one line and must
     # reproduce byte-for-byte on the other.
@@ -715,9 +715,9 @@ jobs:
     # Claude has already resolved the command path.
     - name: Create user-style venv and install runtime requirements
       run: |
-        python -m venv "$HOME/.bitwize-music/venv"
-        "$HOME/.bitwize-music/venv/bin/python" -m pip install --upgrade pip
-        "$HOME/.bitwize-music/venv/bin/python" -m pip install -r requirements.txt
+        python -m venv "$HOME/.krypt-music/venv"
+        "$HOME/.krypt-music/venv/bin/python" -m pip install --upgrade pip
+        "$HOME/.krypt-music/venv/bin/python" -m pip install -r requirements.txt
 
     # Official install method from the install page — no node/npm dependency.
     # install.sh accepts an optional target (stable|latest|X.Y.Z); we pass
@@ -753,12 +753,12 @@ jobs:
       run: |
         claude --version
         claude plugin marketplace add ./
-        claude plugin install bitwize-music@bitwize-music
+        claude plugin install krypt-music@krypt-music
 
     - name: Assert plugin is listed as enabled
       run: |
         claude plugin list | tee plugin-list.txt
-        grep -q "bitwize-music@bitwize-music" plugin-list.txt
+        grep -q "krypt-music@krypt-music" plugin-list.txt
         grep -q "✔ enabled" plugin-list.txt
         echo "[OK] plugin listed and enabled"
 
@@ -768,7 +768,7 @@ jobs:
     - name: Assert installed content matches this checkout
       run: |
         VERSION=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
-        CACHE_DIR="$HOME/.claude/plugins/cache/bitwize-music/bitwize-music/$VERSION"
+        CACHE_DIR="$HOME/.claude/plugins/cache/krypt-music/krypt-music/$VERSION"
         echo "Expecting installed cache at: $CACHE_DIR"
         test -d "$CACHE_DIR"
         test -f "$CACHE_DIR/.mcp.json"
@@ -805,22 +805,22 @@ jobs:
         with open(state_file, "w", encoding="utf-8") as f:
             json.dump(state, f)
         EOF
-        claude --plugin-dir "$GITHUB_WORKSPACE" mcp get 'plugin:bitwize-music:bitwize-music-mcp' | tee mcp-get.txt
+        claude --plugin-dir "$GITHUB_WORKSPACE" mcp get 'plugin:krypt-music:krypt-music-mcp' | tee mcp-get.txt
         grep -q "Status: ✔ Connected" mcp-get.txt
         echo "[OK] plugin MCP connected from $PROBE"
 
     # The skill-registration tests compare skills/ with the installed plugin
     # cache. Everywhere else they skip for want of a cache; here the plugin was
-    # just installed, so BITWIZE_REQUIRE_PLUGIN_CACHE=1 turns that skip into a
+    # just installed, so KRYPT_REQUIRE_PLUGIN_CACHE=1 turns that skip into a
     # failure and the comparison always runs (#676). The user-style venv already
     # has the runtime requirements the test package's conftest imports; this
     # runs last so the test tools never touch the venv the spawn check used.
     - name: Run skill-registration tests against the installed cache
       env:
-        BITWIZE_REQUIRE_PLUGIN_CACHE: "1"
+        KRYPT_REQUIRE_PLUGIN_CACHE: "1"
       run: |
-        "$HOME/.bitwize-music/venv/bin/python" -m pip install -r requirements-test.txt
-        "$HOME/.bitwize-music/venv/bin/python" -m pytest \
+        "$HOME/.krypt-music/venv/bin/python" -m pip install -r requirements-test.txt
+        "$HOME/.krypt-music/venv/bin/python" -m pytest \
           "tests/plugin/test_skills.py::TestSkillRegistrationIntegrity" \
           -v -p no:cacheprovider --no-cov
 
@@ -857,8 +857,8 @@ jobs:
     # both launchers: mcp-launch reads $HOME, mcp-launch.cmd %USERPROFILE%.
     - name: Create user-style venv and install runtime requirements
       run: |
-        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.bitwize-music' / 'venv', with_pip=True)"
-        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.bitwize-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
+        python -c "import pathlib, venv; venv.create(pathlib.Path.home() / '.krypt-music' / 'venv', with_pip=True)"
+        VENV_PY="$(python -c "import pathlib, sys; d = pathlib.Path.home() / '.krypt-music' / 'venv'; print((d / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python3')).as_posix())")"
         "$VENV_PY" -m pip install --upgrade pip
         "$VENV_PY" -m pip install -r requirements.txt
 
@@ -882,5 +882,5 @@ jobs:
       run: |
         CODEX="$GITHUB_WORKSPACE/tests/e2e/codex/node_modules/.bin/codex"
         if [ "$RUNNER_OS" = "Windows" ]; then CODEX="$CODEX.cmd"; fi
-        BITWIZE_VENV="$(python -c "import pathlib; print((pathlib.Path.home() / '.bitwize-music' / 'venv').as_posix())")"
-        python tests/e2e/codex_session_resume_check.py --root "$GITHUB_WORKSPACE" --codex "$CODEX" --venv "$BITWIZE_VENV"
+        KRYPT_VENV="$(python -c "import pathlib; print((pathlib.Path.home() / '.krypt-music' / 'venv').as_posix())")"
+        python tests/e2e/codex_session_resume_check.py --root "$GITHUB_WORKSPACE" --codex "$CODEX" --venv "$KRYPT_VENV"

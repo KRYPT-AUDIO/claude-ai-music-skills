@@ -34,7 +34,7 @@ Reference guides for Suno AI music generation.
 | Picking a model or Generation Settings | [Model Catalog](models.md) |
 | Generating, listening or importing without leaving the terminal | [Suno MCP](mcp-api-mapping.md) |
 
-> **Related skill**: `/bitwize-music:suno-engineer` provides interactive guidance using these references.
+> **Related skill**: `/krypt-music:suno-engineer` provides interactive guidance using these references.
 
 ## Suno Tag/Metatag Terminology
 

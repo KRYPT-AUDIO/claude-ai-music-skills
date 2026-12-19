@@ -2,7 +2,7 @@
 """Unit tests for handlers/suno_voices.py — a saved Suno Voice on a track.
 
     set_track_voice(album, voice, track) — write the Voice row that
-    /bitwize-music:generate reads, adding the block when the track has none
+    /krypt-music:generate reads, adding the block when the track has none
 
 The plugin's server cannot reach Suno, so these tests never touch it: the skill
 confirms the Voice exists with Suno's voices-list before it calls the tool.

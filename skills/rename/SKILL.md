@@ -6,7 +6,7 @@ model: haiku
 allowed-tools:
   - Read
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 ## Your Task

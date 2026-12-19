@@ -42,7 +42,7 @@ def require(condition: bool, message: str) -> None:
 
 def initialize(app: AppServer) -> None:
     app.request(1, "initialize", {
-        "clientInfo": {"name": "bitwize-session-probe", "version": "1"},
+        "clientInfo": {"name": "krypt-session-probe", "version": "1"},
     })
     app.send({"jsonrpc": "2.0", "method": "initialized", "params": {}})
 
@@ -77,7 +77,7 @@ def make_workspace(home: Path) -> tuple[Path, list[Path]]:
         "generation": {"service": "suno"},
     }
     # JSON lets the probe write a YAML config with Python's standard library.
-    config_file = home / ".bitwize-music" / "config.yaml"
+    config_file = home / ".krypt-music" / "config.yaml"
     config_file.parent.mkdir(parents=True)
     config_file.write_text(json.dumps(config, indent=2), encoding="utf-8")
     album = content / "artists" / ARTIST / "albums" / "pop" / ALBUM
@@ -133,7 +133,7 @@ def check_workflow(probe: SessionProbe, home: Path, *, expected_skill_count: int
     session = probe.call("get_session")["session"]
     require(session["last_album"] == ALBUM and session["last_phase"] == "Verification",
             "Saved session context was lost")
-    saved = json.loads((home / ".bitwize-music/cache/state.json").read_text(encoding="utf-8"))["session"]
+    saved = json.loads((home / ".krypt-music/cache/state.json").read_text(encoding="utf-8"))["session"]
     require(saved["last_album"] == ALBUM and saved["last_phase"] == "Verification",
             "Album and phase were not persisted")
 
@@ -152,7 +152,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--venv", type=Path, default=Path.home() / ".bitwize-music/venv")
+    parser.add_argument("--venv", type=Path, default=Path.home() / ".krypt-music/venv")
     args = parser.parse_args()
     root = args.root.resolve()
     found = shutil.which(args.codex) or (args.codex if Path(args.codex).is_file() else None)
@@ -162,11 +162,11 @@ def main() -> int:
     codex = os.path.abspath(found)
     try:
         expected_names = _canonical_skill_names(root)
-        with tempfile.TemporaryDirectory(prefix="bitwize-session-", ignore_cleanup_errors=True) as tmp:
+        with tempfile.TemporaryDirectory(prefix="krypt-session-", ignore_cleanup_errors=True) as tmp:
             home = Path(tmp).resolve()
             workspace, files = make_workspace(home)
             originals = {p: p.read_bytes() for p in files}
-            link_venv(args.venv, home / ".bitwize-music/venv")
+            link_venv(args.venv, home / ".krypt-music/venv")
             env = os.environ.copy()
             env.update(HOME=str(home), USERPROFILE=str(home), CODEX_HOME=str(home / "codex"))
             Path(env["CODEX_HOME"]).mkdir()

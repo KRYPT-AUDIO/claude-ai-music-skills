@@ -49,7 +49,7 @@ MAX_VIDEO_BYTES = 1024 * 1024 * 1024
 TIMEOUT_S = 60
 TOTAL_TIMEOUT_S = 900
 CHUNK_BYTES = 256 * 1024
-_USER_AGENT = "bitwize-music-mcp/1.0 (lyric video)"
+_USER_AGENT = "krypt-music-mcp/1.0 (lyric video)"
 
 # The words are timed to the take. A master of another length would drift under
 # them: one with silence put before it, or made from a take since edited. A

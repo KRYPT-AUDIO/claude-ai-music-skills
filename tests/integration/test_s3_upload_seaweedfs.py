@@ -12,7 +12,7 @@ test is the one the product constructs from config, so this covers the
 construction path (endpoint_url + path-style + checksum-when-required) as well
 as the upload path. See ``conftest.py`` (cloud_config / s3_client / s3_bucket).
 
-Gated behind the ``integration`` marker AND ``BITWIZE_INTEGRATION`` so the
+Gated behind the ``integration`` marker AND ``KRYPT_INTEGRATION`` so the
 normal suite / 3-OS matrix collect-and-skip (no SeaweedFS present).
 """
 
@@ -25,8 +25,8 @@ import pytest
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(
-        not os.getenv("BITWIZE_INTEGRATION"),
-        reason="integration services not available (set BITWIZE_INTEGRATION=1)",
+        not os.getenv("KRYPT_INTEGRATION"),
+        reason="integration services not available (set KRYPT_INTEGRATION=1)",
     ),
 ]
 
@@ -36,7 +36,7 @@ def test_upload_round_trip_against_seaweedfs(s3_client, s3_bucket, tmp_path):
 
     # A real (tiny) file with non-trivial bytes, named like a real promo asset
     # so the product's mimetype detection yields a meaningful content type.
-    payload = b"bitwize integration promo payload \x00\x01\x02\xff"
+    payload = b"krypt integration promo payload \x00\x01\x02\xff"
     src = tmp_path / "album_sampler.mp4"
     src.write_bytes(payload)
 

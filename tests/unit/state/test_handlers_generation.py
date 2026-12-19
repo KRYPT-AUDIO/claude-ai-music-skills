@@ -29,7 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 # ---------------------------------------------------------------------------
 # Mock MCP SDK if not installed (same pattern as test_handlers_content.py)
@@ -327,7 +327,7 @@ class TestGetGenerationRequest:
         assert "instrumental_mismatch" in _codes(result, "blocking")
 
     def test_custom_model_is_unsupported(self, album):
-        album(settings={"Model": "Custom: bitwize-house"})
+        album(settings={"Model": "Custom: krypt-house"})
         result = _request()
         assert result["supported"] is False
         assert "custom_model_unsupported" in _codes(result, "blocking")
@@ -990,7 +990,7 @@ README_WITH_BLOCK = """---
 title: "Test Album"
 release_date: ""  # YYYY-MM-DD (fill in when releasing)
 genres: ["electronic"]
-suno_workspace:  # Suno workspace that holds this album's takes; /bitwize-music:generate fills it in
+suno_workspace:  # Suno workspace that holds this album's takes; /krypt-music:generate fills it in
   id: ""
   name: ""
 streaming:

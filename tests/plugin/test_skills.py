@@ -121,7 +121,7 @@ def _cache_dir_for_this_version() -> Path | None:
     version = _plugin_version()
     if not version:
         return None
-    cache_base = Path.home() / ".claude" / "plugins" / "cache" / "bitwize-music"
+    cache_base = Path.home() / ".claude" / "plugins" / "cache" / "krypt-music"
     if not cache_base.is_dir():
         return None
     for org_or_name in cache_base.iterdir():
@@ -135,21 +135,21 @@ def _cache_dir_for_this_version() -> Path | None:
 
 # Set to 1 where the plugin has just been installed (CI's plugin-install smoke
 # job): the "no cache" skip then fails instead (#676).
-REQUIRE_PLUGIN_CACHE_ENV = "BITWIZE_REQUIRE_PLUGIN_CACHE"
+REQUIRE_PLUGIN_CACHE_ENV = "KRYPT_REQUIRE_PLUGIN_CACHE"
 
 
 def _cached_skill_names() -> set:
     """Skill names in the plugin cache entry for this version.
 
     Skips when there is no cache entry for this exact version — the only
-    honest "nothing to compare" state — unless BITWIZE_REQUIRE_PLUGIN_CACHE=1,
+    honest "nothing to compare" state — unless KRYPT_REQUIRE_PLUGIN_CACHE=1,
     where the plugin was just installed and a missing cache fails (#676).
     """
     cache_dir = _cache_dir_for_this_version()
     if cache_dir is None and os.environ.get(REQUIRE_PLUGIN_CACHE_ENV) == "1":
         pytest.fail(
             f"{REQUIRE_PLUGIN_CACHE_ENV}=1 but there is no plugin cache entry for "
-            f"v{_plugin_version()} under ~/.claude/plugins/cache/bitwize-music"
+            f"v{_plugin_version()} under ~/.claude/plugins/cache/krypt-music"
         )
     if cache_dir is None:
         pytest.skip(
@@ -288,7 +288,7 @@ class TestRequirements:
 
         Every skill in SKILLS_WITH_REQUIREMENTS ships today with a requirements
         field, so this is a real, currently-satisfied invariant — not advisory.
-        Dropping the field would leave `/bitwize-music:setup` unable to see the
+        Dropping the field would leave `/krypt-music:setup` unable to see the
         skill's dependencies.
         """
         missing = []
@@ -513,7 +513,7 @@ class TestSkillRegistrationIntegrity:
         assert not ghost, (
             f"Ghost skills in plugin cache v{_plugin_version()} (deleted from "
             f"skills/ but still registered): {', '.join(sorted(ghost))} "
-            f"— run: claude plugin update bitwize-music"
+            f"— run: claude plugin update krypt-music"
         )
 
     def test_no_missing_skills_in_cache(self, skills_dir, cached_skills):
@@ -524,7 +524,7 @@ class TestSkillRegistrationIntegrity:
         missing = source_skills - cached_skills
         assert not missing, (
             f"Skills on disk but missing from plugin cache v{_plugin_version()}: "
-            f"{', '.join(sorted(missing))} — run: claude plugin update bitwize-music"
+            f"{', '.join(sorted(missing))} — run: claude plugin update krypt-music"
         )
 
 
@@ -620,7 +620,7 @@ class TestSunoToolPreApproval:
     def test_a_suno_tool_the_skill_names_is_pre_approved(self, all_skill_frontmatter):
         """The other direction: a call the skill's text makes must not stop at a prompt.
 
-        A step borrowed from another skill ("as /bitwize-music:generate Step 4
+        A step borrowed from another skill ("as /krypt-music:generate Step 4
         does") has to name the tool it calls, or nothing here can see it.
         """
         left_out = {}

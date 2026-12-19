@@ -2,31 +2,31 @@
 
 ## Config Not Found
 
-**Problem:** "Config not found at ~/.bitwize-music/config.yaml"
+**Problem:** "Config not found at ~/.krypt-music/config.yaml"
 
 **Solution:**
 ```bash
-mkdir -p ~/.bitwize-music
-cp config/config.example.yaml ~/.bitwize-music/config.yaml
-nano ~/.bitwize-music/config.yaml  # edit with your settings
+mkdir -p ~/.krypt-music
+cp config/config.example.yaml ~/.krypt-music/config.yaml
+nano ~/.krypt-music/config.yaml  # edit with your settings
 ```
 
-Or run `/bitwize-music:configure` in Claude Code to configure the workspace interactively.
+Or run `/krypt-music:configure` in Claude Code to configure the workspace interactively.
 
 ## Album Not Found When Resuming
 
-**Problem:** `/bitwize-music:resume my-album` can't find the album
+**Problem:** `/krypt-music:resume my-album` can't find the album
 
 **Possible causes:**
-1. **Wrong album name** — album names are case-sensitive. Try `/bitwize-music:resume` (without name) to see all albums
-2. **Wrong path in config** — check `paths.content_root` in `~/.bitwize-music/config.yaml`
+1. **Wrong album name** — album names are case-sensitive. Try `/krypt-music:resume` (without name) to see all albums
+2. **Wrong path in config** — check `paths.content_root` in `~/.krypt-music/config.yaml`
 3. **Album in wrong location** — albums must be in: `{content_root}/artists/{artist}/albums/{genre}/{album}/`
 
 ## Path Resolution Issues
 
 **Problem:** Files created in wrong locations, "path not found" errors
 
-**The rule:** Always read `~/.bitwize-music/config.yaml` first to get paths. Never assume or hardcode.
+**The rule:** Always read `~/.krypt-music/config.yaml` first to get paths. Never assume or hardcode.
 
 ```
 {content_root}/artists/{artist}/albums/{genre}/{album}/    # Content
@@ -40,16 +40,16 @@ Or run `/bitwize-music:configure` in Claude Code to configure the workspace inte
 
 **Solution:**
 ```bash
-python3 -m venv ~/.bitwize-music/venv                              # macOS/Linux/WSL
-~/.bitwize-music/venv/bin/pip install -r requirements.txt          # macOS/Linux/WSL
+python3 -m venv ~/.krypt-music/venv                              # macOS/Linux/WSL
+~/.krypt-music/venv/bin/pip install -r requirements.txt          # macOS/Linux/WSL
 
-py -3 -m venv ~/.bitwize-music/venv                                          # Windows
-~/.bitwize-music/venv/Scripts/python.exe -m pip install -r requirements.txt  # Windows
+py -3 -m venv ~/.krypt-music/venv                                          # Windows
+~/.krypt-music/venv/Scripts/python.exe -m pip install -r requirements.txt  # Windows
 ```
 
 ## Playwright Setup (Document Hunter)
 
-**Problem:** `/bitwize-music:document-hunter` fails with browser errors
+**Problem:** `/krypt-music:document-hunter` fails with browser errors
 
 **Solution:**
 ```bash
@@ -68,7 +68,7 @@ playwright install chromium
 
 **Check:**
 1. Plugin installed correctly: `/plugin list`
-2. Skill files exist: `ls ~/.claude/plugins/cache/bitwize-music/bitwize-music/*/skills/`
+2. Skill files exist: `ls ~/.claude/plugins/cache/krypt-music/krypt-music/*/skills/`
 3. Try restarting Claude Code
 
 ## Still Stuck?

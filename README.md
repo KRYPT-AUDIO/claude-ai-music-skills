@@ -5,7 +5,7 @@ The KRYPT-AUDIO fork of [bitwize-music-studio/claude-ai-music-skills](https://gi
 What it does: a Claude Code plugin that turns a conversation into a full album production pipeline. You describe what you want to make, and it handles concept development, lyrics, [Suno](https://suno.com) prompts (an AI music generation platform), audio mastering, and release prep — with quality gates and source verification at every stage.
 
 > [!NOTE]
-> This fork is in sync with upstream release **0.108.0**. The plugin keeps its upstream name, `bitwize-music`, so every command below uses that prefix (`/bitwize-music:setup` and so on) — only the repository you install from changes.
+> Based on upstream release **0.108.0** of `bitwize-music`, renamed to **`krypt-music`**: commands are `/krypt-music:<skill>`, the MCP server is `krypt-music-mcp`, and config lives in `~/.krypt-music/`.
 
 Questions? See the [FAQ](FAQ.md).
 
@@ -20,7 +20,7 @@ Questions? See the [FAQ](FAQ.md).
 
 ![Listening to two takes in iTerm2 panes beside Claude Code, with the track's lyrics below](docs/images/listen-iterm2.gif)
 
-`/bitwize-music:listen the-nub 02 --iterm2` opens both takes of a track as Suno players beside the session, with the track's lyrics underneath, so you can hear them side by side without leaving the terminal.
+`/krypt-music:listen the-nub 02 --iterm2` opens both takes of a track as Suno players beside the session, with the track's lyrics underneath, so you can hear them side by side without leaving the terminal.
 
 Upstream is developed day to day on macOS, so that's where the plugin gets the most real-world use. Every change is also tested on Linux and Windows in CI. The iTerm2 panes shown here need macOS. Everywhere else, the same command opens your takes in the browser.
 
@@ -66,17 +66,20 @@ Concept to released album, from the terminal. Connect Suno's own MCP server and 
 
 ```bash
 /plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
-/plugin install bitwize-music@bitwize-music
+/plugin install krypt-music@krypt-music
 ```
 
-Then run `/bitwize-music:setup` to detect your environment and install dependencies. Run `/bitwize-music:configure` to set your artist name (e.g. KRYPT) and workspace paths.
+Then run `/krypt-music:setup` to detect your environment and install dependencies. Run `/krypt-music:configure` to set your artist name (e.g. KRYPT) and workspace paths.
 
-Already installed from upstream? Remove that marketplace first so the two don't clash:
+Already installed the original `bitwize-music` plugin? Remove it, then move your config so it carries over:
 
 ```bash
+/plugin uninstall bitwize-music@bitwize-music
 /plugin marketplace remove bitwize-music
+mv ~/.bitwize-music ~/.krypt-music   # then edit any bitwize-music paths inside config.yaml
+
 /plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
-/plugin install bitwize-music@bitwize-music
+/plugin install krypt-music@krypt-music
 ```
 
 To work from a local clone instead, point the marketplace at its folder:
@@ -94,17 +97,17 @@ Install the plugin from this fork on GitHub.
 
 ```bash
 codex plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
-codex plugin add bitwize-music@bitwize-music
+codex plugin add krypt-music@krypt-music
 ```
 
 For a local checkout, pass its absolute path to `codex plugin marketplace add`,
 then run the same `codex plugin add` command.
 
-In a new Codex session, run `$bitwize-music:setup`, then
-`$bitwize-music:configure` to set your artist name and workspace paths.
+In a new Codex session, run `$krypt-music:setup`, then
+`$krypt-music:configure` to set your artist name and workspace paths.
 Both skills are also in the skill picker. Setup uses the installed plugin's
 requirements and the Python 3.11+ venv shared with Claude Code at
-`~/.bitwize-music/venv`.
+`~/.krypt-music/venv`.
 See the [runtime guide](reference/runtime-compatibility.md) for setup paths
 and MCP checks.
 
@@ -124,12 +127,12 @@ This is where the engineering lives. The plugin is a case study in how far you c
 
 ### Skill System (63 Skills)
 
-Each skill is a self-contained markdown file with a YAML frontmatter that declares its model, description, and when it should activate. Skills range from simple clipboard operations to multi-step creative workflows. Claude routes to skills automatically based on context, or you invoke them directly with `/bitwize-music:<name>`.
+Each skill is a self-contained markdown file with a YAML frontmatter that declares its model, description, and when it should activate. Skills range from simple clipboard operations to multi-step creative workflows. Claude routes to skills automatically based on context, or you invoke them directly with `/krypt-music:<name>`.
 
 The lyric-writer knows prosody rules, rhyme scheme analysis, and Suno's pronunciation quirks. The mastering-engineer knows loudness targets per platform and genre-specific EQ curves. The researcher coordinates parallel sub-agents across 10 domain specializations.
 
-In Codex, run `$bitwize-music:session-start` when you open your music
-workspace. Use `$bitwize-music:resume my-album` to resume a named album, or
+In Codex, run `$krypt-music:session-start` when you open your music
+workspace. Use `$krypt-music:resume my-album` to resume a named album, or
 omit the name to use the saved session. Both skills read the installed
 [plugin rules](reference/plugin-rules.md) and your workspace overrides.
 
@@ -137,7 +140,7 @@ To load the rules automatically, review the optional `SessionStart` hook
 in `/hooks` or Settings → Hooks on desktop. Once you trust it, sessions
 in or under your content, audio and documents folders get the full rules.
 Elsewhere you get a link or a setup hint. The hook runs with `python3`
-(`py -3` on Windows). You can still run `$bitwize-music:session-start`
+(`py -3` on Windows). You can still run `$krypt-music:session-start`
 without trusting the hook.
 
 See [docs/skills.md](docs/skills.md) for the full reference.
@@ -244,7 +247,7 @@ Built by [bitwize-music](https://github.com/bitwize-music) and the upstream cont
 <a href="https://github.com/wufei-png"><img src="https://images.weserv.nl/?url=github.com/wufei-png.png&h=60&w=60&fit=cover&mask=circle" width="60" height="60" alt="@wufei-png"></a>
 <a href="https://github.com/divya0795"><img src="https://images.weserv.nl/?url=github.com/divya0795.png&h=60&w=60&fit=cover&mask=circle" width="60" height="60" alt="@divya0795"></a>
 
-Questions or ideas for this fork: [open a discussion](https://github.com/KRYPT-AUDIO/claude-ai-music-skills/discussions) or an issue. To reach the original author: [@bitwizemusic](https://x.com/bitwizemusic) on X or the [bitwize-music Discord](https://discord.gg/dMURByGF).
+Questions or ideas for this fork: [open a discussion](https://github.com/KRYPT-AUDIO/claude-ai-music-skills/discussions) or an issue. To reach the original author: [@bitwizemusic](https://x.com/bitwizemusic) on X or the [krypt-music Discord](https://discord.gg/dMURByGF).
 
 ### Keeping the fork up to date
 

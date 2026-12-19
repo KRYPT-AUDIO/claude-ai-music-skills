@@ -11,7 +11,7 @@ allowed-tools:
   - Read
   - Glob
   - WebSearch
-  - bitwize-music-mcp
+  - krypt-music-mcp
 requirements:
   external:
     - name: Chromium

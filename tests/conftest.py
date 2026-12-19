@@ -52,7 +52,7 @@ def pytest_collection_modifyitems(config, items):
 
 
 SERVER_PY = str(
-    (PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py").resolve()
+    (PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py").resolve()
 )
 
 
@@ -86,7 +86,7 @@ def _server_copies(request):
 
 @pytest.fixture(autouse=True)
 def _isolate_state_cache(monkeypatch, tmp_path, request):
-    """Redirect the state-cache indexer away from the real ~/.bitwize-music cache.
+    """Redirect the state-cache indexer away from the real ~/.krypt-music cache.
 
     Many flows funnel through ``tools.state.indexer.write_state``/``read_state``
     (master_album's status_update stage, rename, streaming URL updates, album
@@ -107,7 +107,7 @@ def _isolate_state_cache(monkeypatch, tmp_path, request):
     ``from tools.state.indexer import STATE_FILE, CONFIG_FILE`` — a by-VALUE
     copy — and StateCache._is_stale() / _update_mtimes() stat those module
     globals, so patching the indexer alone still leaves server-module code
-    statting the developer's real ~/.bitwize-music files (read-only, but a
+    statting the developer's real ~/.krypt-music files (read-only, but a
     concurrent session touching them mid-test can spuriously flip _is_stale).
     Test files load server.py under assorted names via
     importlib.util.spec_from_file_location ("state_server",
@@ -136,13 +136,13 @@ def _isolate_state_cache(monkeypatch, tmp_path, request):
 
 # The developer's real config, and the names the plugin's modules keep their own
 # by-value copy of its path under (computed from Path.home() at import).
-_REAL_CONFIG = Path.home() / ".bitwize-music" / "config.yaml"
+_REAL_CONFIG = Path.home() / ".krypt-music" / "config.yaml"
 _CONFIG_PATH_ATTRS = ("CONFIG_PATH", "CONFIG_FILE", "_CONFIG_PATH")
 
 
 @pytest.fixture(autouse=True)
 def _isolate_real_config(monkeypatch, tmp_path):
-    """Give every test the view CI has: no ~/.bitwize-music/config.yaml.
+    """Give every test the view CI has: no ~/.krypt-music/config.yaml.
 
     CI has no config, so the suite is written for none. On a developer's
     machine the real one leaked in: ``load_config`` (and through it the
@@ -195,7 +195,7 @@ def _isolate_iterm(monkeypatch, tmp_path):
     )
 
 
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 
 
 class _EmptyStateCache:

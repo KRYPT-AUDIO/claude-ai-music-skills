@@ -1,12 +1,12 @@
-# bitwize-music MCP Server
+# krypt-music MCP Server
 
-MCP (Model Context Protocol) server for the bitwize-music plugin.
+MCP (Model Context Protocol) server for the krypt-music plugin.
 
 ## Overview
 
 This server provides structured access to albums, tracks, sessions, config, paths, and track content. Instead of shelling out to Python, reading JSON files, or globbing for files, skills call these tools directly for instant structured responses.
 
-The server is registered as `bitwize-music-mcp` in Claude Code. Future MCP tools can be added to this same server.
+The server is registered as `krypt-music-mcp` in Claude Code. Future MCP tools can be added to this same server.
 
 ## Requirements
 
@@ -21,32 +21,32 @@ The server is registered as `bitwize-music-mcp` in Claude Code. Future MCP tools
 macOS/Linux/WSL:
 ```bash
 # Create shared venv for all plugin tools
-python3 -m venv ~/.bitwize-music/venv
+python3 -m venv ~/.krypt-music/venv
 
 # Install MCP server (required)
-~/.bitwize-music/venv/bin/pip install -r requirements.txt
+~/.krypt-music/venv/bin/pip install -r requirements.txt
 
 # Optional: Install additional tools
-~/.bitwize-music/venv/bin/pip install -r requirements.txt          # Mastering
-~/.bitwize-music/venv/bin/pip install -r requirements.txt    # Cloud uploads
-~/.bitwize-music/venv/bin/pip install playwright                   # Document hunter
-~/.bitwize-music/venv/bin/playwright install chromium
+~/.krypt-music/venv/bin/pip install -r requirements.txt          # Mastering
+~/.krypt-music/venv/bin/pip install -r requirements.txt    # Cloud uploads
+~/.krypt-music/venv/bin/pip install playwright                   # Document hunter
+~/.krypt-music/venv/bin/playwright install chromium
 ```
 
 Windows (native):
 ```bat
 :: Create shared venv for all plugin tools
-py -3 -m venv "%USERPROFILE%\.bitwize-music\venv"
+py -3 -m venv "%USERPROFILE%\.krypt-music\venv"
 
 :: Install MCP server (required)
-"%USERPROFILE%\.bitwize-music\venv\Scripts\python.exe" -m pip install -r requirements.txt
+"%USERPROFILE%\.krypt-music\venv\Scripts\python.exe" -m pip install -r requirements.txt
 
 :: Optional: Install additional tools
-"%USERPROFILE%\.bitwize-music\venv\Scripts\python.exe" -m pip install playwright
-"%USERPROFILE%\.bitwize-music\venv\Scripts\playwright.exe" install chromium
+"%USERPROFILE%\.krypt-music\venv\Scripts\python.exe" -m pip install playwright
+"%USERPROFILE%\.krypt-music\venv\Scripts\playwright.exe" install chromium
 ```
 
-The MCP server automatically detects and uses the platform venv (`~/.bitwize-music/venv` on macOS/Linux/WSL, `%USERPROFILE%\.bitwize-music\venv` on native Windows) if it exists. No manual configuration needed.
+The MCP server automatically detects and uses the platform venv (`~/.krypt-music/venv` on macOS/Linux/WSL, `%USERPROFILE%\.krypt-music\venv` on native Windows) if it exists. No manual configuration needed.
 
 **Alternative: User install (externally-managed Python)**
 
@@ -164,7 +164,7 @@ The server starts automatically when the plugin is enabled. It uses stdio transp
 
 ```bash
 # From plugin root
-python3 servers/bitwize-music-server/server.py
+python3 servers/krypt-music-server/server.py
 ```
 
 The server reads JSON-RPC requests from stdin and writes responses to stdout.

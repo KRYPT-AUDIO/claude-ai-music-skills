@@ -1,6 +1,6 @@
 """open_in_studio and find_studio_download: the Suno Studio route for importing a keeper.
 
-When the account's download credits run out, /bitwize-music:import-audio opens
+When the account's download credits run out, /krypt-music:import-audio opens
 the keeper in Suno Studio in a real browser; the user selects the whole
 waveform and clicks Download .WAV, and the file is picked up from ~/Downloads.
 """
@@ -21,7 +21,7 @@ import pytest
 import soundfile as sf
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 for _path in (PROJECT_ROOT, SERVER_DIR):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
@@ -73,7 +73,7 @@ def album(tmp_path, monkeypatch):
     """An album with a keeper, indexed by the real indexer; launches are recorded, not run."""
     from tools.state.indexer import build_state
 
-    content = tmp_path / "content" / "artists" / "bitwize" / "albums" / "folk" / "paper-boats"
+    content = tmp_path / "content" / "artists" / "krypt" / "albums" / "folk" / "paper-boats"
     (content / "tracks").mkdir(parents=True)
     (content / "README.md").write_text(README, encoding="utf-8")
     track = content / "tracks" / "01-harbor.md"
@@ -81,7 +81,7 @@ def album(tmp_path, monkeypatch):
 
     def index(**generation):
         state = build_state({
-            "artist": {"name": "bitwize"},
+            "artist": {"name": "krypt"},
             "paths": {"content_root": str(tmp_path / "content"),
                       "audio_root": str(tmp_path / "audio"),
                       "documents_root": str(tmp_path / "documents")},

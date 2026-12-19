@@ -17,7 +17,7 @@ cp suno-preferences.md ~/music-projects/overrides/
 nano ~/music-projects/overrides/pronunciation-guide.md
 
 # 4. Verify config points to your overrides
-# In ~/.bitwize-music/config.yaml:
+# In ~/.krypt-music/config.yaml:
 # paths:
 #   overrides: "~/music-projects/overrides"
 ```

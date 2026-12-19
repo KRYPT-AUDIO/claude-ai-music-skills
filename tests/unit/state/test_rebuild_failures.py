@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401
@@ -68,7 +68,7 @@ from handlers import _shared as _shared_mod  # noqa: E402
 from handlers import album_ops, core, ideas, status  # noqa: E402
 from tools.state import indexer  # noqa: E402
 
-ARTIST = "bitwize"
+ARTIST = "krypt"
 
 
 def _run(coro):

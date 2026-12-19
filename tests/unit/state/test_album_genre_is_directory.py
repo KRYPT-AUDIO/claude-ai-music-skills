@@ -44,7 +44,7 @@ _README = (
 
 def _make_album(content_root: Path) -> Path:
     album_dir = (
-        content_root / "artists" / "bitwize" / "albums" / "electronic" / "neon-nights"
+        content_root / "artists" / "krypt" / "albums" / "electronic" / "neon-nights"
     )
     (album_dir / "tracks").mkdir(parents=True)
     (album_dir / "README.md").write_text(_README, encoding="utf-8")
@@ -55,7 +55,7 @@ def test_scan_albums_keeps_the_directory_genre(tmp_path):
     """Full scan: the declared genre loses to the directory."""
     _make_album(tmp_path)
 
-    album = scan_albums(tmp_path, "bitwize")["neon-nights"]
+    album = scan_albums(tmp_path, "krypt")["neon-nights"]
 
     assert album["genre"] == "electronic"
 
@@ -65,7 +65,7 @@ def test_incremental_update_keeps_the_directory_genre(tmp_path, monkeypatch):
     content_root = tmp_path / "content"
     album_dir = _make_album(content_root)
     config = {
-        'artist': {'name': 'bitwize'},
+        'artist': {'name': 'krypt'},
         'paths': {'content_root': str(content_root)},
     }
     monkeypatch.setattr(indexer, 'get_config_mtime', lambda: 100.0)

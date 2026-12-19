@@ -41,7 +41,7 @@ _MIDI_HEADER = struct.Struct(">4sIHHH")  # "MThd", header length 6, format, trac
 async def get_suno_midi_plan(album_slug: str, track_slug: str) -> str:
     """Which Suno clip to transcribe to MIDI for a track, and where the file goes.
 
-    /bitwize-music:sheet-music-publisher uses this to fetch a multi-track MIDI
+    /krypt-music:sheet-music-publisher uses this to fetch a multi-track MIDI
     of the approved take through Suno's audio-midi tool. That call spends song
     credits (10 per song, none for a stem or a song transcribed before; it
     needs a Suno plan with Studio), so state the cost and get a go-ahead first.
@@ -114,7 +114,7 @@ def _read_score(path: Path) -> tuple[dict[str, Any] | None, dict[str, str] | Non
 async def get_midi_score_plan(album_slug: str, track_slug: str, midi_path: str = "") -> str:
     """Check the MIDI file a track is to be made from, before it is sent to Suno.
 
-    /bitwize-music:generate uses this for a track made from a score: Suno
+    /krypt-music:generate uses this for a track made from a score: Suno
     plays an uploaded MIDI file as the song's melody. With no path given, the
     track's own file is used — the one MIDI From Suno saves under
     sheet-music/source/ — so a transcription can be edited and sent back.
@@ -159,7 +159,7 @@ async def get_midi_score_plan(album_slug: str, track_slug: str, midi_path: str =
             else _problem(
                 "no_midi_file", "blocking",
                 f"No MIDI file given, and the track has none of its own at {own} — pass a "
-                ".mid file, or make the track's with /bitwize-music:sheet-music-publisher "
+                ".mid file, or make the track's with /krypt-music:sheet-music-publisher "
                 "(MIDI From Suno)",
             )
         )

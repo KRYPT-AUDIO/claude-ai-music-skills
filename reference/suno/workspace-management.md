@@ -13,12 +13,12 @@ A song is in at most one workspace, so filing it somewhere moves it.
 
 ## With the Suno MCP Server
 
-- **First generation creates the workspace.** `/bitwize-music:generate` reads the album's `suno_workspace` (frontmatter in the album README, through `get_album_workspace`). When there is none, the go-ahead summary carries a **Workspace** line; your yes creates a workspace named after the album (`workspaces-create`), records it (`set_album_workspace`), and files any takes the album already has (`workspaces-update-clips`, 50 ids per call).
+- **First generation creates the workspace.** `/krypt-music:generate` reads the album's `suno_workspace` (frontmatter in the album README, through `get_album_workspace`). When there is none, the go-ahead summary carries a **Workspace** line; your yes creates a workspace named after the album (`workspaces-create`), records it (`set_album_workspace`), and files any takes the album already has (`workspaces-update-clips`, 50 ids per call).
 - **Every take is filed as it is made.** The recorded id travels as `workspace_id` on `audio-create`, so new takes never land loose in My Songs.
-- **Stems follow.** `/bitwize-music:import-audio --from-suno --stems` files the 24 stem songs of a split in the same workspace.
+- **Stems follow.** `/krypt-music:import-audio --from-suno --stems` files the 24 stem songs of a split in the same workspace.
 - **Resuming uses the recorded workspace.** Before generating, the skill checks it still exists (`workspaces-list`); if it was deleted on suno.com, it asks before creating a new one.
 - **Older albums catch up at their next generation**: the summary says how many earlier takes will be filed.
-- Turn it off with `generation.suno_workspaces: false` in `~/.bitwize-music/config.yaml`.
+- Turn it off with `generation.suno_workspaces: false` in `~/.krypt-music/config.yaml`.
 
 Creating a workspace and filing songs cost no credits (see [mcp-api-mapping.md](mcp-api-mapping.md)). The MCP server cannot delete or rename a workspace; do that on suno.com.
 

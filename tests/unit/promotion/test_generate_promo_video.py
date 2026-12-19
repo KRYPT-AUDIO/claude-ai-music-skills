@@ -282,7 +282,7 @@ class TestBatchFailuresReachTheCaller:
         import asyncio
         import json
 
-        server_dir = _PROJECT_ROOT / "servers" / "bitwize-music-server"
+        server_dir = _PROJECT_ROOT / "servers" / "krypt-music-server"
         if str(server_dir) not in sys.path:
             monkeypatch.syspath_prepend(str(server_dir))
         from handlers import _shared
@@ -291,7 +291,7 @@ class TestBatchFailuresReachTheCaller:
 
         class _Cache:
             def get_state(self):
-                return {"config": {"artist_name": "bitwize"}, "albums": {}}
+                return {"config": {"artist_name": "krypt"}, "albums": {}}
 
         album_dir = _album_with_tracks(tmp_path)
         (album_dir / "album.png").write_bytes(b"png")

@@ -42,7 +42,7 @@ TIMEOUT_S = 60
 TOTAL_TIMEOUT_S = 120
 CHUNK_BYTES = 64 * 1024
 
-_USER_AGENT = "bitwize-music-mcp/1.0 (album art)"
+_USER_AGENT = "krypt-music-mcp/1.0 (album art)"
 
 # A model id such as "image-1". It goes into a request, so it is checked first.
 _MODEL_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")

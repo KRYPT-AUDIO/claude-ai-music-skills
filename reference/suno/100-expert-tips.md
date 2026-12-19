@@ -202,7 +202,7 @@ Example: `Indie folk, chamber-pop touches, soft male tenor with cracked falsetto
 
 **80. Download WAV, not MP3.** Master from the highest quality source available. MP3 artifacts compound at every step.
 
-**81. Stem-split before you polish.** Separate vocals, drums, bass, and other, then make balance moves — level, pan, broad tone — per stem. Suno stems are synthesized and bleed into each other, so they suit balance, not surgery. See `/bitwize-music:mix-engineer`.
+**81. Stem-split before you polish.** Separate vocals, drums, bass, and other, then make balance moves — level, pan, broad tone — per stem. Suno stems are synthesized and bleed into each other, so they suit balance, not surgery. See `/krypt-music:mix-engineer`.
 
 **82. High-pass everything except bass and kick.** Low-end build-up on pads and vocals is common; the plugin's polish presets apply a per-stem high-pass for exactly this, with the bass stem kept low (20–35 Hz) to protect the sub.
 
@@ -210,7 +210,7 @@ Example: `Indie folk, chamber-pop touches, soft male tenor with cracked falsetto
 
 **84. Check mono compatibility.** Wide Suno stereo can cancel on phone speakers. Fold to mono and confirm the vocal and kick survive.
 
-**85. Target -14 LUFS / -1.0 dBTP for streaming.** Genre informs the rest: rock and pop sit around -12 to -14, EDM and hip-hop -8 to -12, classical and jazz -16 to -18. Different destinations, different masters; don't upload the club master to Spotify. See `/bitwize-music:mastering-engineer`.
+**85. Target -14 LUFS / -1.0 dBTP for streaming.** Genre informs the rest: rock and pop sit around -12 to -14, EDM and hip-hop -8 to -12, classical and jazz -16 to -18. Different destinations, different masters; don't upload the club master to Spotify. See `/krypt-music:mastering-engineer`.
 
 **86. Master the album as a set.** Match tonal balance and loudness across tracks so the listener isn't reaching for the volume knob. Reference-track matching to your best song works well.
 

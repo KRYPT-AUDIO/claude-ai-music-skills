@@ -81,9 +81,9 @@ When adding a new skill, you MUST update all of these files:
 - [ ] Update `README.md` Skills Reference tables (add to appropriate section: Core Production, Research, Quality Control, Release, or Setup & Maintenance)
 
 **Testing:**
-- [ ] Run `/bitwize-music:test all` to ensure no regressions
-- [ ] Test skill invocation: `/bitwize-music:your-skill`
-- [ ] Verify skill appears in `/bitwize-music:help` output
+- [ ] Run `/krypt-music:test all` to ensure no regressions
+- [ ] Test skill invocation: `/krypt-music:your-skill`
+- [ ] Verify skill appears in `/krypt-music:help` output
 - [ ] Run `tools/validate_help_completeness.py` — must exit 0 (help index complete, no ghost skill references in `reference/plugin-rules.md` or `AGENTS.md`)
 
 **Common mistakes to avoid:**
@@ -155,7 +155,7 @@ Then create a PR targeting **`develop`** (not `main`).
 
 **Required before merge to `develop`:**
 - [ ] All automated checks pass
-- [ ] `/bitwize-music:test all` passes locally (run before submitting PR)
+- [ ] `/krypt-music:test all` passes locally (run before submitting PR)
 - [ ] Follows Conventional Commits
 - [ ] CHANGELOG.md updated under "Unreleased"
 - [ ] Documentation updated
@@ -207,12 +207,12 @@ make clean    # remove .venv and caches
 
 The Makefile manages a `.venv/` directory automatically. If dependencies in `requirements.txt` or `requirements-test.txt` change, or `python3` becomes a different version, `make test` rebuilds it from scratch.
 
-You can also use the `/bitwize-music:test` skill inside a Claude Code session:
+You can also use the `/krypt-music:test` skill inside a Claude Code session:
 
 ```bash
-/bitwize-music:test all         # all categories
-/bitwize-music:test skills      # skill structure tests
-/bitwize-music:test consistency # cross-reference checks
+/krypt-music:test all         # all categories
+/krypt-music:test skills      # skill structure tests
+/krypt-music:test consistency # cross-reference checks
 ```
 
 ### Adding New Tests
@@ -227,16 +227,16 @@ When fixing bugs, add a regression test:
 
 ## Development Mode (--plugin-dir)
 
-When developing with `--plugin-dir`, Claude Code sets `CLAUDE_PLUGIN_ROOT` to your local repo, so `run.py` launches the dev `server.py`. However, if the plugin is also **installed** (cached at `~/.claude/plugins/cache/bitwize-music/`), the cached MCP server may run instead of (or alongside) the dev one, since both register the same `bitwize-music-mcp` server ID.
+When developing with `--plugin-dir`, Claude Code sets `CLAUDE_PLUGIN_ROOT` to your local repo, so `run.py` launches the dev `server.py`. However, if the plugin is also **installed** (cached at `~/.claude/plugins/cache/krypt-music/`), the cached MCP server may run instead of (or alongside) the dev one, since both register the same `krypt-music-mcp` server ID.
 
 **Before testing with `--plugin-dir`:**
 
 ```bash
 # Option A: Remove the cached plugin
-rm -rf ~/.claude/plugins/cache/bitwize-music
+rm -rf ~/.claude/plugins/cache/krypt-music
 
 # Option B: Uninstall first
-/plugin uninstall bitwize-music
+/plugin uninstall krypt-music
 ```
 
 **Then run Claude with your dev repo:**

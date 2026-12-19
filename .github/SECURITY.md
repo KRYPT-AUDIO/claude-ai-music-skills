@@ -7,7 +7,7 @@
 **Workflow files execute code in CI/CD and require strict security review.**
 
 Requirements for workflow changes:
-- ✅ Must be reviewed and approved by @bitwize-music
+- ✅ Must be reviewed and approved by @KRYPT-AUDIO
 - ✅ Manual security audit required (no automated approval)
 - ✅ Changes must be explained in PR description
 - ❌ Do not include executable code in PR descriptions or comments
@@ -50,7 +50,7 @@ This project uses Claude Code (AI pair programming). When contributing:
 - Credentials (passwords, service accounts)
 - Environment files (.env, config.local.yaml)
 
-User-specific configuration lives in `~/.bitwize-music/config.yaml` (outside this repository).
+User-specific configuration lives in `~/.krypt-music/config.yaml` (outside this repository).
 
 If you accidentally commit a secret:
 1. Immediately revoke/rotate the credential
@@ -80,7 +80,7 @@ Pre-1.0 versions are in active development. Security fixes will be released as p
 
 If you're using this plugin:
 
-1. **Keep your config secure**: `~/.bitwize-music/config.yaml` may contain paths and settings
+1. **Keep your config secure**: `~/.krypt-music/config.yaml` may contain paths and settings
 2. **Use .gitignore**: Don't commit your albums/content to public repos accidentally
 3. **Review generated content**: Always review lyrics/content before publishing
 4. **Separate repos**: Keep this plugin (public) separate from your albums (private)

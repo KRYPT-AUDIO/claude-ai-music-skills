@@ -27,8 +27,8 @@ def host_app(probe, tmp_path):
     class HostApp:
         def __init__(self):
             self.server = {
-                "name": "bitwize-music-mcp",
-                "pluginId": "bitwize-music@bitwize-music",
+                "name": "krypt-music-mcp",
+                "pluginId": "krypt-music@krypt-music",
                 "tools": {"health_check": {}},
             }
             self.plugin_root = tmp_path / "codex home" / "plugins" / "installed plugin"

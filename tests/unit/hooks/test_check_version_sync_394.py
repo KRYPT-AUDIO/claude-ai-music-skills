@@ -53,7 +53,7 @@ def _event(file_path: Path) -> dict:
     return {"tool_input": {"file_path": str(file_path)}}
 
 
-def _write_plugin(d: Path, version: str, name: str = "bitwize-music") -> Path:
+def _write_plugin(d: Path, version: str, name: str = "krypt-music") -> Path:
     p = d / "plugin.json"
     p.write_text(json.dumps({"name": name, "version": version}), encoding="utf-8")
     return p

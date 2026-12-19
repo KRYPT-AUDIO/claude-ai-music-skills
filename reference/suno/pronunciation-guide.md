@@ -2,7 +2,7 @@
 
 Suno's text-to-speech engine can mispronounce words, especially homographs (same spelling, different pronunciation) and technical terms. This guide helps identify problem words and provides solutions.
 
-> **Related skill**: `/bitwize-music:pronunciation-specialist` (automated scanning for pronunciation risks)
+> **Related skill**: `/krypt-music:pronunciation-specialist` (automated scanning for pronunciation risks)
 > **Related docs**: [best-practices.md](best-practices.md)
 
 ## Why This Matters
@@ -432,16 +432,16 @@ When in doubt:
 
 ## Related Skills
 
-- **`/bitwize-music:pronunciation-specialist`** - Automated pronunciation scanning for lyrics
+- **`/krypt-music:pronunciation-specialist`** - Automated pronunciation scanning for lyrics
   - Scans for homographs, proper nouns, acronyms, tech terms
   - Uses this guide as reference
   - Suggests phonetic fixes automatically
 
-- **`/bitwize-music:lyric-writer`** - Lyric writing with automatic pronunciation checks
+- **`/krypt-music:lyric-writer`** - Lyric writing with automatic pronunciation checks
   - Includes automatic pronunciation scanning after every draft
   - Applies rules from this guide during review process
 
-- **`/bitwize-music:lyric-reviewer`** - Pre-generation QC gate
+- **`/krypt-music:lyric-reviewer`** - Pre-generation QC gate
   - 13-point checklist includes pronunciation verification
   - Verifies homograph decisions and phonetic spelling application before Suno generation
 

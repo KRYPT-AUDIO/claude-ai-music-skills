@@ -1,10 +1,10 @@
 {
-  "name": "bitwize-music",
+  "name": "krypt-music",
   "description": "AI music generation workflow for Suno - album concepts, lyrics, prompts, mastering, release",
   "version": "0.108.0",
   "author": {
-    "name": "bitwize-music-studio",
-    "url": "https://github.com/bitwize-music-studio"
+    "name": "KRYPT-AUDIO",
+    "url": "https://github.com/KRYPT-AUDIO"
   },
   "repository": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills",
   "homepage": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills#readme",
@@ -12,9 +12,9 @@
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",
   "mcpServers": {
-    "bitwize-music-mcp": {
+    "krypt-music-mcp": {
       "type": "stdio",
-      "command": "./servers/bitwize-music-server/mcp-launch",
+      "command": "./servers/krypt-music-server/mcp-launch",
       "cwd": ".",
       "tool_timeout_sec": 14400
     }
@@ -41,10 +41,10 @@
     "codex"
   ],
   "interface": {
-    "displayName": "bitwize-music",
+    "displayName": "krypt-music",
     "shortDescription": "AI music production workflows for Suno",
     "longDescription": "Human and AI music production workflows for Suno, including album concepts, lyrics, prompts, mastering, and release preparation.",
-    "developerName": "bitwize-music-studio",
+    "developerName": "KRYPT-AUDIO",
     "category": "Music",
     "capabilities": [
       "Read",
@@ -53,8 +53,8 @@
     "websiteURL": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills",
     "defaultPrompt": [
       "Resume my current album and recommend one next action.",
-      "Use $bitwize-music:lyric-writer to write and review this track's lyrics.",
-      "Use $bitwize-music:suno-engineer to prepare the Suno prompt and settings for this track."
+      "Use $krypt-music:lyric-writer to write and review this track's lyrics.",
+      "Use $krypt-music:suno-engineer to prepare the Suno prompt and settings for this track."
     ],
     "brandColor": "#7C3AED"
   }

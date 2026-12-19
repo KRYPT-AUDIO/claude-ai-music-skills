@@ -8,7 +8,7 @@ allowed-tools:
   - Read
   - Glob
   - Bash
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 # Resume Album Work
@@ -17,9 +17,9 @@ allowed-tools:
 
 **Usage**:
 ```
-/bitwize-music:resume <album-name>
-/bitwize-music:resume my-album
-/bitwize-music:resume "demo album"
+/krypt-music:resume <album-name>
+/krypt-music:resume my-album
+/krypt-music:resume "demo album"
 ```
 
 **When to use**: When user wants to continue working on an existing album.
@@ -35,7 +35,7 @@ When this skill is invoked with an album name:
 ### Step 1: Find the Album via MCP
 
 1. Call `find_album(name)` — fuzzy match by name, slug, or partial (case-insensitive)
-2. If not found: MCP returns available albums — suggest closest match or `/bitwize-music:new-album`
+2. If not found: MCP returns available albums — suggest closest match or `/krypt-music:new-album`
 3. If multiple matches: list all with paths, ask user which one
 4. If MCP returns stale/missing cache error: call `rebuild_state()` then retry
 5. If the result includes a `collision_warning`, ask the user to resolve the duplicate slug before reading progress or updating the session.
@@ -61,8 +61,8 @@ Based on album and track statuses, identify the workflow phase:
 | In Progress | Mixed, some "Not Started" | Writing - Need to complete lyrics (or route instrumental tracks to suno-engineer) |
 | In Progress | Some "Sources Pending" | Verification - Need human verification of sources |
 | In Progress | All have lyrics | Ready to Generate - Run Ready to Generate checkpoint |
-| In Progress | Some "Generated" | Generating - Continue with `/bitwize-music:generate` (or on suno.com). Check Generation Logs for rejected tracks needing regeneration |
-| In Progress | All "Generated", none "Final" | Review & Approve - Listen to generated tracks (`/bitwize-music:listen`), mark keepers with ✓, regenerate rejected ones |
+| In Progress | Some "Generated" | Generating - Continue with `/krypt-music:generate` (or on suno.com). Check Generation Logs for rejected tracks needing regeneration |
+| In Progress | All "Generated", none "Final" | Review & Approve - Listen to generated tracks (`/krypt-music:listen`), mark keepers with ✓, regenerate rejected ones |
 | Complete | All "Final" | Mastering - Ready to master audio |
 | Released | All "Final" | Released - Album is live |
 
@@ -103,45 +103,45 @@ Pick ONE clear recommendation from the decision tree below. Don't list 5 options
 
 **Decision Tree** (evaluate top-to-bottom, first match wins):
 
-**Instrumental detection**: Check each track's frontmatter for `instrumental: true` or Track Details table for `**Instrumental** | Yes`. Instrumental tracks skip the lyrics workflow entirely and go straight to `/bitwize-music:suno-engineer`.
+**Instrumental detection**: Check each track's frontmatter for `instrumental: true` or Track Details table for `**Instrumental** | Yes`. Instrumental tracks skip the lyrics workflow entirely and go straight to `/krypt-music:suno-engineer`.
 
 ```
 Album Status = "Concept"
-  → "Define the album concept. Run /bitwize-music:album-conceptualizer"
+  → "Define the album concept. Run /krypt-music:album-conceptualizer"
 
 Album Status = "Research Complete"
   → Any tracks Sources Pending?
-    YES → "Sources need verification. Run /bitwize-music:verify-sources [album]"
+    YES → "Sources need verification. Run /krypt-music:verify-sources [album]"
     NO  → Any "Not Started" tracks instrumental?
-      YES → "Create Style Box for instrumental track [name]. Use /bitwize-music:suno-engineer"
-      NO  → "Ready to write! Pick a track and use /bitwize-music:lyric-writer"
+      YES → "Create Style Box for instrumental track [name]. Use /krypt-music:suno-engineer"
+      NO  → "Ready to write! Pick a track and use /krypt-music:lyric-writer"
 
 Any track whose Sources Verified field isn't "Verified" or "N/A"; blank counts as N/A (phase: Verification)
-  → "Verify sources for [track]. Run /bitwize-music:verify-sources [album]"
+  → "Verify sources for [track]. Run /krypt-music:verify-sources [album]"
     Verification comes before writing and generating, so this beats every check below.
 
 Album has tracks with "Not Started"
   → Is the first not-started track instrumental?
-    YES → "Create Style Box for [track]. Use /bitwize-music:suno-engineer directly (instrumental track)"
-    NO  → "Write lyrics for [first not-started track]. Use /bitwize-music:lyric-writer"
+    YES → "Create Style Box for [track]. Use /krypt-music:suno-engineer directly (instrumental track)"
+    NO  → "Write lyrics for [first not-started track]. Use /krypt-music:lyric-writer"
 
 Album has tracks with "In Progress" (lyrics partially written)
-  → "Finish lyrics for [first in-progress track]. Use /bitwize-music:lyric-writer"
+  → "Finish lyrics for [first in-progress track]. Use /krypt-music:lyric-writer"
 
 All tracks have lyrics (or Style Box for instrumentals), none generated
   → Mixed album (vocal + instrumental)?
-    YES → "All tracks ready! Run /bitwize-music:pronunciation-specialist on vocal tracks, then /bitwize-music:lyric-reviewer, then /bitwize-music:pre-generation-check to validate all gates (instrumental tracks auto-skip lyrics gates)."
-    NO  → "All lyrics complete! Style prompts should be ready. Run /bitwize-music:pronunciation-specialist to check for pronunciation risks, then /bitwize-music:lyric-reviewer for final QC, then /bitwize-music:pre-generation-check to validate all gates before generating on Suno."
+    YES → "All tracks ready! Run /krypt-music:pronunciation-specialist on vocal tracks, then /krypt-music:lyric-reviewer, then /krypt-music:pre-generation-check to validate all gates (instrumental tracks auto-skip lyrics gates)."
+    NO  → "All lyrics complete! Style prompts should be ready. Run /krypt-music:pronunciation-specialist to check for pronunciation risks, then /krypt-music:lyric-reviewer for final QC, then /krypt-music:pre-generation-check to validate all gates before generating on Suno."
 
 Some tracks generated, some not
   → Any Generated tracks without ✓ in Generation Log Rating? (`get_album_progress` lists them under `takes_pending_decision`, with how many takes each has)
-    YES → "Track [name] was generated but not approved. Listen (/bitwize-music:listen [album] [track]) and decide:
+    YES → "Track [name] was generated but not approved. Listen (/krypt-music:listen [album] [track]) and decide:
            - Happy? Mark ✓ in Generation Log and set Status: Final
            - Not happy? Log the reason, then:
-             Style issue → /bitwize-music:suno-engineer to revise Style Box
-             Lyrics issue → /bitwize-music:lyric-writer to fix, then regenerate
-             Bad luck → /bitwize-music:generate again with the same settings (it's non-deterministic)"
-    NO  → "Generate [first un-generated track]: /bitwize-music:generate [album] [track] (or on suno.com via /bitwize-music:clipboard)"
+             Style issue → /krypt-music:suno-engineer to revise Style Box
+             Lyrics issue → /krypt-music:lyric-writer to fix, then regenerate
+             Bad luck → /krypt-music:generate again with the same settings (it's non-deterministic)"
+    NO  → "Generate [first un-generated track]: /krypt-music:generate [album] [track] (or on suno.com via /krypt-music:clipboard)"
 
 All tracks generated, none Final
   → "All tracks generated! Listen to each track and approve:
@@ -156,17 +156,17 @@ All tracks generated, some Final
   → Any Generated (non-Final) tracks without ✓?
     YES → "Review track [name] — listen and approve (✓) or regenerate"
     NO  → "All tracks approved! Batch-approve: update_track_field(album_slug, track_slug, 'status', 'Final') for each.
-           Then import audio with /bitwize-music:import-audio (--from-suno pulls each keeper straight from Suno), then master with /bitwize-music:mastering-engineer"
+           Then import audio with /krypt-music:import-audio (--from-suno pulls each keeper straight from Suno), then master with /krypt-music:mastering-engineer"
 
 All tracks Final
-  → "All tracks approved! Import audio with /bitwize-music:import-audio, then master with /bitwize-music:mastering-engineer"
+  → "All tracks approved! Import audio with /krypt-music:import-audio, then master with /krypt-music:mastering-engineer"
 
 Album Status = "Complete"
-  → "Album is complete! Release with /bitwize-music:release-director"
+  → "Album is complete! Release with /krypt-music:release-director"
 
 Album Status = "Released"
-  → "This album is released! Consider /bitwize-music:promo-director for promotional content"
-  → Also suggest: "Start a new album? Check /bitwize-music:album-ideas list"
+  → "This album is released! Consider /krypt-music:promo-director for promotional content"
+  → Also suggest: "Start a new album? Check /krypt-music:album-ideas list"
 ```
 
 **Format the recommendation as:**
@@ -184,7 +184,7 @@ If invoked without an album name:
 1. Call `get_session()` — check `last_album` from session context, resume that album
 2. If no session context, call `list_albums()` to find all in-progress albums
 3. Prioritize: closest to completion > unblocked work > last worked on
-4. If no albums exist, suggest `/bitwize-music:new-album`
+4. If no albums exist, suggest `/krypt-music:new-album`
 
 Present a multi-album summary if multiple are in progress:
 ```
@@ -205,10 +205,10 @@ Also in progress:
 ### Example 1: Album in Writing Phase
 
 ```
-/bitwize-music:resume my-album
+/krypt-music:resume my-album
 
 📁 Album: My Album
-   Location: ~/bitwize-music/artists/bitwize/albums/rock/my-album/
+   Location: ~/krypt-music/artists/krypt/albums/rock/my-album/
    Status: In Progress
 
 📊 Progress:
@@ -234,10 +234,10 @@ Ready to continue? Tell me which track you'd like to work on.
 ### Example 2: Album Ready for Generation
 
 ```
-/bitwize-music:resume demo-album
+/krypt-music:resume demo-album
 
 📁 Album: Demo Album
-   Location: ~/bitwize-music/artists/bitwize/albums/electronic/demo-album/
+   Location: ~/krypt-music/artists/krypt/albums/electronic/demo-album/
    Status: In Progress
 
 📊 Progress:
@@ -262,7 +262,7 @@ Shall I run the Ready to Generate checkpoint now?
 ### Example 3: Album Not Found
 
 ```
-/bitwize-music:resume my-album
+/krypt-music:resume my-album
 
 ❌ Album 'my-album' not found.
 
@@ -270,7 +270,7 @@ Available albums:
 - demo-album (electronic) - In Progress
 - example-tracks (hip-hop) - Complete
 
-Did you mean one of these? Or use /bitwize-music:new-album to create a new album.
+Did you mean one of these? Or use /krypt-music:new-album to create a new album.
 ```
 
 ---

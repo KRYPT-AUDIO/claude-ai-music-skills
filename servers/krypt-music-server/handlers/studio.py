@@ -1,6 +1,6 @@
 """Suno Studio in the browser: the route for importing a keeper once downloads run out.
 
-``/bitwize-music:import-audio --from-suno`` downloads a keeper's WAV through
+``/krypt-music:import-audio --from-suno`` downloads a keeper's WAV through
 Suno's MCP server, which spends one of the account's download credits. With
 none left, a Premier account can still take the WAV from Suno Studio: the user
 selects the song's whole waveform in Studio's editor and clicks Download .WAV.
@@ -69,7 +69,7 @@ async def open_in_studio(
 ) -> str:
     """Open a track's keeper in Suno Studio in the browser, to download its WAV there.
 
-    The route for /bitwize-music:import-audio --from-suno once the account's
+    The route for /krypt-music:import-audio --from-suno once the account's
     download credits run out. Studio comes with the Premier plan only, so pass
     the plan name account-usage reports (suno_account.plan.name); any other
     plan is refused and nothing opens. The page opens in the browser named by

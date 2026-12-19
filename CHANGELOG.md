@@ -6,6 +6,9 @@ This project uses [Conventional Commits](https://conventionalcommits.org/) and [
 
 ## [Unreleased]
 
+### Changed
+- **Renamed the plugin from `bitwize-music` to `krypt-music`** for the KRYPT-AUDIO fork. Commands are now `/krypt-music:<skill>` (`$krypt-music:<skill>` in Codex), the MCP server is `krypt-music-mcp` in `servers/krypt-music-server/`, config and the venv live in `~/.krypt-music/`, and environment variables use the `KRYPT_` prefix. To keep an existing setup, move `~/.bitwize-music` to `~/.krypt-music` and update any paths inside `config.yaml`. Older entries below keep the original names.
+
 ## [0.108.0] - 2026-12-14
 
 ### Added

@@ -8,7 +8,7 @@
 #
 # Prefer the plugin venv; fall back to python3 on PATH (mirrors run.py).
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-venv="$HOME/.bitwize-music/venv/bin/python3"
+venv="$HOME/.krypt-music/venv/bin/python3"
 if [ -x "$venv" ]; then
   exec "$venv" "$here/run.py" "$@"
 fi

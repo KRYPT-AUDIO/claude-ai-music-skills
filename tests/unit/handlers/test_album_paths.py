@@ -20,7 +20,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-SERVER_DIR = PROJECT_ROOT / "servers" / "bitwize-music-server"
+SERVER_DIR = PROJECT_ROOT / "servers" / "krypt-music-server"
 if str(SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(SERVER_DIR))
 
@@ -38,8 +38,8 @@ class TestAlbumDirShape:
 
     def test_matches_the_inline_construction(self, tmp_path):
         assert _album_dir(
-            tmp_path, artist="bitwize", genre="synthwave", album="neon",
-        ) == tmp_path / "artists" / "bitwize" / "albums" / "synthwave" / "neon"
+            tmp_path, artist="krypt", genre="synthwave", album="neon",
+        ) == tmp_path / "artists" / "krypt" / "albums" / "synthwave" / "neon"
 
     def test_accepts_a_string_root(self, tmp_path):
         """Callers pass config values, which arrive as str."""
@@ -78,8 +78,8 @@ class TestParents:
         ).parent
 
     def test_albums_dir_matches_the_inline_construction(self, tmp_path):
-        assert _albums_dir(tmp_path, artist="bitwize") == (
-            tmp_path / "artists" / "bitwize" / "albums"
+        assert _albums_dir(tmp_path, artist="krypt") == (
+            tmp_path / "artists" / "krypt" / "albums"
         )
 
 

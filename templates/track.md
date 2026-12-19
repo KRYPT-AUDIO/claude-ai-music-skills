@@ -3,7 +3,7 @@ title: "[Track Title]"
 track_number: 0
 instrumental: false
 # Blank until decided: true or false, set with the Explicit row below once the
-# lyrics are checked (/bitwize-music:explicit-checker). Generation is blocked
+# lyrics are checked (/krypt-music:explicit-checker). Generation is blocked
 # while it is undecided.
 explicit:
 # Optional. Set only when this track's genre differs from the album's — it gives
@@ -12,7 +12,7 @@ explicit:
 # location: unlike the album's genre it never forms part of a path.
 # genre: ""
 # Optional. Set true for a spoken-word track (a poem, a monologue, an interlude).
-# /bitwize-music:generate then sends the Lyrics Box to Suno's speech tool as a
+# /krypt-music:generate then sends the Lyrics Box to Suno's speech tool as a
 # script, spoken word for word, and the Style Box as delivery tags.
 # spoken: true
 # Optional. The track's ISRC, once your distributor has assigned one (DistroKid
@@ -58,7 +58,7 @@ SOURCE VERIFICATION: Required for tracks with source material (quotes, real even
 - ✅ Verified (DATE) = Human has checked all URLs, quotes, dates, names
 - N/A = Track has no external source material
 
-Human must verify BEFORE track moves to production. Verify with `/bitwize-music:verify-sources`.
+Human must verify BEFORE track moves to production. Verify with `/krypt-music:verify-sources`.
 -->
 
 <!-- SOURCE-BASED TRACKS: Include these sections if track is based on external source material (quotes, articles, etc.). Delete if not applicable. -->
@@ -181,14 +181,14 @@ Space is not a constraint. Thoroughness is the priority.]
 | Attribute | Detail |
 |-----------|--------|
 | **Cover of** | [Original song, or the prior generation this reworks] |
-| **Source audio** | [Song address on Suno, https://suno.com/song/… (needed to cover through /bitwize-music:generate) / uploaded sample e.g. Splice / — ] |
+| **Source audio** | [Song address on Suno, https://suno.com/song/… (needed to cover through /krypt-music:generate) / uploaded sample e.g. Splice / — ] |
 | **Keeps** | [What carries over: topline melody, structure] |
 | **Reimagines** | [The new target genre/style the Cover shifts it into] |
 | **Audio Influence** | [0–100 — higher hews closer to the source, or to the Voice; shown only when audio is attached] |
 
 ### Voice Selection
 
-*The saved Voice applied to this track (`/bitwize-music:suno-voice` fills this in). Delete this subsection if no Voice is used. Upgrade older Voices with "Upgrade Voice to v6" before generating.*
+*The saved Voice applied to this track (`/krypt-music:suno-voice` fills this in). Delete this subsection if no Voice is used. Upgrade older Voices with "Upgrade Voice to v6" before generating.*
 
 | Attribute | Detail |
 |-----------|--------|
@@ -235,7 +235,7 @@ Suno Inputs below with the destination genre/mood, then note here what to preser
      Max Mode: On | Off   (2× credits; On for tracks over ~2:00, covers, Voices)
      Vocal Gender: Male | Female | —   Weirdness / Style Influence: 0–100
      Duration: Auto | m:ss. Range depends on where you generate: suno.com's slider takes 0:10–6:00;
-       through Suno's MCP server (/bitwize-music:generate) it is 0:15–6:00, and a shorter value is sent as 0:15.
+       through Suno's MCP server (/krypt-music:generate) it is 0:15–6:00, and a shorter value is sent as 0:15.
      Audio Influence lives in the Cover / Voice Setup block (it only appears when audio is attached).
      Spoken tracks (spoken: true) may add a row — Backing Music: On | Off — for music under the voice. -->
 

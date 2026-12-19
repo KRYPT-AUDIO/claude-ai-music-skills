@@ -31,7 +31,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # Mock MCP SDK if not installed
 # ---------------------------------------------------------------------------
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 try:
     import mcp.server.fastmcp  # noqa: F401
@@ -1650,7 +1650,7 @@ class TestGenerationSettingsGate:
         assert "not recognized" in g["detail"]
 
     @pytest.mark.parametrize("model", [
-        "v6.1", "V6.1-WILD", "v6", "V6-WILD", "v6-mini", "Custom: bitwize-core",
+        "v6.1", "V6.1-WILD", "v6", "V6-WILD", "v6-mini", "Custom: krypt-core",
     ])
     def test_catalog_models_pass(self, model):
         _, _, g = self._gate(_track_with_settings(_settings_block(model=model)))

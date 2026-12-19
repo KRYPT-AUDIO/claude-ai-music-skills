@@ -44,8 +44,8 @@ MIN_VERSION = (3, 6)
 PLUGIN_APP = "iTermBrowserPlugin.app"
 PLUGIN_BUNDLE_ID = "com.googlecode.iterm2.iTermBrowserPlugin"
 PLUGIN_URL = "https://iterm2.com/browser-plugin.html"
-PROFILE_PREFIX = "bitwize-music player"
-PROFILES_FILE = "bitwize-music-listen.json"
+PROFILE_PREFIX = "krypt-music player"
+PROFILES_FILE = "krypt-music-listen.json"
 PANES_FILE = "listen-panes.json"
 LYRICS_FILE = "listen-lyrics.txt"
 

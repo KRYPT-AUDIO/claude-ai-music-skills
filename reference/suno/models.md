@@ -2,7 +2,7 @@
 
 One section per model you can pick in Suno's model picker (top-right of the Create form). Prompting mechanics that are the same on every model live in [best-practices.md](best-practices.md); this file holds what differs. The catalog covers whatever is selectable today. When Suno ships a new model, add a section here — nothing needs renaming, and older models keep their sections for as long as Suno keeps offering them. When Suno retires a model, delete its section and fold anything users still need (how to carry old songs, Voices or Custom Models forward) into the "Made before …" note at the end.
 
-> **Related skill**: `/bitwize-music:suno-engineer` (fills the track's Generation Settings table from this catalog)
+> **Related skill**: `/krypt-music:suno-engineer` (fills the track's Generation Settings table from this catalog)
 > **Related docs**: [best-practices.md](best-practices.md), [creative-sliders.md](creative-sliders.md)
 
 ---
@@ -28,7 +28,7 @@ Record the choice in the track file's `### Generation Settings` table; the Gener
 
 - **Suno's positioning**: "an update to v6, shaped by community feedback, with clearer sound and closer adherence to your direction … v6.1 sticks to the plan." Its FAQ calls it "a new model built on the same foundation as v6", made to fix the muffled sound and the loss of quality late in a song that users reported on v6.
 - **Tier**: Pro, Premier, Platinum ("the newest versions of Suno's premium models"). Released 2026-12-14.
-- **Variety default**: not published. Set **Off** for an engineered Style Box; `/bitwize-music:generate` always sends Off unless the track asks for more.
+- **Variety default**: not published. Set **Off** for an engineered Style Box; `/krypt-music:generate` always sends Off unless the track asks for more.
 - **Credits**: 10 per generation (two songs), "the same as before"; Max Mode is offered at a higher cost.
 - **What Suno says changed** (Suno's claims; it published no test results): clearer vocals and instrumentals, with more accurate pronunciation across languages; quality that holds to the end of longer songs; less stem bleed; closer adherence to detailed prompts, MIDI and [bracket] production cues; better duets and remixes.
 - **When to use**: every finished track. The plugin's default since 0.108.0. The v6 quirks below were reported on v6 and are untested on v6.1, so keep the same habits: state tempo and density, and use Exclude Styles rather than inline "no X".
@@ -40,7 +40,7 @@ Record the choice in the track file's `### Generation Settings` table; the Gener
 - **Tier**: Pro, Premier, Platinum. Released 2026-12-14.
 - **Variety default**: not published (v6-wild's is Off). Set **Off** for an engineered Style Box.
 - **Credits**: 10 per generation.
-- **When to use**: a first pass on a sound you haven't pinned down, or on a genre where v6.1 is too polite. Cover the keeper on v6.1 to polish it, as with v6-wild. The plugin also plays MIDI scores on it (`/bitwize-music:generate --midi`), because Suno's MCP server picks it first for a score.
+- **When to use**: a first pass on a sound you haven't pinned down, or on a genre where v6.1 is too polite. Cover the keeper on v6.1 to polish it, as with v6-wild. The plugin also plays MIDI scores on it (`/krypt-music:generate --midi`), because Suno's MCP server picks it first for a score.
 
 ## v6
 

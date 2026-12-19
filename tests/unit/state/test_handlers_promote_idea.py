@@ -26,7 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-SERVER_PATH = PROJECT_ROOT / "servers" / "bitwize-music-server" / "server.py"
+SERVER_PATH = PROJECT_ROOT / "servers" / "krypt-music-server" / "server.py"
 
 # Mock the MCP SDK if not installed
 try:
@@ -810,7 +810,7 @@ class TestPromoteIdeaRebuildFailure:
         def broken_rebuild():
             if failure == "raises":
                 raise OSError("state.json is read-only")
-            return {"error": "Config at ~/.bitwize-music/config.yaml exists but could not be read"}
+            return {"error": "Config at ~/.krypt-music/config.yaml exists but could not be read"}
 
         cache.rebuild = broken_rebuild
 

@@ -84,7 +84,7 @@ A track is `Generated` once it has takes. **When the user picks a keeper**, mark
 4. **Transitions**: an album advances when ALL its tracks reach the corresponding level. A single unverified track keeps the album from advancing past `Research Complete`.
 
 5. **Auto-advancement**: skills that complete a phase advance the album themselves:
-   - `/bitwize-music:verify-sources` → when every track is verified, the album advances to `Sources Verified`
+   - `/krypt-music:verify-sources` → when every track is verified, the album advances to `Sources Verified`
    - When the last track goes `Final`, `update_track_field` advances the album to `Complete` itself, and keeps the track's row in the README Tracklist current; `sync_album_tracklist` repairs the rest of that table from the track files
    - `master_album` marks a track `Final` only when that run mastered it and it has a ✓ keeper; it lists the others with the reason and advances the album to `Complete` only when every track is `Final`
    - `update_album_status` refuses `Complete` until every track is `Final`, and `Released` until `release_date` is set (`force=True` overrides, for recovery only)
@@ -99,12 +99,12 @@ When the user rejects a generated take (wrong style, a pronunciation, the result
 
 1. **Log the rejection**: add a Generation Log row with the reason ("wrong tempo", "vocal too high", "mispronounced name").
 2. **Decide the fix path**:
-   - **Style** (genre, tempo, mood) → revise the Style Box via `/bitwize-music:suno-engineer`, then regenerate
-   - **Lyrics** (wrong words, pronunciation) → fix them via `/bitwize-music:lyric-writer`, re-run `/bitwize-music:pronunciation-specialist`, then regenerate
+   - **Style** (genre, tempo, mood) → revise the Style Box via `/krypt-music:suno-engineer`, then regenerate
+   - **Lyrics** (wrong words, pronunciation) → fix them via `/krypt-music:lyric-writer`, re-run `/krypt-music:pronunciation-specialist`, then regenerate
    - **Suno's interpretation** (right prompt, wrong result) → regenerate with the same settings; Suno is non-deterministic
-   - **One flaw in a take worth keeping** (a wrong or mispronounced word, a weak section, an unwanted instrument) → `/bitwize-music:edit-take` changes that part and keeps the rest. Past five changed places Suno re-sings the whole song, so regenerate instead
-   - **A good take that stops early or goes wrong late** → `/bitwize-music:extend-take` keeps it up to the end of a line and generates the rest
-3. **Regenerate**: `/bitwize-music:generate` again; it logs the new takes. On suno.com instead, generate and log the attempt by hand.
+   - **One flaw in a take worth keeping** (a wrong or mispronounced word, a weak section, an unwanted instrument) → `/krypt-music:edit-take` changes that part and keeps the rest. Past five changed places Suno re-sings the whole song, so regenerate instead
+   - **A good take that stops early or goes wrong late** → `/krypt-music:extend-take` keeps it up to the end of a line and generates the rest
+3. **Regenerate**: `/krypt-music:generate` again; it logs the new takes. On suno.com instead, generate and log the attempt by hand.
 4. **When satisfied**: the user marks the keeper ✓ in the Rating column, and the track advances to `Final`.
 
 The status stays `Generated` throughout; there is no backward transition, and the Generation Log keeps every attempt. `resume` and `next-step` detect Generated tracks without a ✓ and recommend the next regeneration step.

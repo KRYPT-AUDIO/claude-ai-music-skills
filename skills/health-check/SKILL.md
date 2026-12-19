@@ -4,7 +4,7 @@ description: Runs plugin health checks (venv packages, skill registration, and a
 model: haiku
 allowed-tools:
   - ToolSearch
-  - bitwize-music-mcp
+  - krypt-music-mcp
 ---
 
 # Health Check
@@ -17,8 +17,8 @@ Run the `health_check` MCP tool and report results to the user.
 
 **IMPORTANT: Do NOT use Bash for any step. Use only the tools listed below.**
 
-1. Use the `ToolSearch` tool with query `select:mcp__plugin_bitwize-music_bitwize-music-mcp__health_check` to load the MCP tool schema
-2. Call `mcp__plugin_bitwize-music_bitwize-music-mcp__health_check` (the MCP tool, not a CLI command)
+1. Use the `ToolSearch` tool with query `select:mcp__plugin_krypt-music_krypt-music-mcp__health_check` to load the MCP tool schema
+2. Call `mcp__plugin_krypt-music_krypt-music-mcp__health_check` (the MCP tool, not a CLI command)
 3. Report results clearly using the format below
 
 ## Report Format
@@ -37,7 +37,7 @@ When the `suno` check is `info` (no Suno MCP server registered), the overall sta
 
 ```
 SUNO [info]
-  No Suno MCP server registered (optional — /bitwize-music:generate and /bitwize-music:listen need it)
+  No Suno MCP server registered (optional — /krypt-music:generate and /krypt-music:listen need it)
   Add it: claude mcp add --transport http suno https://api.suno.com/mcp — then run /mcp and sign in
 ```
 
@@ -54,12 +54,12 @@ VENV [warn]
 SKILLS [warn]
   N missing from Claude Code: skill-a, skill-b
   N ghost (deleted but cached): skill-c
-  Fix: claude plugin update bitwize-music
+  Fix: claude plugin update krypt-music
 
 COLLISIONS [warn]
   N album slug collision(s):
   slug-name: kept [genre-a], shadowed by [genre-b]
-  Fix: Rename one album with /bitwize-music:rename or move its directory, then run rebuild_state
+  Fix: Rename one album with /krypt-music:rename or move its directory, then run rebuild_state
 
 For comprehensive diagnostics, run the `diagnose` MCP tool.
 ```
@@ -70,8 +70,8 @@ For comprehensive diagnostics, run the `diagnose` MCP tool.
 HEALTH CHECK: FAIL
 
 VENV [fail]
-  Venv not found at ~/.bitwize-music/venv
-  Fix: /bitwize-music:setup
+  Venv not found at ~/.krypt-music/venv
+  Fix: /krypt-music:setup
 ```
 
 ## Remember
