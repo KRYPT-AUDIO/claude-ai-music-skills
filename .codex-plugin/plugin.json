@@ -6,8 +6,8 @@
     "name": "bitwize-music-studio",
     "url": "https://github.com/bitwize-music-studio"
   },
-  "repository": "https://github.com/bitwize-music-studio/claude-ai-music-skills",
-  "homepage": "https://github.com/bitwize-music-studio/claude-ai-music-skills#readme",
+  "repository": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills",
+  "homepage": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills#readme",
   "license": "CC0-1.0",
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",
@@ -50,7 +50,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/bitwize-music-studio/claude-ai-music-skills",
+    "websiteURL": "https://github.com/KRYPT-AUDIO/claude-ai-music-skills",
     "defaultPrompt": [
       "Resume my current album and recommend one next action.",
       "Use $bitwize-music:lyric-writer to write and review this track's lyrics.",

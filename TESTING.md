@@ -110,7 +110,7 @@ mkdir -p ~/test-music-plugin
 cd ~/test-music-plugin
 
 # Clone fresh copy
-git clone https://github.com/bitwize-music-studio/claude-ai-music-skills.git
+git clone https://github.com/KRYPT-AUDIO/claude-ai-music-skills.git
 cd claude-ai-music-skills
 
 # Start Claude Code
@@ -134,8 +134,8 @@ claude
 
 Then in Claude Code:
 ```
-/plugin marketplace add bitwize-music-studio/claude-ai-music-skills
-/plugin install bitwize-music@claude-ai-music-skills
+/plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills
+/plugin install bitwize-music@bitwize-music
 ```
 
 **Verify:**
@@ -603,4 +603,4 @@ If tests fail:
 1. Note the exact command/action that failed
 2. Capture error message
 3. Check which phase failed
-4. Report at: https://github.com/bitwize-music-studio/claude-ai-music-skills/issues
+4. Report at: https://github.com/KRYPT-AUDIO/claude-ai-music-skills/issues
