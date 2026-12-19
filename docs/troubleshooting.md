@@ -73,7 +73,7 @@ playwright install chromium
 
 ## Still Stuck?
 
-[Open an issue](https://github.com/bitwize-music-studio/claude-ai-music-skills/issues) with:
+[Open an issue](https://github.com/KRYPT-AUDIO/claude-ai-music-skills/issues) with:
 - What you tried to do
 - What happened (error messages, unexpected behavior)
 - Your OS and Claude Code version

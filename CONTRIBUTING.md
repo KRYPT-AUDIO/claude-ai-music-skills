@@ -12,8 +12,10 @@ We use a **two-branch model** with `develop` as the integration branch and `main
 CI runs on pushes to `develop` and on PRs into both branches. **PRs targeting `main` must come from `develop`** — PRs from feature branches or forks into `main` will be blocked by the "PR Target Gate" check. Always target `develop` for contributions.
 
 **Plugin distribution channels** (both use `marketplace.json`, branch separation handles the split):
-- Stable: `/plugin marketplace add bitwize-music-studio/claude-ai-music-skills` (from `main`)
-- Dev: `/plugin marketplace add https://github.com/bitwize-music-studio/claude-ai-music-skills.git#develop`
+- Stable: `/plugin marketplace add KRYPT-AUDIO/claude-ai-music-skills` (from `main`)
+- Upstream dev (original project): `/plugin marketplace add https://github.com/bitwize-music-studio/claude-ai-music-skills.git#develop`
+
+This fork only has a `main` branch. To pull in upstream changes, see "Keeping the fork up to date" in the [README](README.md).
 
 ## Development Workflow
 
